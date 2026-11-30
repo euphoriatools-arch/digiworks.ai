@@ -1088,6 +1088,26 @@
       "permanent": true
     },
     {
+      "source": "/services/ai-ml-development",
+      "destination": "/services/ai-ml-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-ml-development/",
+      "destination": "/services/ai-ml-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-ml-development",
+      "destination": "/services/ai-ml-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/ai-ml-development/",
+      "destination": "/services/ai-ml-development.html",
+      "permanent": true
+    },
+    {
       "source": "/services/ai-red-teaming",
       "destination": "/services/ai-red-teaming.html",
       "permanent": true
