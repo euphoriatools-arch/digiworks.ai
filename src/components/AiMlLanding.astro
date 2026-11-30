@@ -1,0 +1,716 @@
+---
+import Header from './Header.astro';
+
+const faqs = [
+  {
+    q: 'What are AI and machine learning development services?',
+    a: 'They cover the design, training, evaluation, integration and operation of software that uses AI or ML to recognize patterns, predict outcomes or assist decisions. Typical work includes data preparation, model development and production monitoring.',
+  },
+  {
+    q: 'What is the difference between AI, ML and generative AI?',
+    a: 'AI is the broader field of intelligent systems. Machine learning is a subset that learns patterns from data. Generative AI uses models to create content or responses. An application can combine all three.',
+  },
+  {
+    q: 'When should a business choose custom ML instead of an off-the-shelf tool?',
+    a: 'Custom ML is useful when a unique workflow, proprietary data, integration requirement or performance constraint is not addressed by existing products. Compare custom development with simpler rules and commercial software first.',
+  },
+  {
+    q: 'How much do AI and machine learning development services cost?',
+    a: 'Costs depend on data readiness, labeling, model complexity, infrastructure, integration, validation and support. Discovery helps define a scoped estimate; there is no universal price for a production ML system.',
+  },
+  {
+    q: 'How long does an AI/ML project take?',
+    a: 'A narrow feasibility study or pilot may take weeks. A production system can take months when data pipelines, integration, testing and governance are involved. A realistic timeline follows a review of scope and data.',
+  },
+  {
+    q: 'How much data do we need to train an ML model?',
+    a: 'The amount depends on the task, diversity of examples, label quality and model choice. A small but representative dataset may support a useful baseline; larger or more varied tasks may require more data.',
+  },
+  {
+    q: 'Can machine learning integrate with our existing CRM, ERP or applications?',
+    a: 'Yes, when data access, APIs and permission controls are suitable. Integration can use real-time endpoints or scheduled batch predictions, depending on latency, reliability and operational requirements.',
+  },
+  {
+    q: 'How do you measure model performance and business value?',
+    a: 'Choose technical metrics such as precision, recall or forecast error, then connect them to a business baseline such as review workload or stockouts. Monitor both after rollout to detect performance changes.',
+  },
+  {
+    q: 'How is AI/ML maintained after deployment?',
+    a: 'MLOps supports model versioning, monitoring, drift detection, incident response and retraining when justified. Ownership, alert thresholds and review frequency should be agreed during implementation.',
+  },
+];
+
+const services = [
+  {
+    icon: '/ai-ml/icons/machine-learning-consulting-icon.svg',
+    kicker: 'Strategy, feasibility, architecture',
+    title: 'Machine Learning Consulting',
+    href: '/services/machine-learning',
+    text: 'Evaluate AI readiness, identify high-value ML use cases and define the data, architecture, evaluation criteria and investment needed to move forward. Start with a realistic feasibility assessment before committing to model development.',
+  },
+  {
+    icon: '/ai-ml/icons/computer-vision-development-icon.svg',
+    kicker: 'Detection, inspection, imaging',
+    title: 'Computer Vision Development',
+    href: '/solutions/computer-vision-image-recognition',
+    text: 'Build systems that interpret images and video for visual inspection, object detection, classification and measurement. Validate models against representative lighting, camera positions and operating conditions before deployment.',
+  },
+  {
+    icon: '/ai-ml/icons/mlops-consulting-icon.svg',
+    kicker: 'Deployment, monitoring, model lifecycle',
+    title: 'MLOps Consulting',
+    href: '/services/mlops-setup',
+    text: 'Design repeatable training, deployment and monitoring workflows for machine learning models. Establish model registries, experiment tracking, version control, release checks, drift alerts and retraining criteria for maintainable ML operations.',
+  },
+  {
+    icon: '/ai-ml/icons/healthcare-ai-consulting-icon.svg',
+    kicker: 'Healthcare readiness, governance',
+    title: 'Healthcare AI Consulting',
+    href: '/industries/ai-for-healthcare',
+    text: 'Assess healthcare and wellness AI opportunities, from administrative forecasting to operational analytics. Plan representative data, privacy safeguards, clinical or operational validation, and human oversight appropriate to the intended use.',
+  },
+  {
+    icon: '/ai-ml/icons/machine-learning-development-icon.svg',
+    kicker: 'Custom training, validation, integration',
+    title: 'Machine Learning Development',
+    href: '/services/machine-learning-development',
+    text: 'Train and validate custom ML models for classification, regression, anomaly detection and recommendations. Connect predictions to applications through APIs or batch jobs, with testing against agreed technical and business metrics.',
+  },
+  {
+    icon: '/ai-ml/icons/ai-automation-services-icon.svg',
+    kicker: 'Workflows, exception routing',
+    title: 'AI Automation Services',
+    href: '/solutions/ai-automation',
+    text: 'Automate repeatable decisions and route exceptions for review. Keep people responsible for consequential actions.',
+  },
+  {
+    icon: '/ai-ml/icons/predictive-analytics-services-icon.svg',
+    kicker: 'Forecasting, risk scores, planning',
+    title: 'Predictive Analytics Services',
+    href: '/solutions/predictive-analytics',
+    text: 'Turn historical and current business data into forecasts, risk scores and decision support. Evaluate forecast accuracy, uncertainty and model performance across relevant segments, then integrate results into planning and reporting workflows.',
+  },
+];
+
+const outcomes = [
+  { title: 'Predictive intelligence', text: 'Forecast demand, identify risks and prioritize decisions using historical and real-time data.' },
+  { title: 'Intelligent automation', text: 'Combine model outputs, business logic and review workflows to reduce repetitive manual work.' },
+  { title: 'Production ML systems', text: 'Design for testing, integration, versioning, monitoring and controlled updates.' },
+];
+
+const solutions = [
+  { title: 'Forecasting & planning', text: 'Estimate future demand, workload or risk. Compare forecast error against a simple baseline and plan how uncertainty is communicated.' },
+  { title: 'Classification & anomaly detection', text: 'Identify unusual transactions, service requests or defects. Balance missed cases, false alerts and human review capacity.' },
+  { title: 'Recommendation & personalization', text: 'Rank products, content or offers using user behavior and relevant context. Evaluate relevance, diversity and business outcomes.' },
+  { title: 'Computer vision & visual inspection', text: 'Interpret image or video inputs for detection and classification. Test performance under realistic operating conditions.' },
+];
+
+const icon = {
+  megaphone: '<path d="M5 10v4h2.2L13 18V6L7.2 10H5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9.2a3.4 3.4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.2 14.2v1.8a1.4 1.4 0 0 0 1 1.3L11.2 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  cart: '<path d="M4 6h2.2l1.2 9h9.4l1.6-6.2H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="18.2" r="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.2" cy="18.2" r="1.2" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  stethoscope: '<path d="M8 4.2v6.1a3 3 0 0 0 6 0V7.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.4 4.2h3.2M12.4 4.2h3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 10.4v1.3a3.3 3.3 0 0 0 3.3 3.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="18.6" cy="15" r="1.7" fill="none" stroke="currentColor" stroke-width="1.7"/>',
+  crane: '<path d="M8 20V5.5M8 7.5h10.5M16.8 7.5v4.2M5.5 20H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 5.5 5.2 8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M15.6 11.7h2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
+  bill: '<rect x="3.2" y="6.5" width="17.6" height="11" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 9.1v5.8M10.5 10.3c.3-.6 2.7-.7 3.1.5.3.8-.3 1.2-1.6 1.5s-1.9.8-1.5 1.6c.4.7 2.5.8 3.1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>',
+  car: '<path d="M4 14.5 6.1 9.8A1.6 1.6 0 0 1 7.6 9h8.8a1.6 1.6 0 0 1 1.5.8l2.1 4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 14.5h16v3.2H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="7.4" cy="17.7" r="1.15" fill="currentColor"/><circle cx="16.6" cy="17.7" r="1.15" fill="currentColor"/>',
+};
+
+const industries = [
+  { title: 'Marketing & Advertising', icon: 'megaphone', text: 'Use predictive signals to allocate budgets and understand customer behavior.', points: ['Propensity scoring', 'Campaign performance prediction', 'Churn analysis'] },
+  { title: 'E-commerce & Retail', icon: 'cart', text: 'Improve merchandising and inventory decisions with demand signals and relevant recommendations.', points: ['Demand forecasting', 'Recommendation models', 'Inventory risk alerts'] },
+  { title: 'Healthcare & Wellness', icon: 'stethoscope', text: 'Support operational planning and administrative workflows; validate intended use and privacy requirements.', points: ['Appointment demand', 'Capacity planning'] },
+  { title: 'Logistics & Supply Chain', icon: 'crane', text: 'Respond to demand fluctuations to support better resource allocation.', points: ['ETA prediction', 'Inventory planning', 'Supplier risk scoring'] },
+  { title: 'Fintech & Financial Services', icon: 'bill', text: 'Assist risk and fraud review using validated, explainable signals and human oversight.', points: ['Anomaly detection', 'Fraud risk scoring', 'Transaction classification'] },
+  { title: 'Automotive', icon: 'car', text: 'Use vehicle, service and visual data to support maintenance and inspection decisions.', points: ['Predictive maintenance', 'Defect detection', 'Parts demand forecasting'] },
+];
+
+const logo = {
+  tf: '/stack/tensorflow.png',
+  torch: '/stack/pytorch.png',
+  keras: '/stack/keras.png',
+  sklearn: '/stack/sklearn.png',
+  lgbm: '/stack/lightgbm.png',
+  aws: '/stack/aws.png',
+  azure: '/stack/azure.webp',
+  vertex: '/stack/vertex.webp',
+  gpt: '/stack/openai.png',
+  hf: '/stack/huggingface.png',
+  spacy: '/stack/spacy.png',
+  nltk: '/stack/nltk.webp',
+  rasa: '/stack/rasa.webp',
+  cv: '/stack/opencv.png',
+  mp: '/stack/mediapipe.webp',
+  det: '/stack/detectron.webp',
+  yolo: '/stack/yolo.png',
+  claude: '/stack/claude.png',
+  pplx: '/stack/perplexity.png',
+  sd: '/stack/stable.webp',
+  dalle: '/stack/openai.png',
+  llama: '/stack/llama.webp',
+  diff: '/stack/huggingface.png',
+  chain: '/stack/langchain.webp',
+  graph: '/stack/langgraph.webp',
+  grok: '/stack/grok.png',
+  mlflow: '/stack/mlflow.webp',
+  kubeflow: '/stack/kubeflow.webp',
+  wb: '/stack/wb.webp',
+  docker: '/stack/docker.png',
+  k8s: '/stack/kubernetes.png',
+  pine: '/stack/pinecone.webp',
+  weave: '/stack/weaviate.webp',
+  faiss: '/stack/faiss.webp',
+  milvus: '/stack/milvus.webp',
+  chroma: '/stack/chroma.webp',
+};
+
+const stack = [
+  ['AI Frameworks', [['TensorFlow', 'tf'], ['PyTorch', 'torch'], ['Keras', 'keras'], ['Scikit-Learn', 'sklearn'], ['LightGBM', 'lgbm']]],
+  ['Cloud AI', [['AWS SageMaker', 'aws'], ['Azure AI', 'azure'], ['Google Vertex AI', 'vertex']]],
+  ['NLP & LLMs', [['OpenAI GPT', 'gpt'], ['HuggingFace', 'hf'], ['spaCy', 'spacy'], ['NLTK', 'nltk'], ['Rasa NLP', 'rasa']]],
+  ['Computer Vision', [['OpenCV', 'cv'], ['MediaPipe', 'mp'], ['Detectron2', 'det'], ['YOLO', 'yolo']]],
+  ['Generation AI', [['ChatGPT', 'gpt'], ['Claude', 'claude'], ['Perplexity', 'pplx'], ['Stable Diffusion', 'sd'], ['DALL.E', 'dalle'], ['Meta Llama', 'llama'], ['Diffusers', 'diff'], ['LangChain', 'chain'], ['LangGraph', 'graph'], ['Grok', 'grok']]],
+  ['MLOps', [['MLflow', 'mlflow'], ['Kubeflow', 'kubeflow'], ['W&B', 'wb'], ['Docker', 'docker'], ['Kubernetes', 'k8s']]],
+  ['Vector Databases', [['Pinecone', 'pine'], ['Weaviate', 'weave'], ['FAISS', 'faiss'], ['Milvus', 'milvus'], ['ChromaDB', 'chroma']]],
+];
+
+const steps = [
+  { num: '01', above: true, title: 'Discovery & feasibility', text: 'Identify the decision or task, baseline performance and cost of errors. Evaluate whether ML adds value over rules or analytics.', out: 'Use-case brief + success metrics' },
+  { num: '02', above: false, title: 'Data readiness', text: 'Audit source data, labels, quality, representativeness and access. Plan feature pipelines and privacy controls, including leakage.', out: 'Data assessment + preparation plan' },
+  { num: '03', above: true, title: 'Model development', text: 'Choose a baseline, train candidate models and compare results on held-out data. Select metrics suited to the decision, including error rates and operational cost.', out: 'Model prototype + evaluation report' },
+  { num: '04', above: false, title: 'Integration & validation', text: 'Connect model outputs to approved systems through APIs or batch pipelines. Test latency, failure behavior and realistic operating conditions.', out: 'Tested integration + release criteria' },
+  { num: '05', above: true, title: 'Deployment & monitoring', text: 'Version models, track quality and drift, define alerts and rollback, and document retraining and support responsibilities.', out: 'Production handoff + monitoring plan' },
+];
+
+const visionSteps = [
+  { num: '01', title: 'Capture', text: 'Collect representative images and label relevant defect categories.' },
+  { num: '02', title: 'Train & validate', text: 'Compare candidate detection or classification models on held-out images.' },
+  { num: '03', title: 'Integrate', text: 'Send model signals to the review queue or production system.' },
+  { num: '04', title: 'Monitor', text: 'Measure false rejects, missed defects, latency and changes in operating conditions.' },
+];
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+---
+
+<Header />
+<div class="aml relative min-h-screen overflow-x-clip">
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-24 pt-40 sm:px-8 md:pb-32 md:pt-48">
+    <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-electric/15 blur-[120px]"></div>
+      <div class="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-cyan/10 blur-[110px]"></div>
+      <div class="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-violet/10 blur-[100px]"></div>
+    </div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[300px]" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-70%] h-[200%] rotate-180 opacity-70"></div>
+    </div>
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-dusk/55" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-dusk/80">Artificial Intelligence &amp; ML</span>
+        </nav>
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Applied intelligence for US businesses</span>
+        <h1 class="mt-6 font-display text-3xl font-bold leading-[1.18] text-dusk sm:text-4xl md:text-5xl">AI and Machine Learning <span class="text-gradient">Development Services</span></h1>
+        <p class="mt-7 max-w-2xl text-base leading-relaxed text-dusk/70 md:text-lg">Turn business data into predictions, intelligent decisions and dependable automation. DigiWorks AI helps US businesses design, develop and integrate machine learning models and applied AI systems around real operational needs.</p>
+        <div class="mt-10 flex flex-wrap items-center gap-4">
+          <a class="btn-primary" href="#inquiry">Discuss your AI project <span aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="#services">Explore our AI &amp; ML services</a>
+        </div>
+      </div>
+      <div class="hud relative w-full overflow-hidden rounded-3xl border border-white/10">
+        <img src="/ai-ml/dashboard.webp" alt="Illustrative machine learning dashboard with forecasting and model monitoring" class="h-auto w-full" width="1920" height="1080" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">From data to decisions</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Build AI that works in your business</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Move beyond proof-of-concept models. Plan data quality, business acceptance criteria, deployment and monitoring together so AI supports a real decision or workflow.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {outcomes.map((item) => (
+          <article class="glass rounded-3xl p-7">
+            <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative !pt-0">
+    <div class="mx-auto max-w-3xl">
+      <span class="chip">AI &amp; ML explained</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">What are AI and machine learning development services?</h2>
+      <p class="mt-5 text-base leading-relaxed text-dusk/70">AI and machine learning development services involve creating software that learns from data, detects patterns, predicts outcomes or supports decisions. A typical engagement combines feasibility analysis, data engineering, model training, validation, integration and ongoing monitoring. The right approach depends on your workflow, data and risk requirements.</p>
+      <p class="mt-4 text-base leading-relaxed text-dusk/70">Not every problem needs a complex model. A good feasibility assessment compares ML against simpler alternatives, then establishes a baseline and measures whether a model actually improves the business process.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative" id="services">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="chip">Our AI &amp; ML capabilities</span>
+        <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">End-to-end AI and machine learning services</h2>
+        <p class="mt-5 text-base leading-relaxed text-dusk/70">Combine specialized consulting, applied AI engineering and operational support to address your business priorities. Explore the seven services below.</p>
+      </div>
+      <div class="mt-14 grid gap-6 md:grid-cols-2">
+        {services.map((item) => (
+          <article class="glass flex h-full flex-col rounded-3xl p-8">
+            <div class="flex items-center gap-3">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+              <p class="text-sm font-semibold text-cyan">{item.kicker}</p>
+            </div>
+            <h3 class="mt-4 font-display text-xl font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href={item.href}>Explore {item.title} →</a>
+          </article>
+        ))}
+        <article class="dw-ink rounded-3xl p-8">
+          <h3 class="font-display text-xl font-bold text-dusk">Not sure where to start?</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Share your decision problem and available data. We can discuss feasibility, the right technology and a phased development plan.</p>
+          <a class="btn-primary mt-6" href="#inquiry">Talk to our team</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <span class="chip">Decision intelligence</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Custom AI and machine learning solutions</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Start with the decision that needs to improve, then choose a model only when it beats a simpler baseline.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        {solutions.map((item) => (
+          <article class="glass rounded-3xl p-7">
+            <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Visual inspection</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">How computer vision inspection works</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">A computer vision system can flag images for review, allowing operators to focus on uncertain or potentially defective items.</p>
+      <div class="mt-10 grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <ol class="space-y-5">
+          {visionSteps.map((step) => (
+            <li class="flex gap-4">
+              <span class="font-display text-lg font-bold text-[#1d4ed8]">{step.num}</span>
+              <div>
+                <h3 class="font-display text-base font-bold text-dusk">{step.title}</h3>
+                <p class="mt-1 text-sm leading-relaxed text-dusk/70">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-6 text-sm leading-relaxed text-dusk/55">Example acceptance criteria: an agreed balance of defect recall and false alarms. Concept graphic, not a client result or actual model output.</p>
+      </div>
+      <img src="/ai-ml/inspection.webp" alt="Computer vision inspection concept showing passing parts and a defect flagged for review" width="960" height="540" class="h-auto w-full rounded-3xl" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative !pt-0" id="industries">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Industry applications</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">AI and machine learning solutions across industries</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Adapt model objectives, data and operational requirements to your industry. These are potential applications, not claims of completed projects.</p>
+      <div class="dw-ind" id="aml-ind">
+        <div class="dw-ind-nav">
+          {industries.map((item, index) => (
+            <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={index} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icon[item.icon]} />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div class="dw-ind-stage">
+          {industries.map((item, index) => (
+            <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={index}>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light dw-stack-sec relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Technology that fits the task</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">AI and ML technology stack</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Choose tools according to task quality, privacy, latency, deployment constraints and total cost. Examples of technologies to evaluate include:</p>
+      <div class="dw-stack">
+        {stack.map(([label, tools]) => (
+          <div class="dw-stack-row">
+            <div class="dw-stack-label">{label}</div>
+            <div class="dw-stack-tools">
+              {tools.map(([name, key]) => (
+                <span class="dw-stack-chip"><img src={logo[key]} alt="" width="24" height="24" /><span>{name}</span></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-sm text-dusk/55">Technology examples do not imply vendor partnerships or certifications.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="process">
+    <div class="relative mx-auto max-w-6xl">
+      <div class="flex justify-center"><span class="chip">Clear deliverables</span></div>
+      <h2 class="dw-proc-title">Our AI and machine learning development process</h2>
+      <p class="dw-proc-lead">Define measurable milestones from feasibility to production. Each stage reduces uncertainty and establishes what the team will deliver.</p>
+      <ol class="dw-proc">
+        {steps.map((step) => (
+          <li class:list={['dw-proc-step', step.above ? 'is-above' : 'is-below']}>
+            <span class="dw-proc-num">{step.num}</span>
+            <span class="dw-proc-line" aria-hidden="true"></span>
+            <div class="dw-proc-copy">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <p class="dw-proc-out">{step.out}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-3xl">
+      <span class="chip">Risk &amp; reliability</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Responsible AI, model quality and security</h2>
+      <p class="mt-5 text-base leading-relaxed text-dusk/70">AI decisions can be inaccurate, biased or unreliable when training data and operating conditions change. Plan the right controls before deploying models into production.</p>
+      <div class="mt-8 space-y-4">
+        <article class="glass rounded-3xl p-6"><h3 class="font-display text-lg font-bold text-dusk">Data privacy &amp; access</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Define collection, consent where applicable, access, retention and encryption requirements. Assess sector-specific obligations with qualified specialists.</p></article>
+        <article class="glass rounded-3xl p-6"><h3 class="font-display text-lg font-bold text-dusk">Model evaluation &amp; fairness</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Test representative data, subgroup performance where relevant, and leakage. Do not use scores as unquestioned facts for consequential decisions.</p></article>
+        <article class="glass rounded-3xl p-6"><h3 class="font-display text-lg font-bold text-dusk">Operational monitoring</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Track drift, latency, quality and cost. Set ownership, alerts, rollback criteria and a validated retraining process.</p></article>
+      </div>
+      <p class="mt-4 text-sm text-dusk/55">Compliance depends on the use case, complete implementation and operating environment. No blanket compliance or certification is implied.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Choose the right AI approach</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Traditional machine learning vs. generative AI</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">The two categories can complement each other, but they address different primary tasks.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <article class="glass rounded-3xl p-7">
+          <h3 class="font-display text-lg font-bold text-dusk">AI &amp; machine learning</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dusk/70">Predict, classify, detect, recommend and optimize. Examples: demand forecasts, fraud risk scoring, image inspection and churn prediction.</p>
+        </article>
+        <article class="glass rounded-3xl p-7">
+          <h3 class="font-display text-lg font-bold text-dusk">Generative AI</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dusk/70">Draft, summarize and support knowledge applications and copilots. Review outputs before they reach customers or records.</p>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="/services/generative-ai-development">Explore generative AI development →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative !pt-0">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Evaluate our approach</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Choose an AI and machine learning development partner with a clear plan</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Ask about the business baseline, model evaluation method, data governance and deployment responsibilities. Our proposed delivery approach connects consulting, engineering and operations around agreed acceptance criteria.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <article class="glass rounded-3xl p-7"><h3 class="font-display text-lg font-bold text-dusk">Business-first scope</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Start with a concrete task and an outcome that can be measured.</p></article>
+        <article class="glass rounded-3xl p-7"><h3 class="font-display text-lg font-bold text-dusk">Transparent trade-offs</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Compare model options, evaluation metrics and costs before scaling.</p></article>
+        <article class="glass rounded-3xl p-7"><h3 class="font-display text-lg font-bold text-dusk">Maintainable delivery</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">Plan deployment, documentation and ownership from the start.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <span class="chip">Engagement options</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">How an AI/ML development engagement is scoped</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">A discovery discussion helps establish the right scope.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {[
+          ['Consulting & assessment', 'For teams evaluating feasibility and identifying a practical ML roadmap.'],
+          ['Pilot or proof of concept', 'For validating a focused problem with representative data and clear success metrics.'],
+          ['Production development', 'For teams ready to integrate, validate and operate AI within existing systems.'],
+        ].map(([title, text], index) => (
+          <article class="group relative h-full">
+            <div class="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" style="background:radial-gradient(420px circle at 50% 50%, rgba(0,82,179,0.28), transparent 65%)"></div>
+            <div class="glass glare hud relative h-full overflow-hidden p-7">
+              <div class="g-border absolute inset-0 rounded-3xl" aria-hidden="true"></div>
+              <div class="flex items-start justify-between">
+                <span class="bg-gradient-to-br from-cyan to-violet bg-clip-text font-display text-3xl font-extrabold text-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100">{String(index + 1).padStart(2, '0')}</span>
+                <span class="flex h-8 w-8 items-center justify-center rounded-full border border-dusk/10 text-xs text-dusk/45 transition-all duration-300 group-hover:rotate-45 group-hover:border-coral/60 group-hover:text-coral" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="mt-3 font-display text-lg font-bold text-dusk md:text-xl">{title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-dusk/70">{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex justify-center">
+        <a class="btn-primary" href="#inquiry">Request a project discussion</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-electric/15 blur-[120px]"></div>
+      <div class="absolute -right-24 top-1/3 h-80 w-80 rounded-full bg-cyan/10 blur-[110px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-3xl">
+      <div class="mx-auto max-w-3xl text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold leading-snug text-dusk sm:text-3xl md:text-4xl"><span class="text-gradient">AI and machine learning development FAQs</span></h2>
+        <div class="mx-auto mt-5 h-[3px] w-24 rounded-full bg-gradient-to-r from-cyan via-electric to-violet" aria-hidden="true"></div>
+        <p class="mt-5 text-base leading-relaxed text-dusk/75">Direct answers to help technology leaders plan an AI/ML engagement.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden rounded-3xl">
+            <div class="g-border absolute inset-0 rounded-3xl" aria-hidden="true"></div>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="dw-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Explore AI directly with DigiWorks</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">No worries, you can't break anything. Our experts are ready to power your AI journey.</p>
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-coral/15 blur-[120px]"></div>
+      <div class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-violet/15 blur-[110px]"></div>
+    </div>
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build the right AI solution <span class="text-gradient">for your business.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your goals, existing systems and requirements. We can discuss a practical development path, project scope and next steps.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80">
+              <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>
+              +1 737 394 5488
+            </a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What are you building? Tell us about your project…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="group relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <span class="absolute right-3 top-3 text-xl leading-none">🇺🇸</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=716%20Congress%20Ave%20%23200%2C%20Austin%2C%20TX%2078701%2C%20USA" target="_blank" rel="noopener noreferrer" class="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-cyan/80 hover:text-cyan">View on Map</a>
+          </div>
+        </div>
+        <div class="group relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute right-3 top-3 text-xl leading-none">🇬🇧</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+            <a href="https://www.google.com/maps/search/?api=1&query=London%2C%20United%20Kingdom" target="_blank" rel="noopener noreferrer" class="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-cyan/80 hover:text-cyan">View on Map</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script is:inline>
+  const industries = document.getElementById('aml-ind');
+  industries?.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      industries.querySelectorAll('.dw-ind-tab').forEach((item) => {
+        const on = item === tab;
+        item.classList.toggle('is-on', on);
+        item.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      industries.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+        panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+      });
+    });
+  });
+</script>
+
+<style is:global>
+  .aml { background: rgb(10, 18, 30); }
+  .aml .dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  .aml .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  .aml .dw-ind-tab svg { width: 22px; height: 22px; flex: none; }
+  .aml .dw-ind-tab:hover { background: #f6f8fb; }
+  .aml .dw-ind-tab.is-on, .aml .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #2563eb; }
+  .aml .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  .aml .dw-ind-panel.is-on { display: block; }
+  .aml .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  .aml .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  .aml .dw-ind-panel li { display: list-item; list-style: disc; }
+  .aml .dw-ind-panel li::marker { color: #3c4c5e; }
+  .aml .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    .aml .dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    .aml .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    .aml .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+  .aml summary { list-style: none; }
+  .aml summary::-webkit-details-marker { display: none; }
+  .aml details[open] .dw-plus { transform: rotate(45deg); }
+  .aml .dw-plus { transition: transform 0.3s; }
+  .aml .dw-light { background: #fff; color: #122033; }
+  .aml .dw-light :is(h2, h3, .text-dusk, strong) { color: #102033; }
+  .aml .dw-light :is(.text-dusk\/70, .text-dusk\/55, .text-dusk\/45) { color: #526277; }
+  .aml .dw-light .chip { color: #1a4fd8; background: #eef4ff; border-color: transparent; }
+  .aml .dw-light .glass {
+    background: #fff;
+    border: 1px solid #e3ebf4;
+    box-shadow: 0 12px 32px rgba(16, 32, 51, 0.06);
+    backdrop-filter: none;
+  }
+  .aml .dw-proc-title { margin: 1.1rem auto 0; max-width: 16em; text-align: center; color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.2; }
+  .aml .dw-proc-lead { margin: 1rem auto 0; max-width: 42rem; text-align: center; color: rgba(255, 255, 255, 0.75); font-size: 1rem; line-height: 1.6; }
+  .aml .dw-proc { position: relative; display: flex; flex-direction: column; gap: 1.75rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .aml .dw-proc-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+  .aml .dw-proc-num { position: static; display: grid; width: 2.6rem; height: 2rem; place-items: center; background: #2f6bff; color: #fff; font-weight: 700; }
+  .aml .dw-proc-line { display: block; width: 100%; height: 3px; margin: 0.7rem 0 0.9rem; background: #2f6bff; }
+  .aml .dw-proc-copy h3 { margin: 0; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  .aml .dw-proc-copy p { margin: 0.5rem 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; line-height: 1.55; }
+  .aml .dw-proc-copy .dw-proc-out { color: #5eb6ff; }
+  @media (min-width: 1000px) {
+    .aml .dw-proc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; min-height: 34rem; margin-top: 4.5rem; }
+    .aml .dw-proc::before { content: ""; position: absolute; top: 50%; left: 4%; right: 4%; height: 3px; background: #2f6bff; }
+    .aml .dw-proc-line { display: none; }
+    .aml .dw-proc-step { position: relative; min-height: 34rem; align-items: center; text-align: center; }
+    .aml .dw-proc-num { position: absolute; top: 50%; left: 50%; z-index: 1; transform: translate(-50%, -50%); }
+    .aml .dw-proc-copy { position: absolute; left: 0.35rem; right: 0.35rem; }
+    .aml .dw-proc-copy h3, .aml .dw-proc-copy p { font-size: 0.86rem; }
+    .aml .dw-proc-copy h3 { font-size: 1rem; }
+    .aml .is-above .dw-proc-copy { bottom: calc(50% + 1.8rem); }
+    .aml .is-below .dw-proc-copy { top: calc(50% + 1.8rem); }
+  }
+  .aml .dw-light.dw-stack-sec { background: #f4f7fb; }
+  .aml .dw-stack { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 2.25rem; }
+  .aml .dw-stack-row { display: grid; grid-template-columns: 1fr; gap: 0.7rem; align-items: center; padding: 0.7rem; background: #fff; border: 1px solid #e6eef6; border-radius: 0.85rem; }
+  .aml .dw-stack-label { display: flex; align-items: center; justify-content: center; align-self: center; min-height: 3.4rem; padding: 0.85rem 1rem; border-radius: 0.55rem; background: #2f6bff; color: #fff; font-weight: 700; text-align: center; }
+  .aml .dw-stack-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; padding: 0.2rem 0.35rem; }
+  .aml .dw-stack-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.38rem 0.85rem 0.38rem 0.45rem; border: 1px solid #d5e0ec; border-radius: 999px; background: #fff; color: #1b2a3a; font-size: 0.95rem; line-height: 1; }
+  .aml .dw-stack-chip img { width: 1.35rem; height: 1.35rem; flex: none; object-fit: contain; }
+  @media (min-width: 800px) {
+    .aml .dw-stack-row { grid-template-columns: 230px 1fr; }
+    .aml .dw-stack-label { min-height: 4.6rem; }
+  }
+  .aml .dw-ink { background: #0a121e; }
+  .aml .dw-light .dw-ink h3,
+  .aml .dw-light .dw-ink .text-dusk { color: #fff; }
+  .aml .dw-light .dw-ink p { color: rgba(255, 255, 255, 0.78); }
+</style>

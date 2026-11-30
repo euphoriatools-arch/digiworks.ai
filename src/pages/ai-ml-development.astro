@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AiMlLanding from '../components/AiMlLanding.astro';
+
+const title = 'AI and Machine Learning Development Services | DigiWorks AI';
+const description = 'DigiWorks AI helps US businesses design, develop and integrate machine learning models and applied AI systems around real operational needs.';
+const faqs = [
+  { q: 'What are AI and machine learning development services?', a: 'They cover the design, training, evaluation, integration and operation of software that uses AI or ML to recognize patterns, predict outcomes or assist decisions. Typical work includes data preparation, model development and production monitoring.' },
+  { q: 'What is the difference between AI, ML and generative AI?', a: 'AI is the broader field of intelligent systems. Machine learning is a subset that learns patterns from data. Generative AI uses models to create content or responses. An application can combine all three.' },
+  { q: 'When should a business choose custom ML instead of an off-the-shelf tool?', a: 'Custom ML is useful when a unique workflow, proprietary data, integration requirement or performance constraint is not addressed by existing products. Compare custom development with simpler rules and commercial software first.' },
+  { q: 'How much do AI and machine learning development services cost?', a: 'Costs depend on data readiness, labeling, model complexity, infrastructure, integration, validation and support. Discovery helps define a scoped estimate; there is no universal price for a production ML system.' },
+  { q: 'How long does an AI/ML project take?', a: 'A narrow feasibility study or pilot may take weeks. A production system can take months when data pipelines, integration, testing and governance are involved. A realistic timeline follows a review of scope and data.' },
+  { q: 'How much data do we need to train an ML model?', a: 'The amount depends on the task, diversity of examples, label quality and model choice. A small but representative dataset may support a useful baseline; larger or more varied tasks may require more data.' },
+  { q: 'Can machine learning integrate with our existing CRM, ERP or applications?', a: 'Yes, when data access, APIs and permission controls are suitable. Integration can use real-time endpoints or scheduled batch predictions, depending on latency, reliability and operational requirements.' },
+  { q: 'How do you measure model performance and business value?', a: 'Choose technical metrics such as precision, recall or forecast error, then connect them to a business baseline such as review workload or stockouts. Monitor both after rollout to detect performance changes.' },
+  { q: 'How is AI/ML maintained after deployment?', a: 'MLOps supports model versioning, monitoring, drift detection, incident response and retraining when justified. Ownership, alert thresholds and review frequency should be agreed during implementation.' },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/ai-ml-development.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <AiMlLanding />
+</BaseLayout>
