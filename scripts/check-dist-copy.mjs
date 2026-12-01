@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { cloudAndDevopsCopy } from '../src/data/copy/cloud-and-devops.ts';
-import { dataEngineeringCopy } from '../src/data/copy/data-engineering.ts';
 import { idpCopy } from '../src/data/copy/intelligent-document-processing.ts';
 import { mlDevelopmentCopy } from '../src/data/copy/machine-learning-development.ts';
 import { aiSecurityCopy } from '../src/data/copy/ai-security.ts';
@@ -141,7 +140,6 @@ bodyLinksInFile('services/ai-agent-development.html', agentCopy, 'agent');
 const serviceCopies = [
   ['services/ai-security.html', aiSecurityCopy, 'ai-security'],
   ['services/cloud-and-devops.html', cloudAndDevopsCopy, 'cloud-and-devops'],
-  ['services/data-engineering.html', dataEngineeringCopy, 'data-engineering'],
   ['services/intelligent-document-processing.html', idpCopy, 'idp'],
   ['services/machine-learning-development.html', mlDevelopmentCopy, 'ml-development'],
   ['services/artificial-intelligence.html', artificialIntelligenceCopy, 'artificial-intelligence'],

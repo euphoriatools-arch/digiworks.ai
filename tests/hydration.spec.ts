@@ -6,7 +6,6 @@ const pages = [
   { path: '/services/ai-agent-development.html', name: 'ai-agent-development', h1Max: [2, 3] },
   { path: '/services/ai-security.html', name: 'ai-security', h1Max: [3, 5] },
   { path: '/services/cloud-and-devops.html', name: 'cloud-and-devops', h1Max: [3, 5] },
-  { path: '/services/data-engineering.html', name: 'data-engineering', h1Max: [3, 5] },
   { path: '/services/intelligent-document-processing.html', name: 'intelligent-document-processing', h1Max: [3, 5] },
   { path: '/services/machine-learning-development.html', name: 'machine-learning-development', h1Max: [3, 5] },
   { path: '/services/artificial-intelligence.html', name: 'artificial-intelligence', h1Max: [3, 5] },

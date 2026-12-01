@@ -1,0 +1,533 @@
+---
+import Header from './Header.astro';
+
+const faqs = [
+  { q: 'What are data engineering services?', a: 'Data engineering services design, build and maintain systems that collect, transform, store and deliver reliable data for reporting, analytics and AI. They can include data integration, ETL or ELT pipelines, data warehousing, migration and quality management.' },
+  { q: 'What is the difference between data engineering and data analytics?', a: 'Data engineering builds the infrastructure and reliable datasets. Data analytics uses those datasets to answer business questions and guide decisions.' },
+  { q: 'What is the difference between ETL and ELT?', a: 'ETL transforms data before loading it into a destination. ELT loads data first, then uses the destination platform to transform it. The choice depends on governance, processing capacity and workload requirements.' },
+  { q: 'How much do data engineering services cost?', a: 'Cost depends on data sources, volume, quality, integration complexity, migration requirements, infrastructure and support. An initial assessment helps define scope and a realistic estimate.' },
+  { q: 'How long does a data engineering project take?', a: 'The timeline depends on data access, migration scope, platform choices and validation requirements. A focused pipeline can be scoped separately from a full platform modernization.' },
+  { q: 'Can you integrate CRM and ERP data?', a: 'Yes, when supported connectors, APIs or database access are available. Integration design should account for permissions, rate limits, schema changes and reconciliation.' },
+  { q: 'What does a modern data platform include?', a: 'A platform typically includes ingestion, processing, storage, orchestration, data quality, security and consumption layers. The architecture should match actual business requirements.' },
+  { q: 'How do you maintain data quality?', a: 'Define validation rules, ownership, freshness expectations, alerts and reconciliation. Document failures and recovery procedures so data issues can be investigated and resolved.' },
+  { q: 'Can data engineering support AI and machine learning?', a: 'Yes. Data engineering can provide versioned, accessible and validated datasets for training, evaluation, retrieval and inference workflows.' },
+  { q: 'How can we reduce migration disruption?', a: 'Assess dependencies, test migration on representative data, reconcile source and target records, plan cutover and rollback, and monitor replication lag where applicable.' },
+];
+
+const services = [
+  { icon: '/data-engineering/icons/cloud-migration-services-icon.svg', title: 'Cloud Migration Services', href: '/services/cloud-architecture-and-deployment', text: 'Move workloads to cloud environments with readiness assessment, staged migration and recovery planning.' },
+  { icon: '/data-engineering/icons/data-warehouse-engineering-icon.svg', title: 'Data Warehouse Engineering', href: '/services/data-and-cloud', text: 'Design analytical warehouses, dimensional models and scalable storage for consistent reporting.' },
+  { icon: '/data-engineering/icons/data-management-services-icon.svg', title: 'Data Management Services', href: '/services/data-and-cloud', text: 'Improve data quality, cataloging, access and stewardship throughout the data lifecycle.' },
+  { icon: '/data-engineering/icons/bi-consulting-icon.svg', title: 'BI Consulting', href: '/solutions/predictive-analytics', text: 'Define shared business metrics, semantic models and dashboards that help teams make informed decisions.' },
+  { icon: '/data-engineering/icons/data-migration-services-icon.svg', title: 'Data Migration Services', href: '/services/data-and-cloud', text: 'Transfer data between platforms with schema mapping, reconciliation and controlled cutover.' },
+  { icon: '/data-engineering/icons/data-integration-consulting-icon.svg', title: 'Data Integration Consulting', href: '/services/automation-and-integration', text: 'Connect CRM, ERP, APIs and other systems to reduce disconnected data and manual consolidation.' },
+  { icon: '/data-engineering/icons/data-pipeline-etl-development-icon.svg', title: 'Data Pipeline & ETL Development', href: '/services/real-time-data-streaming', text: 'Build batch or streaming pipelines that ingest, transform, validate and deliver dependable data.' },
+  { icon: '/data-engineering/icons/data-analytics-consulting-icon.svg', title: 'Data Analytics Consulting', href: '/services/predictive-modeling', text: 'Turn prepared datasets into actionable insights with analytical methods, reporting and decision support.' },
+];
+
+const outcomes = [
+  { title: 'Connected systems', text: 'Bring CRM, ERP, databases and APIs into a dependable data environment.' },
+  { title: 'Trusted reporting', text: 'Standardize definitions, validate records and improve data freshness.' },
+  { title: 'AI-ready foundation', text: 'Prepare governed, reusable datasets for machine learning and AI workloads.' },
+];
+
+const flow = [
+  { title: 'Sources', text: 'CRM / ERP / APIs', icon: '<path d="M5 7.2h14M5 12h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' },
+  { title: 'Ingest', text: 'Batch / streaming', icon: '<path d="M4.5 9h11.2M13.2 6.4 16.2 9l-3 2.6M4.5 15h11.2M13.2 12.4 16.2 15l-3 2.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { title: 'Transform', text: 'ETL / ELT / tests', icon: '<path d="M5 5.5h14l-4.2 6.2v5.1l-5.6 2.2v-7.3L5 5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>' },
+  { title: 'Store', text: 'Warehouse / lakehouse', icon: '<ellipse cx="12" cy="7" rx="6.2" ry="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.8 7v10c0 1.3 2.8 2.4 6.2 2.4s6.2-1.1 6.2-2.4V7" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5.8 12c0 1.3 2.8 2.4 6.2 2.4s6.2-1.1 6.2-2.4" fill="none" stroke="currentColor" stroke-width="1.7"/>' },
+  { title: 'Consume', text: 'BI / analytics / AI', icon: '<path d="M5 18.5V5.5M5 18.5h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.2 15.2V11M12 15.2V8.2M15.8 15.2v-2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' },
+];
+
+const industries = [
+  { title: 'Marketing & advertising', text: 'Unify campaign, CRM and attribution data across channels.' },
+  { title: 'E-commerce & retail', text: 'Connect product, sales and inventory data for reliable reporting.' },
+  { title: 'Healthcare & wellness', text: 'Integrate operational records with appropriate access and privacy controls.' },
+  { title: 'Logistics & supply chain', text: 'Connect shipment, carrier and supplier data for operational visibility.' },
+  { title: 'Fintech & financial services', text: 'Build governed transaction, reconciliation and reporting datasets.' },
+  { title: 'Automotive', text: 'Bring dealership, manufacturing and vehicle telemetry data together.' },
+];
+
+const stack = [
+  ['Cloud', [
+    ['AWS', '/data-engineering/stack/aws.svg'],
+    ['Azure', '/data-engineering/stack/azure.svg'],
+    ['Google Cloud', '/data-engineering/stack/googlecloud.svg'],
+  ]],
+  ['Storage', [
+    ['Snowflake', '/data-engineering/stack/snowflake.svg'],
+    ['BigQuery', '/data-engineering/stack/bigquery.svg'],
+    ['Databricks', '/data-engineering/stack/databricks.svg'],
+    ['Redshift', '/data-engineering/stack/redshift.svg'],
+  ]],
+  ['Processing', [
+    ['SQL', '/data-engineering/stack/sql.svg'],
+    ['Python', '/data-engineering/stack/python.svg'],
+    ['Apache Spark', '/data-engineering/stack/spark.svg'],
+    ['dbt', '/data-engineering/stack/dbt.svg'],
+  ]],
+  ['Orchestration', [
+    ['Airflow', '/data-engineering/stack/airflow.svg'],
+    ['Kafka', '/data-engineering/stack/kafka.svg'],
+    ['Azure Data Factory', '/data-engineering/stack/datafactory.svg'],
+  ]],
+  ['Analytics', [
+    ['Power BI', '/data-engineering/stack/powerbi.svg'],
+    ['Tableau', '/data-engineering/stack/tableau.svg'],
+    ['Looker', '/data-engineering/stack/looker.svg'],
+  ]],
+  ['Databases', [
+    ['PostgreSQL', '/data-engineering/stack/postgres.svg'],
+    ['MySQL', '/data-engineering/stack/mysql.svg'],
+    ['MongoDB', '/data-engineering/stack/mongo.svg'],
+  ]],
+];
+
+const steps = [
+  { num: '01', above: true, title: 'Discover', text: 'Audit sources, owners, business goals and constraints.', out: 'Source inventory + scope' },
+  { num: '02', above: false, title: 'Design', text: 'Select architecture, models, access and migration approach.', out: 'Architecture + rollout plan' },
+  { num: '03', above: true, title: 'Build', text: 'Implement ingestion, transformations and quality tests.', out: 'Pipelines + test suite' },
+  { num: '04', above: false, title: 'Validate', text: 'Reconcile data, test access and confirm acceptance criteria.', out: 'Validation report + cutover' },
+  { num: '05', above: true, title: 'Operate', text: 'Monitor freshness, failures, cost and recovery.', out: 'Runbooks + handoff' },
+];
+
+const quality = [
+  { title: 'Freshness', text: 'Time between source change and availability.' },
+  { title: 'Completeness', text: 'Expected records and fields present.' },
+  { title: 'Reliability', text: 'Successful runs and recovery from failures.' },
+  { title: 'Cost', text: 'Compute, storage and transfer per workload.' },
+];
+
+const plans = [
+  { title: 'Assessment & roadmap', text: 'Audit sources, quality and infrastructure; prioritize modernization opportunities.' },
+  { title: 'Focused implementation', text: 'Build a specific integration, pipeline or warehouse capability with measurable tests.' },
+  { title: 'Platform modernization', text: 'Plan and deliver migration, platform changes, governance and handoff in phases.' },
+];
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+---
+
+<Header />
+<div class="de relative min-h-screen overflow-x-clip">
+<main id="main">
+  <section class="relative isolate flex min-h-[720px] items-center overflow-hidden px-5 pb-24 pt-40 sm:px-8 md:min-h-[820px] md:pb-32 md:pt-48">
+    <img src="/data-engineering/hero.jpg" alt="" width="1536" height="864" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#070d16] via-[#070d16]/88 to-[#070d16]/35" aria-hidden="true"></div>
+    <div class="relative mx-auto w-full max-w-7xl">
+      <div class="max-w-2xl">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Data infrastructure for US businesses</span>
+        <h1 class="mt-6 font-display text-4xl font-bold leading-[1.12] text-dusk sm:text-5xl">Data Engineering <span class="text-gradient">Services</span></h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-dusk/80 md:text-lg">Connect your systems, trust your data, and build a foundation for better decisions. DigiWorks AI helps businesses modernize data platforms, integrate sources and develop reliable pipelines for analytics and AI.</p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a class="btn-primary" href="#inquiry">Discuss your data project <span aria-hidden="true">→</span></a>
+          <a class="btn-ghost" href="#services">Explore our services</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">From fragmented data to reliable insights</span>
+      <h2 class="mt-5 max-w-3xl font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Make your data work for your business</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Data engineering services build and maintain the pipelines, storage and integration systems that make reliable data available for business intelligence, analytics and artificial intelligence.</p>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {outcomes.map((item) => (
+          <article class="glass rounded-3xl p-7">
+            <h3 class="font-display text-xl font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative !pt-0" id="services">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Our capabilities</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">End-to-end data engineering services</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Choose a specialized service or combine capabilities to build a data platform around your business needs.</p>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="glass flex h-full flex-col rounded-3xl p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href={item.href}>Explore service →</a>
+          </article>
+        ))}
+      </div>
+      <div class="dw-ink mt-6 rounded-3xl p-8 md:flex md:items-center md:justify-between md:gap-8">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-dusk">Not sure where to start?</h3>
+          <p class="mt-3 max-w-2xl text-sm leading-relaxed text-dusk/70">Share your systems and business priorities. We can help define the next step.</p>
+        </div>
+        <a class="btn-primary mt-6 shrink-0 md:mt-0" href="#inquiry">Talk to a specialist</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <img src="/data-engineering/consulting.jpg" alt="Illustrative technical team reviewing data architecture on a large office display" width="1536" height="1024" class="h-auto w-full rounded-3xl" />
+      <div>
+        <span class="chip">Data engineering consulting</span>
+        <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">A practical roadmap for your data platform</h2>
+        <p class="mt-5 text-base leading-relaxed text-dusk/70">Whether you are modernizing legacy systems or building a new platform, start with an assessment of source systems, data quality, reporting needs and operational constraints. Define an architecture that balances performance, security, reliability and cost.</p>
+        <p class="mt-4 text-sm font-semibold leading-relaxed text-dusk">Typical outputs: architecture recommendation, prioritized roadmap and validation criteria.</p>
+        <a class="btn-primary mt-8" href="#inquiry">Discuss your architecture</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <span class="chip">A practical data platform</span>
+      <h2 class="mt-5 max-w-3xl font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">From raw data to business intelligence</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/75">This example shows how operational systems can supply governed data for dashboards, analytical applications and AI models.</p>
+      <ol class="dw-flow">
+        {flow.map((item, index) => (
+          <li>
+            <div class="dw-flow-card">
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
+              <div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            </div>
+            {index < flow.length - 1 && <span class="dw-flow-arrow" aria-hidden="true">→</span>}
+          </li>
+        ))}
+      </ol>
+      <p class="mt-6 text-sm font-semibold text-cyan">Cross-cutting controls: data quality · lineage · access permissions · monitoring</p>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 class="font-display text-lg font-bold text-dusk">ETL: transform before loading</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dusk/75">Clean, standardize and validate data before it reaches the destination.</p>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-bold text-dusk">ELT: load before transforming</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dusk/75">Land data first, then use the destination platform to process and curate it.</p>
+        </div>
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-dusk/55">Illustrative architecture, not a completed client implementation. Reference: Microsoft Azure Architecture Center, Extract, transform, load (ETL).</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative" id="industries">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Industry solutions</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Data engineering for your industry</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Build data platforms that reflect the systems, reporting needs and governance requirements of your organization. These are potential applications, not claims of completed projects.</p>
+      <ol class="dw-ind">
+        {industries.map((item, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light dw-stack-sec relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Platform-agnostic engineering</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Data engineering technology stack</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Select the right platform based on data volume, latency, compliance, team skills and total operating cost.</p>
+      <div class="dw-stack">
+        {stack.map(([label, tools]) => (
+          <div class="dw-stack-row">
+            <div class="dw-stack-label">{label}</div>
+            <div class="dw-stack-tools">
+              {tools.map(([name, icon]) => (
+                <span class="dw-stack-chip"><img src={icon} alt="" width="22" height="22" /><span>{name}</span></span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="mt-5 text-sm leading-relaxed text-dusk/55">Technology examples are subject to project requirements and confirmed team capabilities. Technology examples do not imply vendor partnerships or certifications.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="process">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="flex justify-center"><span class="chip">How we work</span></div>
+      <h2 class="dw-proc-title">Our data engineering process</h2>
+      <p class="dw-proc-lead">A staged approach connects each engineering decision to a reviewable business deliverable.</p>
+      <ol class="dw-proc">
+        {steps.map((step) => (
+          <li class="dw-proc-step">
+            <span class="dw-proc-num">{step.num}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <p class="dw-proc-out">{step.out}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <span class="chip">Measurable quality</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Make data quality visible</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/75">Define acceptance criteria before launch and monitor the signals that matter to your teams.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {quality.map((item) => (
+          <article class="glass rounded-3xl p-6">
+            <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/75">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-dusk/75">Governance and security: document data ownership, lineage, access roles, encryption, retention and incident procedures. Requirements vary by workload and applicable regulation.</p>
+      <p class="mt-3 text-sm text-dusk/55">These are measurement categories, not claimed customer results.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Connected expertise</span>
+      <h2 class="mt-5 font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Data engineering, analytics and AI</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">A strong data foundation supports the wider technology ecosystem, but each service has a distinct purpose.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="glass rounded-3xl p-6">
+          <h3 class="font-display text-lg font-bold text-dusk">Data Engineering</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Build dependable data infrastructure and pipelines.</p>
+        </article>
+        <article class="glass rounded-3xl p-6">
+          <h3 class="font-display text-lg font-bold text-dusk">Artificial Intelligence &amp; ML</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Use prepared data for prediction, classification and automation.</p>
+          <a class="mt-4 inline-flex text-sm font-semibold text-cyan" href="/services/ai-ml-development">Explore AI &amp; ML →</a>
+        </article>
+        <article class="glass rounded-3xl p-6">
+          <h3 class="font-display text-lg font-bold text-dusk">Generative AI</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Build LLM applications and knowledge assistants on approved data.</p>
+          <a class="mt-4 inline-flex text-sm font-semibold text-cyan" href="/services/generative-ai-development">Explore Generative AI →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light relative !pt-0">
+    <div class="mx-auto max-w-7xl">
+      <span class="chip">Plan your project</span>
+      <h2 class="mt-5 max-w-3xl font-display text-2xl font-bold text-dusk sm:text-3xl md:text-4xl">Choose a data engineering company with a clear plan</h2>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-dusk/70">Start with a scoped engagement and evaluate success against agreed deliverables. Ask for relevant technical demonstrations and verified case studies before making a decision.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {plans.map((item) => (
+          <article class="glass rounded-3xl p-6">
+            <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-dusk/55">Project cost depends on source complexity, data volume, platform choices, validation and ongoing support.</p>
+      <a class="btn-primary mt-6" href="#inquiry">Discuss project scope</a>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Data engineering services FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Practical answers for planning a data engineering engagement.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="dw-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Ready to make your data more dependable?</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your current systems, reporting challenges and goals.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build a dependable data platform <span class="text-gradient">for your business.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your sources, reporting needs and constraints. We can discuss scope and a practical next step.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What are you building? Tell us about your project…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .de { background: rgb(10, 18, 30); }
+  .de .dw-ind { display: grid; grid-template-columns: 1fr; margin: 2.75rem 0 0; padding: 0; list-style: none; }
+  .de .dw-ind li { padding: 1.25rem 0 1.05rem; border-bottom: 1px solid #e3ebf3; }
+  .de .dw-ind span { display: block; color: #2f6bff; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; }
+  .de .dw-ind h3 { margin: 0.4rem 0 0; color: #102033; font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+  .de .dw-ind p { margin: 0.4rem 0 0; max-width: 22rem; color: #5b6b7c; font-size: 0.98rem; line-height: 1.5; }
+  @media (min-width: 800px) {
+    .de .dw-ind { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 3.25rem; }
+  }
+  .de summary { list-style: none; }
+  .de summary::-webkit-details-marker { display: none; }
+  .de details[open] .dw-plus { transform: rotate(45deg); }
+  .de .dw-plus { transition: transform 0.3s; }
+  .de .dw-flow { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin: 2.4rem 0 0; padding: 0; list-style: none; }
+  .de .dw-flow li { position: relative; }
+  .de .dw-flow-card { display: flex; align-items: center; gap: 0.85rem; min-height: 5.5rem; padding: 1rem 1.05rem; border-radius: 0.95rem; background: #10243a; border: 1px solid rgba(110, 196, 230, 0.22); }
+  .de .dw-flow-card svg { width: 30px; height: 30px; flex: none; color: #3ec6e0; }
+  .de .dw-flow-card h3 { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
+  .de .dw-flow-card p { margin: 0.2rem 0 0; color: rgba(214, 224, 236, 0.72); font-size: 0.82rem; line-height: 1.3; }
+  .de .dw-flow-arrow { display: none; }
+  @media (min-width: 1000px) {
+    .de .dw-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.35rem; }
+    .de .dw-flow-arrow { position: absolute; top: 50%; right: -0.95rem; z-index: 1; display: grid; width: 1.2rem; height: 1.2rem; place-items: center; transform: translateY(-50%); color: #8ea0b5; font-size: 1rem; line-height: 1; }
+  }
+  .de .dw-light { background: #fff; color: #122033; }
+  .de .dw-light :is(h2, h3, .text-dusk, strong) { color: #102033; }
+  .de .dw-light :is(.text-dusk\/70, .text-dusk\/55, .text-dusk\/45) { color: #526277; }
+  .de .dw-light .chip { color: #1a4fd8; background: #eef4ff; border-color: transparent; }
+  .de .dw-light .glass { background: #fff; border: 1px solid #e3ebf4; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.06); backdrop-filter: none; }
+  .de .dw-proc-title { margin: 1.1rem auto 0; max-width: 16em; text-align: center; color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.7rem); font-weight: 700; line-height: 1.2; }
+  .de .dw-proc-lead { margin: 1rem auto 0; max-width: 42rem; text-align: center; color: rgba(255, 255, 255, 0.75); font-size: 1rem; line-height: 1.6; }
+  .de .dw-proc { display: grid; grid-template-columns: 1fr; gap: 0.85rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .de .dw-proc-step { display: flex; flex-direction: column; align-items: flex-start; min-height: 100%; padding: 1.25rem 1.15rem 1.35rem; border-radius: 1rem; background: #10243a; border: 1px solid rgba(110, 196, 230, 0.18); text-align: left; }
+  .de .dw-proc-num { color: #4d8dff; font-size: 1.35rem; font-weight: 700; line-height: 1; }
+  .de .dw-proc-step h3 { margin: 0.7rem 0 0; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  .de .dw-proc-step p { margin: 0.55rem 0 0; color: rgba(214, 224, 236, 0.78); font-size: 0.92rem; line-height: 1.45; }
+  .de .dw-proc-out { color: #4d8dff !important; font-weight: 600; }
+  @media (min-width: 1000px) {
+    .de .dw-proc { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.85rem; }
+  }
+  .de .dw-light.dw-stack-sec { background: #f4f7fb; }
+  .de .dw-stack { display: flex; flex-direction: column; gap: 0.85rem; margin-top: 2.25rem; }
+  .de .dw-stack-row { display: grid; grid-template-columns: 1fr; gap: 0.7rem; align-items: center; padding: 0.7rem; background: #fff; border: 1px solid #e6eef6; border-radius: 0.85rem; }
+  .de .dw-stack-label { display: flex; align-items: center; justify-content: center; min-height: 3.4rem; padding: 0.85rem 1rem; border-radius: 0.55rem; background: #2f6bff; color: #fff; font-weight: 700; text-align: center; }
+  .de .dw-stack-tools { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .de .dw-stack-chip { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem 0.4rem 0.5rem; border: 1px solid #d5e0ec; border-radius: 999px; background: #fff; color: #1b2a3a; font-size: 0.95rem; line-height: 1; }
+  .de .dw-stack-chip img { width: 1.25rem; height: 1.25rem; flex: none; object-fit: contain; }
+  @media (min-width: 800px) {
+    .de .dw-stack-row { grid-template-columns: 230px 1fr; }
+    .de .dw-stack-label { min-height: 4.6rem; }
+  }
+  .de .dw-ink { background: #0a121e; }
+  .de .dw-light .dw-ink h3, .de .dw-light .dw-ink .text-dusk { color: #fff; }
+  .de .dw-light .dw-ink p { color: rgba(255, 255, 255, 0.78); }
+</style>
