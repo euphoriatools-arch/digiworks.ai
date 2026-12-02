@@ -27,7 +27,9 @@ export function isOwnerSkipIndex(canonicalPath: string): boolean {
     p !== '/case-studies/orange-ruler' &&
     p !== '/case-studies/person-care' &&
     p !== '/case-studies/heyeve' &&
-    p !== '/case-studies/kallidus'
+    p !== '/case-studies/kallidus' &&
+    p !== '/case-studies/txdot-look-twice' &&
+    p !== '/case-studies/total-parco-quartz-robo'
   ) {
     return true;
   }

@@ -888,6 +888,26 @@
       "permanent": true
     },
     {
+      "source": "/case-studies/total-parco-quartz-robo",
+      "destination": "/case-studies/total-parco-quartz-robo.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/total-parco-quartz-robo/",
+      "destination": "/case-studies/total-parco-quartz-robo.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/txdot-look-twice",
+      "destination": "/case-studies/txdot-look-twice.html",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/txdot-look-twice/",
+      "destination": "/case-studies/txdot-look-twice.html",
+      "permanent": true
+    },
+    {
       "source": "/case-studies/yum-runner",
       "destination": "/case-studies/yum-runner.html",
       "permanent": true

@@ -1,0 +1,45 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import { txdotLookTwiceCopy } from '../../data/copy/txdot-look-twice';
+import { applyCtas } from '../../lib/applyCtas';
+import { txdotLookTwiceSectionsHtml } from '../../lib/renderTxdotLookTwice';
+import { fileHrefs } from '../../lib/ssrCopy';
+
+const hub = readFileSync(join(process.cwd(), 'src/pages/case-studies.astro'), 'utf8');
+const startTok = 'const bodyHtml = applyCaseStudiesCopy(`';
+const start = hub.indexOf(startTok);
+const end = hub.indexOf('`);', start);
+if (start < 0 || end < 0) throw new Error('txdot-look-twice: case-studies shell missing');
+const shell = hub.slice(start + startTok.length, end);
+const main = shell.indexOf('<main id="main"');
+const firstSection = shell.indexOf('<section', main);
+const footer = shell.indexOf('<footer', main);
+if (firstSection < 0 || footer < 0) throw new Error('txdot-look-twice: shell markers missing');
+
+const title = txdotLookTwiceCopy.title;
+const description = txdotLookTwiceCopy.description;
+const robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+const bodyHtml = applyCtas(
+  fileHrefs(
+    shell.slice(0, firstSection).replace(/<header[\s\S]*?<\/header>/, '') +
+      txdotLookTwiceSectionsHtml() +
+      shell.slice(footer),
+  ),
+);
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/case-studies/txdot-look-twice.html"
+  ogImage="/case/txdot-look-twice/hero.webp"
+  robots={robots}
+  modulePreloads={[]}
+  entryScript={null}
+  preserveSsr={true}
+>
+  <Header />
+  <Fragment set:html={bodyHtml} />
+</BaseLayout>
