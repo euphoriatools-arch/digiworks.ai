@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HireDevelopersLanding from '../../components/HireDevelopersLanding.astro';
+
+const title = 'Hire Software Developers | DigiWorks AI';
+const description = 'DigiWorks AI helps businesses discuss dedicated developers, AI and data specialists, and staff augmentation around their stack, workflows and delivery priorities.';
+const faqs = [
+  { q: 'What does it mean to hire software developers through DigiWorks AI?', a: 'Hiring developers through DigiWorks AI means discussing external engineering capacity matched to your project requirements. You can request specific technical skills or a dedicated arrangement. Availability, selection steps, commercial terms and responsibilities are agreed before engagement.' },
+  { q: 'How do I hire dedicated developers?', a: 'Dedicated developers are focused engineering capacity for an ongoing product or workstream. The engagement confirms allocation, responsibilities, collaboration and expected deliverables before work starts.' },
+  { q: 'What is the difference between dedicated developers and IT staff augmentation?', a: 'Dedicated developers are a sustained allocation for a product or workstream. IT staff augmentation adds individual specialists to your existing team, where your leads manage priorities and integrate them into current workflows.' },
+  { q: 'How much does it cost to hire software developers?', a: 'Hiring cost depends on the role, experience level, workload, duration, location and management scope. Request a tailored estimate based on your requirements.' },
+  { q: 'How long does it take to onboard a developer?', a: 'Timing and selection depend on role availability and agreed terms. The plan covers a role brief, candidate review, evaluation, an engagement agreement and an onboarding plan.' },
+  { q: 'Can I interview developers before starting?', a: 'Selection includes a technical discussion and relevant work samples before an engagement starts. Interview feedback is one of the planned outputs.' },
+  { q: 'Can developers work with my existing team and tools?', a: 'Yes. Onboarding can cover repository access, documentation, sprint cadence, code review and communication around your engineering environment.' },
+  { q: 'Can I hire AI, machine learning and data engineers?', a: 'Yes. Specialties include generative AI, machine learning, data engineering and data science. Availability and experience are confirmed for each engagement.' },
+  { q: 'How do you handle code ownership and security?', a: 'The engagement defines confidentiality, approved tools, least-privilege access, credential handling, code review, tests and documentation. Ownership, notice periods, replacement and offboarding are confirmed in the agreement.' },
+  { q: 'Can I change the team size or end an engagement?', a: 'Allocation, replacement and offboarding are part of the terms agreed before the start date. A change in team size is discussed against that agreement.' },
+  { q: 'Should I hire developers or outsource my entire project?', a: 'Choose developer capacity when your team manages the work. Choose a service engagement, such as custom software development, when you need agreed project deliverables.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/hire-developers.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <HireDevelopersLanding />
+</BaseLayout>

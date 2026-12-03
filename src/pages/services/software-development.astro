@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SoftwareDevelopmentLanding from '../../components/SoftwareDevelopmentLanding.astro';
+
+const title = 'Custom Software Development Services | DigiWorks AI';
+const description = 'DigiWorks AI helps US businesses plan, build and evolve custom software around real workflows, from new products to legacy modernization.';
+const faqs = [
+  { q: 'What are custom software development services?', a: 'Custom software development services design, build, test, deploy and maintain applications tailored to specific business requirements. They cover requirements discovery, architecture, UX, programming, integrations and ongoing support.' },
+  { q: 'How much does custom software development cost?', a: 'Cost depends on scope, integrations, complexity, security and ongoing support. An initial discussion can separate planning from a full build and produce a realistic estimate.' },
+  { q: 'How long does a custom software project take?', a: 'Timeline depends on scope, integrations, complexity, security and support. Discovery can define milestones before development starts.' },
+  { q: 'Custom software or off-the-shelf software: which should I choose?', a: 'Off-the-shelf software fits standard workflows. Custom software is for requirements those tools do not meet, such as specific users, integrations and delivery constraints.' },
+  { q: 'Can you modernize legacy applications without replacing everything?', a: 'A phased approach can map integrations, introduce a documented API layer and replace high-friction workflows. That example is an illustrative blueprint, not a measured client outcome.' },
+  { q: 'Can custom software integrate with our CRM or ERP?', a: 'It can, when the system provides an API, database access or another supported integration method. The design should account for permissions, data mapping and failure handling.' },
+  { q: 'How is software quality and security managed?', a: 'Quality expectations are defined before implementation, including security by design, review, automated tests, acceptance checks, monitoring, rollback and recovery. Compliance and performance must be verified for each project.' },
+  { q: 'Which technologies are used for software development?', a: 'Examples include React, Angular, Vue.js, Next.js, Node.js, Python, Java, .NET, Go, Laravel, PostgreSQL, MySQL, AWS, Azure, Google Cloud, Docker and Kubernetes. The stack is confirmed during discovery and is not a vendor partnership.' },
+  { q: 'Is ongoing maintenance available after launch?', a: 'Yes. Maintenance can be scoped separately. Delivery includes monitoring and a runbook handoff.' },
+  { q: 'Can AI be integrated into custom software?', a: 'Yes, when the product requirements call for it. Generative AI, machine learning and data engineering can support the application.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/software-development.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <SoftwareDevelopmentLanding />
+</BaseLayout>

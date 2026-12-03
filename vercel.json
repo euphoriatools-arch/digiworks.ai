@@ -1338,6 +1338,26 @@
       "permanent": true
     },
     {
+      "source": "/services/hire-developers",
+      "destination": "/services/hire-developers.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/hire-developers/",
+      "destination": "/services/hire-developers.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development",
+      "destination": "/services/software-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-development/",
+      "destination": "/services/software-development.html",
+      "permanent": true
+    },
+    {
       "source": "/services/security-and-compliance",
       "destination": "/services/security-and-compliance.html",
       "permanent": true

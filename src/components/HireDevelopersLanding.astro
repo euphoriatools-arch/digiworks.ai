@@ -1,0 +1,471 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const faqs = [
+  { q: 'What does it mean to hire software developers through DigiWorks AI?', a: 'Hiring developers through DigiWorks AI means discussing external engineering capacity matched to your project requirements. You can request specific technical skills or a dedicated arrangement. Availability, selection steps, commercial terms and responsibilities are agreed before engagement.' },
+  { q: 'How do I hire dedicated developers?', a: 'Dedicated developers are focused engineering capacity for an ongoing product or workstream. The engagement confirms allocation, responsibilities, collaboration and expected deliverables before work starts.' },
+  { q: 'What is the difference between dedicated developers and IT staff augmentation?', a: 'Dedicated developers are a sustained allocation for a product or workstream. IT staff augmentation adds individual specialists to your existing team, where your leads manage priorities and integrate them into current workflows.' },
+  { q: 'How much does it cost to hire software developers?', a: 'Hiring cost depends on the role, experience level, workload, duration, location and management scope. Request a tailored estimate based on your requirements.' },
+  { q: 'How long does it take to onboard a developer?', a: 'Timing and selection depend on role availability and agreed terms. The plan covers a role brief, candidate review, evaluation, an engagement agreement and an onboarding plan.' },
+  { q: 'Can I interview developers before starting?', a: 'Selection includes a technical discussion and relevant work samples before an engagement starts. Interview feedback is one of the planned outputs.' },
+  { q: 'Can developers work with my existing team and tools?', a: 'Yes. Onboarding can cover repository access, documentation, sprint cadence, code review and communication around your engineering environment.' },
+  { q: 'Can I hire AI, machine learning and data engineers?', a: 'Yes. Specialties include generative AI, machine learning, data engineering and data science. Availability and experience are confirmed for each engagement.' },
+  { q: 'How do you handle code ownership and security?', a: 'The engagement defines confidentiality, approved tools, least-privilege access, credential handling, code review, tests and documentation. Ownership, notice periods, replacement and offboarding are confirmed in the agreement.' },
+  { q: 'Can I change the team size or end an engagement?', a: 'Allocation, replacement and offboarding are part of the terms agreed before the start date. A change in team size is discussed against that agreement.' },
+  { q: 'Should I hire developers or outsource my entire project?', a: 'Choose developer capacity when your team manages the work. Choose a service engagement, such as custom software development, when you need agreed project deliverables.' },
+];
+
+const groups = [
+  {
+    icon: '/hire-developers/icons/frontend-developers.svg',
+    title: 'Frontend developers',
+    text: 'Build accessible, maintainable interfaces and product experiences.',
+    roles: [
+      { title: 'Hire React Developers', text: 'Component-based interfaces, dashboards and React applications', href: '/contact' },
+      { title: 'Hire Angular Developers', text: 'Structured TypeScript applications and enterprise portals', href: '/contact' },
+      { title: 'Hire Vue.js Developers', text: 'Interactive interfaces, reusable components and Vue apps', href: '/contact' },
+    ],
+  },
+  {
+    icon: '/hire-developers/icons/backend-developers.svg',
+    title: 'Backend developers',
+    text: 'Design business logic, APIs and reliable server-side applications.',
+    roles: [
+      { title: 'Hire Python Developers', text: 'Python APIs, backend services and automation', href: '/contact' },
+      { title: 'Hire Node.js Developers', text: 'JavaScript services, APIs and event-driven applications', href: '/contact' },
+      { title: 'Hire Golang Developers', text: 'Go services, concurrent workloads and backend systems', href: '/contact' },
+      { title: 'Hire Laravel Developers', text: 'PHP applications, Laravel APIs and business workflows', href: '/contact' },
+    ],
+  },
+  {
+    icon: '/hire-developers/icons/ai-data-specialists.svg',
+    title: 'AI & data specialists',
+    text: 'Add expertise for AI products, data platforms and analytical systems.',
+    roles: [
+      { title: 'Hire Generative AI Engineers', text: 'LLM applications, RAG and evaluation workflows', href: '/hire/hire-ai-engineers' },
+      { title: 'Hire Machine Learning Engineers', text: 'Model development, validation and deployment', href: '/hire/hire-ml-engineers' },
+      { title: 'Hire Data Engineers', text: 'Data pipelines, ETL, integration and warehousing', href: '/hire/hire-data-scientists' },
+      { title: 'Hire Data Scientists', text: 'Exploratory analysis, experiments and statistical modeling', href: '/hire/hire-data-scientists' },
+    ],
+  },
+  {
+    icon: '/hire-developers/icons/cloud-devops-engineers.svg',
+    title: 'Cloud & DevOps engineers',
+    text: 'Support cloud infrastructure, deployment and operational reliability.',
+    roles: [
+      { title: 'Hire Cloud Developers', text: 'Cloud-native services, infrastructure and integrations', href: '/contact' },
+      { title: 'Hire DevOps Engineers', text: 'CI/CD, infrastructure as code and observability', href: '/contact' },
+    ],
+  },
+];
+
+const steps = [
+  { n: '01', title: 'Define the role', text: 'Share stack, scope, seniority and workload.', out: 'Role brief' },
+  { n: '02', title: 'Review fit', text: 'Review available skills and relevant work.', out: 'Candidate shortlist' },
+  { n: '03', title: 'Evaluate', text: 'Discuss technical fit and collaboration.', out: 'Interview feedback' },
+  { n: '04', title: 'Agree terms', text: 'Confirm rates, allocation, IP and start date.', out: 'Engagement agreement' },
+  { n: '05', title: 'Onboard', text: 'Align access, workflows and first milestones.', out: 'Onboarding plan' },
+];
+
+const industries = [
+  { title: 'Marketing & Advertising', text: 'Frontend and backend engineers for campaign platforms, workflows and reporting portals.', img: '/hire-developers/industry-marketing.webp', alt: 'Two developers reviewing a marketing application on a desktop monitor' },
+  { title: 'E-commerce & Retail', text: 'Application and cloud developers for order systems, storefronts and integrations.', img: '/hire-developers/industry-ecommerce.webp', alt: 'Two colleagues reviewing retail inventory software in a warehouse office' },
+  { title: 'Healthcare & Wellness', text: 'Developers for scheduling and administrative systems, with privacy and access requirements.', img: '/hire-developers/industry-healthcare.webp', alt: 'A consultant and clinician reviewing a healthcare scheduling screen' },
+  { title: 'Logistics & Supply Chain', text: 'Backend and data engineers for shipment workflows, integrations and operational visibility.', img: '/hire-developers/industry-logistics.webp', alt: 'Two professionals reviewing logistics software beside warehouse inventory' },
+  { title: 'Fintech & Financial Services', text: 'Application, data and DevOps specialists for secure workflows and auditable systems.', img: '/hire-developers/industry-fintech.webp', alt: 'Two professionals discussing a financial software project over a laptop' },
+  { title: 'Automotive', text: 'Developers for dealership, service scheduling, parts and connected business applications.', img: '/hire-developers/industry-automotive.webp', alt: 'Two people reviewing automotive service information on a tablet' },
+];
+---
+<div class="hd noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span><span>Hire Developers</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Engineering talent for US businesses</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">Hire Software Developers</h1>
+        <p class="mt-6 max-w-xl text-[15px] leading-relaxed text-white/70">Build the team your roadmap needs. Discuss dedicated developers, AI and data specialists, and staff augmentation with DigiWorks AI, aligned to your stack, workflows and delivery priorities.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your hiring needs</a>
+        </div>
+        <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#specialties">Explore developer specialties ↓</a>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/hire-developers/hero.webp" width="1024" height="576" alt="Four software developers reviewing an application together at a workstation" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Capacity that fits your roadmap</p>
+      <h2 class="mt-4 max-w-3xl font-display text-3xl font-bold text-[#102033] sm:text-4xl">Add expertise without losing your direction</h2>
+      <p class="mt-5 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Hiring software developers through an engineering partner lets businesses add external technical expertise to an existing team or arrange dedicated capacity for an agreed workstream. The right model depends on technical needs, workload, management ownership and budget.</p>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Close technical skill gaps</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Find the right specialty for a defined problem, from a React interface to a data pipeline.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Keep delivery priorities clear</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Agree on responsibilities, work cadence and acceptance criteria before onboarding.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Plan capacity around your needs</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Discuss role allocation, expected duration and flexibility based on availability.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Two ways to extend your team</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Choose a hiring model that fits</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Start with a role, a skill gap or an ongoing workstream. Agree on the allocation and management model before hiring.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+          <img src="/hire-developers/icons/dedicated-developers.svg" alt="" width="56" height="56" class="h-14 w-14" />
+          <h3 class="mt-5 font-display text-xl font-bold text-[#102033]">Hire Dedicated Developers</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#526277]">Assign focused engineering capacity to an ongoing product or workstream. Confirm allocation, responsibilities, collaboration and expected deliverables.</p>
+          <p class="mt-4 text-sm font-semibold text-[#102033]">Best for: sustained product need</p>
+          <a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/hire/dedicated-ai-pods">Explore dedicated developers →</a>
+        </article>
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+          <img src="/hire-developers/icons/staff-augmentation.svg" alt="" width="56" height="56" class="h-14 w-14" />
+          <h3 class="mt-5 font-display text-xl font-bold text-[#102033]">IT Staff Augmentation</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#526277]">Add individual technical specialists to an existing engineering team. Your leads can manage priorities and integrate engineers into current workflows.</p>
+          <p class="mt-4 text-sm font-semibold text-[#102033]">Best for: skill or capacity gaps</p>
+          <a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/hire/hire-ai-engineers">Explore IT staff augmentation →</a>
+        </article>
+      </div>
+      <a class="mt-6 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/services/software-development">Need a partner to own a defined software project? Explore our custom software development services →</a>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="specialties">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Explore our developer specialties</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Hire developers by technology and expertise</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose the technical specialty that matches the work you need to deliver. Availability and experience are confirmed for each engagement.</p>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        {groups.map((group) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={group.icon} alt="" width="56" height="56" class="h-14 w-14" />
+            <h3 class="mt-5 font-display text-xl font-bold text-[#102033]">{group.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{group.text}</p>
+            <ul class="mt-4 divide-y divide-[#e3ebf4]">
+              {group.roles.map((role) => (
+                <li>
+                  <a class="flex items-center justify-between gap-4 py-3" href={role.href}>
+                    <span>
+                      <span class="block font-display text-base font-bold text-[#102033]">{role.title}</span>
+                      <span class="mt-1 block text-sm text-[#526277]">{role.text}</span>
+                    </span>
+                    <span class="text-[#1d4ed8]" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Not sure which specialist you need?</p>
+        <a class="btn-primary" href="#inquiry">Discuss your requirement</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/hire-developers/evaluation.webp" width="1024" height="576" alt="Two engineers discussing code during a technical interview" />
+      </div>
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Technical fit before commitment</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Evaluate developers against the work that matters</h2>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">A role title alone does not establish a good fit. Define the skills, system context and collaboration expectations, then use relevant work samples and a technical discussion to evaluate candidates when available.</p>
+        <p class="mt-5 font-display text-base font-bold text-[#102033]">What to agree on during selection:</p>
+        <ul class="mt-3 space-y-2 text-sm leading-relaxed text-[#526277]">
+          <li>Relevant experience and technical depth</li>
+          <li>Problem-solving and code quality expectations</li>
+          <li>Communication, time overlap and role ownership</li>
+        </ul>
+        <a class="btn-primary mt-6" href="#inquiry">Discuss candidate evaluation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">How to get started</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">From hiring requirements to onboarding</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">A practical five-step hiring plan makes expectations clear at each stage. Timing and selection depend on role availability and agreed terms.</p>
+      <ol class="hd-steps">
+        {steps.map((step, index) => (
+          <li>
+            <span>{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <strong>{step.out}</strong>
+            {index < steps.length - 1 && <i aria-hidden="true">→</i>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad relative">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Work as one engineering team</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">Integrate developers into your existing workflow</h2>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/70">A successful engagement is more than adding a name to your team. Plan repository access, documentation, sprint cadence, code review and communication around your engineering environment.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-white/70">Agree on working hours, time-zone overlap, task ownership, reporting and escalation before the start date.</p>
+        <p class="mt-4 text-sm font-semibold text-cyan">Onboarding checklist: access · context · first task · feedback</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/hire-developers/workflow.webp" width="1024" height="576" alt="A development team reviewing a sticky-note workflow on a whiteboard" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Protect your product and workflows</p>
+      <h2 class="mt-4 max-w-3xl font-display text-3xl font-bold text-[#102033] sm:text-4xl">Make collaboration, security and ownership explicit</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Define the rules for your engagement before granting access to business systems or starting development.</p>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Access & confidentiality</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Agree on confidentiality, approved tools, least-privilege access and credential handling.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Code quality & reviews</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Set code review practices, test expectations and documentation standards for the work.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">IP & engagement terms</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Confirm ownership, notice periods, replacement procedures and offboarding in the agreement.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad relative">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Practical hiring example</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">What a focused engineering team could look like</h2>
+      <p class="mt-4 text-[15px] text-white/70">Illustrative staffing scenario for a SaaS product backlog—not an available talent roster or client case study.</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-[#10243a] p-6"><p class="text-sm font-semibold text-cyan">01</p><h3 class="mt-3 font-display text-lg font-bold text-white">React developer</h3><p class="mt-2 text-sm leading-relaxed text-white/70">Build customer-facing screens and reusable interface components.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-[#10243a] p-6"><p class="text-sm font-semibold text-cyan">02</p><h3 class="mt-3 font-display text-lg font-bold text-white">Node.js developer</h3><p class="mt-2 text-sm leading-relaxed text-white/70">Implement API endpoints, business logic and integration tests.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-[#10243a] p-6"><p class="text-sm font-semibold text-cyan">03</p><h3 class="mt-3 font-display text-lg font-bold text-white">DevOps engineer</h3><p class="mt-2 text-sm leading-relaxed text-white/70">Support CI/CD, environments, monitoring and release controls.</p></article>
+      </div>
+      <p class="mt-6 text-sm font-semibold text-cyan">Example acceptance criteria: agreed features, passing tests, reviewable pull requests and documented deployment steps.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="industries">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Domain-specific technical needs</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Hire software developers for your industry</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Match expertise to the systems, workflows and constraints that matter in your business. These are potential applications, not completed client projects.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="overflow-hidden rounded-3xl border border-[#e3ebf4] bg-white">
+            <div class="aspect-[16/9] w-full overflow-hidden">
+              <img class="h-full w-full object-cover" src={item.img} width="1280" height="720" alt={item.alt} />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Choose a hiring partner with a clear plan</p>
+      <h2 class="mt-4 max-w-4xl font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why consider DigiWorks AI for your next engineering hire?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Our service portfolio connects software engineering with generative AI, machine learning and data engineering. That breadth helps frame technical hiring needs across application, data and infrastructure workstreams.</p>
+      <div class="mt-10 grid gap-8 md:grid-cols-3">
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Role-specific requirements</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Define the skills and expected responsibilities instead of relying on generic talent labels.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Transparent engagement scope</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Discuss availability, rates, allocation, communication and contract terms before starting.</p></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Connected technical expertise</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">Align talent needs with architecture, data requirements and product delivery priorities.</p></div>
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-[#526277]">Hiring cost depends on the role, experience level, workload, duration, location and management scope. Request a tailored estimate based on your requirements.</p>
+      <a class="btn-primary mt-6" href="#inquiry">Request a hiring estimate</a>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Need a delivered solution instead?</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Explore our development services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose talent capacity when you manage the work; choose a service engagement when you need agreed project deliverables.</p>
+      <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Custom Software Development</h3><a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/services/software-development">Explore development services →</a></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Generative AI</h3><a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/services/generative-ai-development">Explore generative AI →</a></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Artificial Intelligence & ML</h3><a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/services/ai-ml-development">Explore AI & ML →</a></div>
+        <div><h3 class="font-display text-lg font-bold text-[#102033]">Data Engineering</h3><a class="mt-3 inline-flex text-sm font-semibold text-[#1d4ed8]" href="/services/data-engineering">Explore data engineering →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Hiring software developers FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Practical answers for planning your next engineering hire.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="hd-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Ready to discuss the developers your team needs?</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Share the skills, project context and timing you have in mind.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build the engineering capacity <span class="text-gradient">your roadmap needs.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share the role, stack and timing you have in mind. We can discuss available options and a practical next step.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What are you building? Tell us about your project…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .hd { background: rgb(10, 18, 30); color: #fff; }
+  .hd .dw-light { background: #fff; color: #122033; }
+  .hd summary { list-style: none; }
+  .hd summary::-webkit-details-marker { display: none; }
+  .hd details[open] .hd-plus { transform: rotate(45deg); }
+  .hd .hd-plus { transition: transform 0.3s; }
+  .hd .hd-steps { display: grid; grid-template-columns: 1fr; gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .hd .hd-steps li { position: relative; }
+  .hd .hd-steps span { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 999px; background: #2f6bff; color: #fff; font-weight: 700; }
+  .hd .hd-steps h3 { margin: 0.8rem 0 0; color: #102033; font-size: 1.05rem; font-weight: 700; }
+  .hd .hd-steps p { margin: 0.4rem 0 0; color: #526277; font-size: 0.92rem; line-height: 1.45; }
+  .hd .hd-steps strong { display: block; margin-top: 0.45rem; color: #1d4ed8; font-size: 0.9rem; }
+  .hd .hd-steps i { display: none; }
+  @media (min-width: 1000px) {
+    .hd .hd-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; }
+    .hd .hd-steps i { position: absolute; top: 0.65rem; right: -0.7rem; display: block; color: #8ea0b5; font-style: normal; }
+  }
+</style>
