@@ -1238,6 +1238,26 @@
       "permanent": true
     },
     {
+      "source": "/services/rag-development-services",
+      "destination": "/services/rag-development-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/rag-development-services/",
+      "destination": "/services/rag-development-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/generative-ai-integration",
+      "destination": "/services/generative-ai-integration.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/generative-ai-integration/",
+      "destination": "/services/generative-ai-integration.html",
+      "permanent": true
+    },
+    {
       "source": "/services/intelligent-automation",
       "destination": "/services/intelligent-automation.html",
       "permanent": true

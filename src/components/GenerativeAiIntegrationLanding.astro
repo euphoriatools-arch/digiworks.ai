@@ -1,0 +1,687 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const faqs = [
+  { q: 'What are generative AI integration services?', a: 'They connect generative models to existing software, data and workflows using APIs, connectors and application logic. Typical scope includes architecture, authentication, context handling, validation, user experience, testing and operational monitoring.' },
+  { q: 'How can generative AI be integrated into existing software?', a: 'Start with a specific task, confirm supported APIs, select a model and design the request and response contract. Add access controls, validation and review, then test with representative inputs before releasing the feature.' },
+  { q: 'What is the difference between generative AI integration and development?', a: 'Integration extends existing applications with model-powered features. Custom development creates a new AI application or substantially redesigns one. The approaches can overlap, particularly when existing software needs new interfaces or backend services.' },
+  { q: 'Can generative AI integrate with existing CRM and ERP systems?', a: 'Yes, when suitable interfaces and permissions are available. A CRM can offer reviewed summaries or follow-up drafts, while ERP integrations may assist with documents and reporting. The business system should retain control of authoritative records.' },
+  { q: 'Can you integrate OpenAI, Claude or Gemini into existing applications?', a: 'These providers offer model APIs that can be evaluated for suitable workloads. The choice depends on data policies, capabilities, licensing, response quality, costs and deployment constraints. Provider selection and compatibility are confirmed during discovery.' },
+  { q: 'How do you protect sensitive enterprise data during AI integration?', a: 'Use least-privilege access, server-side credentials, encryption, data minimization and approved provider settings. Validate outputs, restrict tool permissions and define appropriate logging and retention. Specific compliance obligations require separate assessment.' },
+  { q: 'Can generative AI be integrated into legacy software?', a: 'Often, provided there is a supported interface, adapter or middleware path. Legacy architecture, documentation and permissions may limit feasibility. An assessment should identify integration risks, safe deployment options and recovery procedures first.' },
+  { q: 'How much does generative AI integration cost?', a: 'Cost depends on the number and complexity of integrations, data sensitivity, interface availability, development effort, evaluation and ongoing usage. A scoped assessment or pilot can clarify implementation cost before committing to production.' },
+  { q: 'How long does a generative AI integration project take?', a: 'Timing depends on access to systems, workflow complexity, data readiness, review requirements and deployment approvals. A focused pilot may be simpler than a multi-system implementation. Agree on milestones after the initial assessment.' },
+  { q: 'Do you provide ongoing maintenance and optimization after integration?', a: 'Ongoing support can be scoped to monitoring, model and prompt updates, connector changes, error investigation, evaluation and cost optimization. Confirm the support arrangement, responsibilities and service expectations as part of the project agreement.' },
+];
+
+const values = [
+  { icon: '/generative-ai-integration/icons/application-integration-layers.svg', title: 'Connect existing systems', text: 'Extend supported apps and APIs.' },
+  { icon: '/generative-ai-integration/icons/secure-authentication-lock.svg', title: 'Control sensitive data', text: 'Set permissions and data boundaries.' },
+  { icon: '/generative-ai-integration/icons/integration-performance-analytics.svg', title: 'Measure performance', text: 'Track quality, latency and cost.' },
+  { icon: '/generative-ai-integration/icons/validated-output-check.svg', title: 'Deploy responsibly', text: 'Plan fallback and monitoring.' },
+];
+
+const services = [
+  { icon: '/generative-ai-integration/icons/ai-api-connection.svg', title: 'Generative AI API & model integration', text: 'Connect applications to suitable foundation models through authenticated APIs. Manage structured responses, model configuration and request limits without exposing provider credentials in the browser.', tags: 'APIs · models' },
+  { icon: '/generative-ai-integration/icons/enterprise-financial-system.svg', title: 'Enterprise software integration', text: 'Add generation and summarization to CRM, ERP and business management software. Map permissions and record ownership before introducing any write-back feature.', tags: 'CRM · ERP' },
+  { icon: '/generative-ai-integration/icons/software-api-code.svg', title: 'SaaS & application integration', text: 'Embed AI features in web, mobile and SaaS products. Design the interface, backend and tenant isolation together so existing users can adopt the feature naturally.', tags: 'Web · mobile · SaaS' },
+  { icon: '/generative-ai-integration/icons/knowledge-base-book.svg', title: 'Enterprise data & knowledge integration', text: 'Supply relevant, authorized business context to models using controlled data connectors. Where source-backed responses are essential, consider retrieval-augmented generation.', tags: 'Data · context', href: '/services/rag-development-services' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', title: 'Generative AI workflow integration', text: 'Introduce model calls into established approval, document and communication workflows. Route uncertain outputs to a reviewer rather than automatically changing business records.', tags: 'Workflows · review' },
+  { icon: '/generative-ai-integration/icons/application-integration-layers.svg', title: 'Legacy system AI integration', text: 'Use supported adapters, middleware or service interfaces to connect older software. Assess integration limitations, operational dependencies and safe recovery paths before deployment.', tags: 'Adapters · middleware' },
+  { icon: '/generative-ai-integration/icons/ai-model-cube.svg', title: 'Multi-model AI orchestration', text: 'Select and route requests across approved models based on task quality, privacy, latency and cost. Define fallback behavior and evaluate compatibility when switching providers.', tags: 'Routing · fallback' },
+  { icon: '/generative-ai-integration/icons/integration-evaluation-target.svg', title: 'Integration optimization & support', text: 'Monitor errors, usage and response quality after launch. Review model changes, prompt versions, costs and user feedback against agreed acceptance criteria.', tags: 'Ops · quality' },
+];
+
+const patterns = [
+  { icon: '/generative-ai-integration/icons/ai-api-connection.svg', title: 'Direct API integration', text: 'A focused feature calls a model from the application backend. Suitable for narrow, clearly defined tasks.' },
+  { icon: '/generative-ai-integration/icons/software-api-code.svg', title: 'Embedded AI integration', text: 'AI assistance is presented within an existing interface, preserving the user journey and review controls.' },
+  { icon: '/generative-ai-integration/icons/application-integration-layers.svg', title: 'Middleware-based integration', text: 'A shared integration layer coordinates several applications or adapters for legacy systems.' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', title: 'Event-driven integration', text: 'A business event triggers an AI job, with queues, retry limits and duplicate protection when needed.' },
+  { icon: '/generative-ai-integration/icons/knowledge-base-book.svg', title: 'Knowledge-grounded integration', text: 'Retrieve permitted context before generating an answer or draft when business knowledge is required.' },
+  { icon: '/generative-ai-integration/icons/ai-model-cube.svg', title: 'Multi-model gateway integration', text: 'Centralize model access and routing where multiple applications need shared policies and observability.' },
+];
+
+const platforms = [
+  { label: 'CRM platforms', tools: 'Salesforce · HubSpot · Dynamics 365' },
+  { label: 'ERP systems', tools: 'SAP · Oracle · NetSuite' },
+  { label: 'CMS & knowledge platforms', tools: 'SharePoint · Sanity · WordPress' },
+  { label: 'Collaboration & support', tools: 'Microsoft Teams · Slack · Zendesk' },
+  { label: 'Data platforms', tools: 'PostgreSQL · Snowflake · BigQuery' },
+  { label: 'Custom & legacy applications', tools: 'REST APIs · Webhooks · Middleware' },
+];
+
+const apps = [
+  { icon: '/generative-ai-integration/icons/ai-chat-message.svg', title: 'AI-enhanced customer support', text: 'Draft ticket replies from approved information and surface missing context for agent review inside the helpdesk.' },
+  { icon: '/generative-ai-integration/icons/enterprise-financial-system.svg', title: 'AI-powered CRM workflows', text: 'Summarize interaction history and generate follow-up drafts in the CRM, with employee approval before sending.' },
+  { icon: '/generative-ai-integration/icons/business-document.svg', title: 'Intelligent document processing', text: 'Extract fields and summarize documents in existing intake workflows. Validate against source data and send exceptions to reviewers.' },
+  { icon: '/generative-ai-integration/icons/ecommerce-cart.svg', title: 'E-commerce content integration', text: 'Draft catalog descriptions and content variants in product-management tools; preserve approval and publishing permissions.' },
+  { icon: '/generative-ai-integration/icons/integration-performance-analytics.svg', title: 'AI-assisted enterprise reporting', text: 'Generate narrative explanations from authorized reporting data, checking numbers against the underlying calculations.' },
+  { icon: '/generative-ai-integration/icons/software-api-code.svg', title: 'AI-enabled SaaS features', text: 'Add contextual drafting, summarization or structured suggestions to existing product screens and evaluate adoption by feature.' },
+];
+
+const outcomes = [
+  { icon: '/generative-ai-integration/icons/enterprise-database.svg', title: 'Preserve existing investments', text: 'Avoid replacing stable software solely to introduce AI. Compare integration and migration effort before choosing a path.' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', title: 'Improve workflow efficiency', text: 'Reduce avoidable manual drafting and information processing. Measure time per task against a baseline.' },
+  { icon: '/generative-ai-integration/icons/business-document.svg', title: 'Accelerate information processing', text: 'Summarize and extract information within existing review queues. Track turnaround and usable-output rates.' },
+  { icon: '/generative-ai-integration/icons/user-access-management.svg', title: 'Support adoption', text: 'Keep assistance within familiar screens. Monitor feature usage, task completion and user feedback.' },
+  { icon: '/generative-ai-integration/icons/integration-performance-analytics.svg', title: 'Control operating costs', text: 'Set usage limits, compare models and track cost per successful task, not simply cost per token.' },
+  { icon: '/generative-ai-integration/icons/ai-workflow-network.svg', title: 'Improve interoperability', text: 'Define consistent interfaces and error handling. Measure integration reliability, duplicate actions and recovery time.' },
+];
+
+const industries = [
+  { icon: '/generative-ai-integration/icons/ai-workflow-network.svg', title: 'Marketing & advertising', text: 'Connect campaign tools and content systems to draft brand-aligned variants, summarize feedback and support review before publication.' },
+  { icon: '/generative-ai-integration/icons/ecommerce-cart.svg', title: 'E-commerce & retail', text: 'Extend catalog and support platforms with product copy, review summaries and human-reviewed responses.' },
+  { icon: '/generative-ai-integration/icons/healthcare-heart.svg', title: 'Healthcare & wellness', text: 'Support administrative document summaries and reviewed communication drafts; evaluate applicable privacy obligations before using sensitive data.' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', title: 'Logistics & supply chain', text: 'Embed shipment-document summaries and exception explanations into operational systems without changing authoritative tracking records.' },
+  { icon: '/generative-ai-integration/icons/enterprise-financial-system.svg', title: 'Fintech & financial services', text: 'Assist with document and policy summaries in controlled workflows. Maintain auditability and human review for consequential decisions.' },
+  { icon: '/generative-ai-integration/icons/application-integration-layers.svg', title: 'Automotive', text: 'Connect service and dealership systems to draft follow-ups and summarize technical or warranty information for staff review.' },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery & integration assessment', text: 'Define the use case, intended users, current software and baseline. Check API availability, licensing, operating constraints and risk.', out: 'Integration readiness report' },
+  { n: '02', title: 'System & data mapping', text: 'Map the systems of record, request flows, identity boundaries and sensitive fields. Decide what context is necessary and what must stay out of model requests.', out: 'System connectivity map' },
+  { n: '03', title: 'Architecture & model selection', text: 'Compare appropriate models and integration patterns. Define schemas, access controls, cost ceilings and fallback paths.', out: 'Integration architecture' },
+  { n: '04', title: 'Prototype & feasibility testing', text: 'Test one representative workflow in a controlled environment with appropriate sample data and clear acceptance criteria.', out: 'Working pilot and evaluation' },
+  { n: '05', title: 'Implementation & system integration', text: 'Build connectors, backend logic, in-app interfaces and validation. Establish review and write-back behavior with system owners.', out: 'Integrated application' },
+  { n: '06', title: 'Testing, security & deployment', text: 'Test failure scenarios, permissions, output quality, load and rollback. Release through a staged rollout and confirm operational ownership.', out: 'Tested production integration' },
+  { n: '07', title: 'Monitoring & continuous optimization', text: 'Track errors, output quality, latency, usage and cost. Evaluate model or prompt changes before deploying them.', out: 'Monitoring and support plan' },
+];
+
+const stack = [
+  { icon: '/generative-ai-integration/icons/ai-model-cube.svg', label: 'Foundation models', tools: 'OpenAI GPT · Claude · Gemini · Llama · Mistral' },
+  { icon: '/generative-ai-integration/icons/ai-api-connection.svg', label: 'AI gateways', tools: 'Azure API Management · LiteLLM · Kong' },
+  { icon: '/generative-ai-integration/icons/ai-workflow-network.svg', label: 'AI orchestration', tools: 'LangChain · LangGraph · Semantic Kernel' },
+  { icon: '/generative-ai-integration/icons/software-api-code.svg', label: 'Backend development', tools: 'Python · FastAPI · Node.js · .NET' },
+  { icon: '/generative-ai-integration/icons/application-integration-layers.svg', label: 'Enterprise connectivity', tools: 'REST · GraphQL · Webhooks · OAuth 2.0' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', label: 'Messaging & workflows', tools: 'Kafka · RabbitMQ · Temporal · n8n' },
+  { icon: '/generative-ai-integration/icons/enterprise-database.svg', label: 'Data platforms', tools: 'PostgreSQL · MongoDB · Redis' },
+  { icon: '/generative-ai-integration/icons/cloud-infrastructure.svg', label: 'Cloud infrastructure', tools: 'AWS · Azure · Google Cloud' },
+];
+
+const security = [
+  { icon: '/generative-ai-integration/icons/secure-authentication-lock.svg', title: 'Secure API authentication', text: 'Keep credentials server-side and rotate secrets; use scoped tokens or managed identities where supported.' },
+  { icon: '/generative-ai-integration/icons/data-security-shield.svg', title: 'Data privacy & encryption', text: 'Minimize transmitted data, encrypt connections and configure retention according to the approved policy.' },
+  { icon: '/generative-ai-integration/icons/user-access-management.svg', title: 'Role-based access control', text: 'Preserve application permissions and tenant boundaries when preparing context or initiating actions.' },
+  { icon: '/generative-ai-integration/icons/validated-output-check.svg', title: 'Output validation', text: 'Check response schemas, business rules and allowed fields before presenting or writing results.' },
+  { icon: '/generative-ai-integration/icons/ai-chat-message.svg', title: 'Prompt injection mitigation', text: 'Treat external text as untrusted; constrain tools and data access. No single guardrail eliminates the risk.' },
+  { icon: '/generative-ai-integration/icons/user-access-management.svg', title: 'Identity & permission management', text: 'Map users and service identities to permitted operations with least-privilege authorization.' },
+  { icon: '/generative-ai-integration/icons/integration-performance-analytics.svg', title: 'Audit logs & traceability', text: 'Record relevant events, approvals and model versions while avoiding unnecessary sensitive content in logs.' },
+  { icon: '/generative-ai-integration/icons/workflow-automation-lightning.svg', title: 'Safe retries & rollback', text: 'Use idempotency, bounded retries and recovery paths so failures do not produce duplicate or unauthorized changes.' },
+];
+
+const related = [
+  { title: 'Generative AI Development', text: 'End-to-end application engineering.', href: '/services/generative-ai-development' },
+  { title: 'RAG Development Services', text: 'Knowledge retrieval and grounded outputs.', href: '/services/rag-development-services' },
+  { title: 'AI Chatbot Development', text: 'Conversational user experiences.', href: '/services/ai-chatbot-development' },
+  { title: 'AI Agent Development', text: 'Controlled multi-step task execution.', href: '/services/ai-agent-development' },
+  { title: 'Automation & Integration', text: 'Broader cross-system workflows.', href: '/services/automation-and-integration' },
+];
+---
+<div class="gai noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>Generative AI Integration</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Enterprise connectivity · Generative AI</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">Generative AI Integration Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Make the software you already use more intelligent.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Bring generative AI into existing applications, enterprise platforms and everyday workflows. DigiWorks AI helps US businesses connect models, data and business logic through controlled APIs, so teams can introduce useful AI features without rebuilding their entire technology stack.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your integration project</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore solutions ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">System-first engineering · Model-agnostic architecture · Controlled rollout</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/generative-ai-integration/hero.webp" width="1920" height="1080" alt="Software engineer reviewing connected AI application interfaces" />
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <img src={item.icon} alt="" width="40" height="40" class="h-10 w-10" />
+          <h2 class="mt-4 font-display text-base font-bold text-white">{item.title}</h2>
+          <p class="mt-2 text-sm text-white/65">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is generative AI integration?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">Generative AI integration is the process of connecting generative AI models to existing software, data sources and business workflows. It combines model APIs, context handling, authentication, output validation and application logic so users can access AI capabilities within their normal work environment.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Unlike building an entirely new AI application, integration extends what already works. For example, a CRM can offer a draft meeting summary without replacing its customer database or approval process.</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/generative-ai-integration/team.webp" width="1920" height="1080" alt="Enterprise team planning connections between AI models and business applications" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Our services</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end generative AI integration services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose an integration capability or combine several into a staged implementation tailored to your systems.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            {item.href ? <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>{item.tags} →</a> : <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>}
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Connect models to the software your team trusts.</p>
+        <a class="btn-primary" href="#inquiry">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">System-to-model architecture</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How generative AI integration works</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A reference architecture connects applications to models without handing control of business records to the model.</p>
+      <div class="gai-arch mt-10">
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">01 / Existing enterprise systems</p>
+          <div class="gai-arch__flow">
+            <article class="gai-arch__box"><h3>CRM / ERP</h3><p>Business records</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>SaaS / CMS</h3><p>User-facing applications</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Data platforms</h3><p>Approved sources</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Legacy apps</h3><p>Supported adapters</p></article>
+          </div>
+        </div>
+        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Authenticated requests and permitted context</p></div>
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">02 / Integration and model layer</p>
+          <div class="gai-arch__flow">
+            <article class="gai-arch__box"><h3>API connectors</h3><p>Identity · data mapping</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>AI gateway</h3><p>Routing · policies · limits</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Model endpoints</h3><p>Generate · transform</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Output validation</h3><p>Schemas · review</p></article>
+          </div>
+        </div>
+        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Return validated output to the original workflow</p></div>
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">03 / Business workflow</p>
+          <div class="gai-arch__flow">
+            <article class="gai-arch__box"><h3>Draft or suggestion</h3><p>In-app experience</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Human approval</h3><p>Where required</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Controlled write-back</h3><p>App enforces rules</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-dusk/70">Monitoring &amp; evaluation · Feedback · Error handling · Cost tracking · Rollback</p>
+      <p class="mt-4 max-w-4xl text-sm leading-relaxed text-dusk/65">The gateway is optional for simple integrations. Authorization, validation and business rules must remain enforceable outside the model.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Architecture options</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Generative AI integration models for your business</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Select the simplest pattern that meets the task, security and operating requirements.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {patterns.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Platforms &amp; enterprise systems</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Integrate AI across your existing technology ecosystem</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Examples of candidate platforms to evaluate during discovery. Compatibility depends on APIs, licensing, permissions and deployment constraints.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {platforms.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-white p-5">
+            <h3 class="font-display text-base font-bold text-[#102033]">{item.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.tools}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Practical applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Generative AI integration use cases</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Introduce a useful AI capability at the point where employees or customers already complete a task.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {apps.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Business outcomes</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why integrate generative AI into existing business systems?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">The business value depends on the workflow, data quality and how effectively the new feature is adopted. Establish a baseline before implementation.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {outcomes.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Decision guide</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Generative AI integration vs. custom AI development</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Choose the right approach based on the system you already have and the capabilities you need.</p>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A focused integration may be enough for one feature. A new application may make more sense when the existing architecture cannot support the required experience.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[720px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Factor</th>
+              <th class="px-5 py-4 font-display font-bold">Generative AI integration</th>
+              <th class="px-5 py-4 font-display font-bold">Custom generative AI development</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Starting point</td><td class="px-5 py-4">Existing software and workflows</td><td class="px-5 py-4">New application or major redesign</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Primary objective</td><td class="px-5 py-4">Add model-powered features</td><td class="px-5 py-4">Build a tailored AI product</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Architecture</td><td class="px-5 py-4">Connect and extend systems</td><td class="px-5 py-4">Design a complete application</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">User experience</td><td class="px-5 py-4">Existing or extended interface</td><td class="px-5 py-4">New or substantially redesigned interface</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Scope</td><td class="px-5 py-4">Defined interfaces and integration requirements</td><td class="px-5 py-4">Broader product engineering requirements</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Best fit</td><td class="px-5 py-4">Businesses with established platforms</td><td class="px-5 py-4">Businesses building a new AI product</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm font-semibold text-cyan">Choose based on the problem, not the trend.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Generative AI integration for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Adapt AI functionality to your industry’s existing tools, data rules and review requirements. These are potential applications, not completed client projects.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Clear deliverables at every stage</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our generative AI integration process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A staged delivery model reduces uncertainty and keeps business and engineering teams aligned. Each stage has a concrete output and a decision point.</p>
+      <ol class="gai-steps">
+        {steps.map((step) => (
+          <li>
+            <span>{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <strong>Deliverable: {step.out}</strong>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-dusk/70"><strong class="text-dusk">Stage gates protect your investment.</strong> Move from assessment to pilot and production only when the agreed criteria are met.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Model-agnostic engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Generative AI integration technology stack</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Technology choices follow your system constraints, task quality, privacy requirements and budget. The following are examples of tools to assess, not claims of partnerships or mandatory components.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stack.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-white p-5">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#102033]">{item.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.tools}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Responsible AI integration</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.15] text-dusk sm:text-4xl">Data security, privacy and AI governance<br /><span class="text-gradient">by design</span></h2>
+        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-dusk/70">Integration should preserve business controls rather than bypass them. Design safeguards around the data, users and actions involved in each workflow.</p>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-dusk/55">Keep the application in control. Models can generate useful content, but they should not become the source of truth for permissions, financial records or critical business logic.</p>
+        <div class="mt-8 overflow-hidden rounded-3xl">
+          <img class="h-auto w-full object-cover" src="/generative-ai-integration/security.webp" width="1920" height="1080" alt="Security analyst monitoring enterprise AI systems" />
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {security.map((item) => (
+          <article class="glass rounded-3xl p-5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Illustrative implementation</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Generative AI integration in action</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Consider a sales team that manually summarizes customer conversations and prepares follow-up notes. A focused CRM integration can generate a draft inside the existing record, leaving approval and updates with the user. This is a proposed implementation, not an actual client case study.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1d4ed8]">Before / Manual CRM workflow</p>
+          <p class="mt-3 text-sm leading-relaxed text-[#526277]">Open CRM record → Write summary → Update record by copy and paste.</p>
+        </article>
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1d4ed8]">After / Controlled AI integration</p>
+          <p class="mt-3 text-sm leading-relaxed text-[#526277]">CRM context → AI gateway draft → Employee review → Validated CRM write-back.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Integration-first engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Why choose DigiWorks AI for generative AI integration?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Our proposed engineering approach prioritizes fit, transparency and operational readiness.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h3 class="font-display text-lg font-bold text-dusk">Business-first scoping</h3><p class="mt-3 text-sm text-dusk/70">Begin with a defined workflow and measurable acceptance criteria, not a technology-first demonstration.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h3 class="font-display text-lg font-bold text-dusk">Architecture that fits</h3><p class="mt-3 text-sm text-dusk/70">Design around existing application interfaces, data ownership and user experience.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h3 class="font-display text-lg font-bold text-dusk">Controls from the start</h3><p class="mt-3 text-sm text-dusk/70">Plan access restrictions, validation and review alongside core engineering.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><h3 class="font-display text-lg font-bold text-dusk">Evaluation-led delivery</h3><p class="mt-3 text-sm text-dusk/70">Use a staged pilot and test plan to inform deployment and ongoing improvement.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Plan your investment</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How to scope a generative AI integration project</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Define scope before committing to an implementation budget.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">01 / Assess</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Discovery &amp; readiness</h3>
+          <p class="mt-3 text-sm text-dusk/70">For teams validating feasibility against existing systems.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Readiness report</li><li>· Architecture recommendations</li><li>· Initial scope and risks</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Request assessment →</a>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">02 / Validate</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Pilot integration</h3>
+          <p class="mt-3 text-sm text-dusk/70">Build and test a focused AI capability against representative workflows.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Working prototype</li><li>· Evaluation criteria</li><li>· Cost and quality review</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Discuss a pilot →</a>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">03 / Scale</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Production integration</h3>
+          <p class="mt-3 text-sm text-dusk/70">Implement the agreed integration, deployment controls and operational handoff.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Integrated application</li><li>· Testing and rollout plan</li><li>· Monitoring and support scope</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Plan implementation →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Related generative AI services</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Explore the DigiWorks AI service ecosystem</h2>
+      <p class="mt-4 text-[15px] text-[#526277]">Explore adjacent capabilities when your requirements extend beyond integration.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm text-[#526277]">{item.text}</p>
+            <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>Explore →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Generative AI integration FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Answers to common questions about connecting generative AI to your existing systems.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Ready to make your existing software more intelligent?</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us which applications, data sources and workflows you want to connect with generative AI.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Make your existing software more <span class="text-gradient">intelligent.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your current systems, desired AI feature and any data restrictions. We can discuss feasibility and next steps.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What AI feature would you like to add? Tell us about your existing systems…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai .gai-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .gai .gai-steps li { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); border-radius: 1.5rem; padding: 1.35rem 1.25rem; }
+  .gai .gai-steps span { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 999px; background: #2f6bff; color: #fff; font-weight: 700; font-size: 0.85rem; }
+  .gai .gai-steps h3 { margin: 0.8rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-steps p { margin: 0.4rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.45; }
+  .gai .gai-steps strong { display: block; margin-top: 0.55rem; color: #69b4ff; font-size: 0.9rem; }
+  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  @media (min-width: 900px) {
+    .gai .gai-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .gai .gai-arch__lane:last-child .gai-arch__flow { grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); }
+    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
+    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .gai .gai-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  }
+</style>

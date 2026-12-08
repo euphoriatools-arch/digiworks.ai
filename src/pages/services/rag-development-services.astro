@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RagDevelopmentLanding from '../../components/RagDevelopmentLanding.astro';
+
+const title = 'RAG Development Services in USA | DigiWorks AI';
+const description = 'Build enterprise RAG solutions with DigiWorks AI. Connect LLMs to business data, improve retrieval quality, and develop secure, source-backed AI applications.';
+const faqs = [
+  { q: 'What are RAG development services?', a: 'RAG development services cover the design, engineering and deployment of retrieval-augmented generation applications. They typically include data ingestion, indexing, retrieval, model integration, access controls, evaluation and production monitoring so AI can use relevant business knowledge.' },
+  { q: 'How does retrieval-augmented generation work?', a: 'A RAG application searches authorized information for relevant passages, adds those passages to the model input and generates an answer. The application can include source references, evaluate whether claims are supported and decline to answer when reliable context is unavailable.' },
+  { q: 'What is the difference between RAG and fine-tuning?', a: 'RAG retrieves external knowledge at request time; fine-tuning changes model behavior through additional training. RAG is often useful for changing or private knowledge, while fine-tuning may improve consistent task behavior. The approaches can be combined.' },
+  { q: 'Can RAG reduce AI hallucinations?', a: 'RAG can reduce unsupported answers by giving a model relevant evidence, but it cannot eliminate hallucinations. Poor retrieval, stale documents or incorrect reasoning can still cause errors. Evaluate retrieved context, citation validity and whether the system abstains appropriately.' },
+  { q: 'Can RAG integrate with enterprise systems?', a: 'Yes, if appropriate interfaces, authorization and data access are available. Integrations can include document management platforms, internal databases, CRM, help desks and cloud storage. The architecture should preserve permissions, source metadata, updates and deletion requirements.' },
+  { q: 'How do you secure sensitive data in a RAG application?', a: 'Define data boundaries, enforce least-privilege retrieval, encrypt data where appropriate and review model-provider terms. Test tenant isolation, prompt injection and unauthorized queries. Compliance depends on the complete implementation and applicable legal or sector requirements.' },
+  { q: 'How much does RAG development cost?', a: 'Cost varies with document volume and quality, retrieval complexity, model usage, integrations, hosting and security. A discovery engagement or scoped proof of concept can help establish a tailored estimate and expected recurring costs before production development.' },
+  { q: 'How long does it take to develop a RAG application?', a: 'A limited pilot may take weeks, while a production deployment can take months. Data readiness, integration effort, security review, evaluation requirements and interface complexity determine the schedule. Discovery should identify dependencies and milestones.' },
+  { q: 'How do you evaluate RAG performance?', a: 'Evaluate retrieval relevance and recall, response groundedness, citation correctness, completeness, permission enforcement, latency and cost. Use representative test questions and reviewed sources, plus failure and adversarial cases, to compare system versions.' },
+  { q: 'Can DigiWorks AI optimize an existing RAG system?', a: 'Start with an assessment of the current data pipeline, retrieval settings, model prompts, source citations and monitoring. Identify whether failures originate in source quality, ranking, context selection or generation, then test targeted improvements against a baseline.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/rag-development-services.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <RagDevelopmentLanding />
+</BaseLayout>

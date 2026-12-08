@@ -1,0 +1,946 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const faqs = [
+  { q: 'What are AI chatbot development services?', a: 'AI chatbot development services cover the planning, design, engineering, integration, testing and deployment of conversational software. A custom engagement can include language model selection, knowledge retrieval, conversation design, human handoff and ongoing optimization.' },
+  { q: 'How does a custom AI chatbot work?', a: 'A chatbot receives a message, interprets its context and applies configured policies. It may retrieve approved knowledge or make authorized system lookups, then generate a response. Validation, fallback rules and human escalation help manage uncertainty and unsupported requests.' },
+  { q: 'What is the difference between an AI chatbot and a traditional chatbot?', a: 'A traditional rule-based chatbot follows predefined flows and responses. A generative AI chatbot can interpret more varied phrasing and compose contextual answers. A hybrid approach can retain deterministic flows for sensitive or predictable tasks while using generated responses for suitable questions.' },
+  { q: 'What is the difference between an AI chatbot and an AI agent?', a: 'A chatbot primarily provides a conversational interface. An AI agent is designed to execute goal-directed tasks, potentially using multiple tools and steps. A chatbot may include limited agentic features, but broader action-taking requires additional permission, validation and approval controls.' },
+  { q: 'Can an AI chatbot use my company’s own data?', a: 'Yes, when authorized sources can be connected and prepared. Retrieval-augmented generation can provide relevant passages from company documents, while scoped APIs can retrieve permitted records. Data access, freshness, citations and retention should be defined before deployment.' },
+  { q: 'Can you integrate an AI chatbot into my existing website or application?', a: 'A custom chatbot can be embedded as a web widget or application component, or connected through supported APIs. The implementation depends on your software stack, identity requirements, channel restrictions and available integrations. Existing user experience and accessibility should guide the design.' },
+  { q: 'How do you protect sensitive customer and business information?', a: 'Use data minimization, authentication, role-based permissions, encryption, controlled retention and carefully scoped tools. Apply these controls in application code rather than relying on model instructions alone. Test for unauthorized access and unsafe behavior before launch.' },
+  { q: 'How much does custom AI chatbot development cost?', a: 'Pricing depends on conversation complexity, knowledge preparation, model usage, integrations, channels, security needs and the level of testing and support. An assessment can define a scoped estimate and distinguish one-time development costs from ongoing infrastructure and model costs.' },
+  { q: 'How long does it take to develop an AI chatbot?', a: 'A narrow prototype may take less time than a production chatbot with multiple integrations and security requirements. The schedule depends on scope, source readiness, access approvals, evaluation and rollout. Confirm milestones and delivery estimates after discovery.' },
+  { q: 'Do you provide chatbot maintenance and optimization after launch?', a: 'Ongoing support can be scoped to include knowledge updates, conversation review, model monitoring, cost tracking, regression testing and improvements. The exact support commitments, response times and ownership responsibilities should be agreed before launch.' },
+];
+
+const values = [
+  { icon: '/ai-chatbot-development/icons/chatbot-knowledge-base.svg', title: 'Approved business knowledge', text: 'Answer from maintained information.' },
+  { icon: '/ai-chatbot-development/icons/conversational-ai-message.svg', title: 'Custom conversations', text: 'Design for real user questions.' },
+  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Controlled access', text: 'Define policies and permissions.' },
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Human handoff', text: 'Escalate when help is needed.' },
+];
+
+const services = [
+  { icon: '/ai-chatbot-development/icons/chatbot-customization.svg', title: 'Custom AI chatbot development', text: 'Build a chatbot around your users, supported intents and brand voice. Define conversation journeys and response boundaries before selecting the architecture.', tags: 'Custom · brand voice' },
+  { icon: '/ai-chatbot-development/icons/ai-language-model.svg', title: 'Generative AI & LLM chatbots', text: 'Use language models for flexible, contextual replies. Combine structured conversation logic with generated responses where each is most useful.', tags: 'LLM · hybrid' },
+  { icon: '/ai-chatbot-development/icons/knowledge-retrieval-search.svg', title: 'Knowledge-grounded chatbots', text: 'Connect approved FAQs, policies, product documentation and other maintained sources. Include citations when appropriate and handle missing evidence explicitly.', tags: 'RAG · citations', href: '/services/rag-development-services' },
+  { icon: '/ai-chatbot-development/icons/website-chatbot-interface.svg', title: 'Website & in-app chatbots', text: 'Embed accessible chat interfaces into websites, SaaS products and applications. Plan session state, feedback, authentication and responsive layouts.', tags: 'Web · in-app' },
+  { icon: '/ai-chatbot-development/icons/chatbot-assessment-checklist.svg', title: 'Conversation design & consulting', text: 'Map user needs, example utterances, fallback behavior and escalation triggers. Agree on a useful tone and measurable acceptance criteria.', tags: 'Journeys · tone' },
+  { icon: '/ai-chatbot-development/icons/chatbot-api-integration.svg', title: 'AI chatbot integration services', text: 'Connect supported CRM, helpdesk and order systems through authorized APIs. Validate requests and preserve existing business permissions.', tags: 'CRM · APIs', href: '/services/generative-ai-integration' },
+  { icon: '/ai-chatbot-development/icons/chatbot-modernization.svg', title: 'Chatbot modernization', text: 'Review failing conversations and outdated rules. Introduce language models selectively while retaining predictable flows where they work well.', tags: 'Upgrade · hybrid' },
+  { icon: '/ai-chatbot-development/icons/chatbot-performance-analytics.svg', title: 'Maintenance & optimization', text: 'Review conversations, refresh knowledge, track model usage and improve behavior through controlled releases and regression testing.', tags: 'Ops · quality' },
+];
+
+const choices = [
+  { icon: '/ai-chatbot-development/icons/knowledge-retrieval-search.svg', title: 'Retrieve only what is needed', text: 'Use retrieval-augmented generation when answers depend on private or changing information. Filter results by permissions before the model sees them.' },
+  { icon: '/ai-chatbot-development/icons/document-response-validation.svg', title: 'Check the answer before delivery', text: 'Validate expected formats and supported sources where possible. A model may still make mistakes, so define how uncertainty and unsupported requests are handled.' },
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Escalate without losing context', text: 'When a request falls outside scope, offer a safe next step. Pass only the necessary conversation context to an authorized representative.' },
+];
+
+const types = [
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Customer support chatbots', text: 'Address routine questions and route exceptions to support teams.' },
+  { icon: '/ai-chatbot-development/icons/customer-lead-qualification.svg', title: 'Sales & lead generation chatbots', text: 'Collect requirements, qualify inquiries and guide prospects to appropriate next steps.' },
+  { icon: '/ai-chatbot-development/icons/ecommerce-chatbot.svg', title: 'E-commerce AI chatbots', text: 'Help users discover products and request order or policy information.' },
+  { icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg', title: 'Enterprise knowledge chatbots', text: 'Find relevant internal information within authorized access boundaries.' },
+  { icon: '/ai-chatbot-development/icons/mobile-chatbot.svg', title: 'SaaS & in-app chatbots', text: 'Guide users through product features and onboarding questions.' },
+  { icon: '/ai-chatbot-development/icons/global-multilingual-chatbot.svg', title: 'Multilingual AI chatbots', text: 'Support selected languages with localized knowledge and language-specific evaluation.' },
+];
+
+const features = [
+  { icon: '/ai-chatbot-development/icons/conversation-history.svg', title: 'Context-aware conversation', text: 'Use relevant session history.' },
+  { icon: '/ai-chatbot-development/icons/conversational-ai-message.svg', title: 'Natural language understanding', text: 'Handle varied phrasing and intent.' },
+  { icon: '/ai-chatbot-development/icons/verified-response-check.svg', title: 'Grounded answers', text: 'Use evidence and sources where appropriate.' },
+  { icon: '/ai-chatbot-development/icons/multilingual-communication.svg', title: 'Multilingual communication', text: 'Test selected languages and terminology.' },
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Human agent handoff', text: 'Route requests beyond the bot’s authority.' },
+  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Authorized data access', text: 'Limit lookups to permitted information.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-security-guardrails.svg', title: 'Response guardrails', text: 'Manage unsupported or sensitive requests.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-customization.svg', title: 'Custom brand voice', text: 'Define tone and response behavior.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-performance-analytics.svg', title: 'Conversation analytics', text: 'Track useful operational metrics.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-rate-limit-controls.svg', title: 'Controlled session memory', text: 'Set retention and context limits.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-api-integration.svg', title: 'API connectivity', text: 'Use validated requests and scoped tools.' },
+  { icon: '/ai-chatbot-development/icons/accessible-chatbot-interface.svg', title: 'Accessible chat interfaces', text: 'Plan keyboard and assistive technology access.' },
+];
+
+const apps = [
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Customer service', text: 'Answer routine questions from maintained help-center content and transfer unresolved requests.' },
+  { icon: '/ai-chatbot-development/icons/customer-lead-qualification.svg', title: 'Lead qualification', text: 'Collect project requirements and route inquiries to a sales team without promising unapproved terms.' },
+  { icon: '/ai-chatbot-development/icons/ecommerce-chatbot.svg', title: 'Product discovery', text: 'Explain catalog attributes and guide comparison using accurate product data.' },
+  { icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg', title: 'Employee assistance', text: 'Help staff find policies, procedures and onboarding resources within their permissions.' },
+  { icon: '/ai-chatbot-development/icons/conversation-history.svg', title: 'Appointment assistance', text: 'Collect booking requests and explain availability through approved systems.' },
+  { icon: '/ai-chatbot-development/icons/mobile-chatbot.svg', title: 'SaaS onboarding', text: 'Answer product questions and guide users through common features and setup steps.' },
+];
+
+const outcomes = [
+  { objective: 'Faster routine assistance', evaluate: 'Median response time and successful resolutions' },
+  { objective: 'Reduced repetitive workload', evaluate: 'Eligible inquiries resolved without agent assistance' },
+  { objective: 'Extended service availability', evaluate: 'Uptime and coverage outside staffed hours' },
+  { objective: 'Improved lead qualification', evaluate: 'Qualified inquiry rate and routing accuracy' },
+  { objective: 'Consistent information', evaluate: 'Answer correctness against approved sources' },
+  { objective: 'Better customer experience', evaluate: 'Satisfaction and confirmed resolution rate' },
+  { objective: 'Employee productivity', evaluate: 'Time to locate useful information' },
+  { objective: 'Controlled spending', evaluate: 'Cost per successfully resolved inquiry' },
+];
+
+const industries = [
+  { icon: '/ai-chatbot-development/icons/customer-lead-qualification.svg', title: 'Marketing & advertising', text: 'Qualify campaign inquiries, explain services and guide leads to the right team.' },
+  { icon: '/ai-chatbot-development/icons/ecommerce-chatbot.svg', title: 'E-commerce & retail', text: 'Help shoppers find suitable products, explain delivery and returns, and route order exceptions.' },
+  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Healthcare & wellness', text: 'Assist with administrative questions and appointment requests using approved non-diagnostic information.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-workflow-orchestration.svg', title: 'Logistics & supply chain', text: 'Explain shipment status from authorized records and guide customers through delivery exceptions.' },
+  { icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg', title: 'Fintech & financial services', text: 'Answer approved product and policy questions while routing regulated advice and sensitive requests to staff.' },
+  { icon: '/ai-chatbot-development/icons/ai-chatbot-robot.svg', title: 'Automotive', text: 'Help dealership visitors find vehicle details, request service appointments and qualify sales inquiries.' },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery & business assessment', text: 'Identify users, goals, channel, existing support processes and success criteria. Assess whether the information and systems are suitable.', out: 'Chatbot requirements and feasibility report' },
+  { n: '02', title: 'Conversation design & planning', text: 'Map user journeys, supported questions, brand voice, refusals, fallback behavior and human escalation.', out: 'Conversation flow and behavior specification' },
+  { n: '03', title: 'Knowledge preparation & architecture', text: 'Review source quality, permissions, model options, retrieval requirements and retention constraints.', out: 'Architecture and knowledge plan' },
+  { n: '04', title: 'Chatbot development & integration', text: 'Implement the conversational interface, backend, model connectivity, session handling and scoped integrations.', out: 'Working chatbot prototype' },
+  { n: '05', title: 'Testing & conversation evaluation', text: 'Test real question variations, unsupported requests, privacy boundaries, source validity and escalation behavior.', out: 'Quality and security evaluation report' },
+  { n: '06', title: 'Deployment & user acceptance', text: 'Validate the approved channel with representative users, define launch checks and prepare operational documentation.', out: 'Production chatbot and rollout plan' },
+  { n: '07', title: 'Monitoring & continuous optimization', text: 'Review failed conversations, feedback, content changes, latency and usage costs; test improvements before release.', out: 'Monitoring and maintenance plan' },
+];
+
+const stack = [
+  { icon: '/ai-chatbot-development/icons/ai-language-model.svg', label: 'Language models', tools: 'OpenAI GPT · Claude · Gemini · Llama · Mistral' },
+  { icon: '/ai-chatbot-development/icons/chatbot-software-development.svg', label: 'Chatbot frameworks', tools: 'Rasa · Botpress · Microsoft Copilot Studio' },
+  { icon: '/ai-chatbot-development/icons/chatbot-workflow-orchestration.svg', label: 'AI orchestration', tools: 'LangChain · LangGraph · LlamaIndex' },
+  { icon: '/ai-chatbot-development/icons/knowledge-retrieval-search.svg', label: 'Knowledge retrieval', tools: 'Pinecone · Qdrant · pgvector · Azure AI Search' },
+  { icon: '/ai-chatbot-development/icons/website-chatbot-interface.svg', label: 'Frontend', tools: 'React · Next.js · Vue.js · Web Components' },
+  { icon: '/ai-chatbot-development/icons/chatbot-software-development.svg', label: 'Backend', tools: 'Python · FastAPI · Node.js · .NET' },
+  { icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg', label: 'Data & session management', tools: 'PostgreSQL · Redis · MongoDB' },
+  { icon: '/ai-chatbot-development/icons/chatbot-api-integration.svg', label: 'Communication', tools: 'REST APIs · WebSocket · webhooks' },
+  { icon: '/ai-chatbot-development/icons/cloud-infrastructure.svg', label: 'Cloud infrastructure', tools: 'AWS · Microsoft Azure · Google Cloud' },
+  { icon: '/ai-chatbot-development/icons/chatbot-performance-analytics.svg', label: 'Evaluation & observability', tools: 'Langfuse · OpenTelemetry · custom test suites' },
+];
+
+const channels = [
+  { title: 'Websites & web applications', text: 'Custom websites, WordPress, Shopify and web chat widgets.' },
+  { title: 'Mobile & SaaS applications', text: 'Embedded chat interfaces and application APIs.' },
+  { title: 'Messaging platforms', text: 'WhatsApp, Microsoft Teams and Slack, subject to channel requirements.' },
+  { title: 'CRM systems', text: 'Salesforce, HubSpot and Dynamics 365.' },
+  { title: 'Helpdesk platforms', text: 'Zendesk, Freshdesk and Intercom.' },
+  { title: 'Business knowledge sources', text: 'SharePoint, help centers, documents and approved databases.' },
+];
+
+const security = [
+  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Data privacy & encryption', text: 'Limit collection, protect data in transit and at rest, and configure appropriate retention.' },
+  { icon: '/ai-chatbot-development/icons/restricted-topic-control.svg', title: 'Role-based access', text: 'Enforce identity and permissions before retrieving private records.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-security-guardrails.svg', title: 'Prompt injection mitigation', text: 'Treat retrieved content and user inputs as untrusted; restrict available tools and test adversarial requests.' },
+  { icon: '/ai-chatbot-development/icons/document-response-validation.svg', title: 'Response validation & citations', text: 'Check expected formats, factual sources and policy boundaries where applicable.' },
+  { icon: '/ai-chatbot-development/icons/restricted-topic-control.svg', title: 'Restricted topic handling', text: 'Define unsupported topics, refusal behavior and safe alternatives.' },
+  { icon: '/ai-chatbot-development/icons/customer-support-human-handoff.svg', title: 'Human escalation rules', text: 'Transfer sensitive, ambiguous or unresolved requests when required.' },
+  { icon: '/ai-chatbot-development/icons/conversation-history.svg', title: 'Audit logs & retention', text: 'Record relevant events while minimizing unnecessary personal information.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-rate-limit-controls.svg', title: 'Rate limits & usage controls', text: 'Control request volume, token consumption, abuse and unexpected costs.' },
+];
+
+const metrics = [
+  { metric: 'Answer accuracy', tells: 'Correctness against approved information' },
+  { metric: 'Groundedness', tells: 'Whether factual responses are supported by evidence' },
+  { metric: 'Resolution rate', tells: 'Whether the user’s request was successfully addressed' },
+  { metric: 'Containment rate', tells: 'Eligible conversations completed without human transfer' },
+  { metric: 'Escalation quality', tells: 'Whether unresolved requests reach the appropriate person' },
+  { metric: 'Customer satisfaction', tells: 'User feedback after conversations' },
+  { metric: 'P95 latency', tells: 'Response time under expected workloads' },
+  { metric: 'Cost per resolution', tells: 'Operating cost per successfully resolved request' },
+  { metric: 'Fallback rate', tells: 'Frequency of unsupported or unhelpful responses' },
+];
+
+const partners = [
+  { icon: '/ai-chatbot-development/icons/chatbot-software-development.svg', title: 'Business-specific engineering', text: 'Define supported conversations and requirements for your business.' },
+  { icon: '/ai-chatbot-development/icons/conversational-ai-message.svg', title: 'Conversation-first design', text: 'Plan tone, user journeys, fallback responses and escalation.' },
+  { icon: '/ai-chatbot-development/icons/knowledge-retrieval-search.svg', title: 'Knowledge-grounded architecture', text: 'Connect answers to maintained, authorized sources.' },
+  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Security by design', text: 'Define permissions, privacy and safeguards early.' },
+  { icon: '/ai-chatbot-development/icons/verified-response-check.svg', title: 'Quality-driven development', text: 'Agree on evaluation criteria and representative tests.' },
+  { icon: '/ai-chatbot-development/icons/chatbot-performance-analytics.svg', title: 'Long-term optimization', text: 'Plan for evolving knowledge, feedback and model performance.' },
+];
+
+const engagements = [
+  {
+    step: '01 / Plan',
+    icon: '/ai-chatbot-development/icons/chatbot-assessment-checklist.svg',
+    title: 'Chatbot assessment',
+    text: 'Validate the use case, knowledge readiness and technical feasibility.',
+    items: ['Requirements', 'Conversation scope', 'Architecture recommendation'],
+    cta: 'Discuss assessment →',
+  },
+  {
+    step: '02 / Validate',
+    icon: '/ai-chatbot-development/icons/ai-chatbot-robot.svg',
+    title: 'Chatbot pilot',
+    text: 'Test a focused conversation experience using selected business knowledge.',
+    items: ['Working prototype', 'Representative test cases', 'Quality and cost evaluation'],
+    cta: 'Discuss a pilot →',
+  },
+  {
+    step: '03 / Build',
+    icon: '/ai-chatbot-development/icons/chatbot-software-development.svg',
+    title: 'Production chatbot',
+    text: 'Engineer, integrate, test and deploy the approved solution.',
+    items: ['Production interface', 'Authorized integrations', 'Monitoring and support plan'],
+    cta: 'Scope production →',
+  },
+];
+
+const related = [
+  { title: 'Generative AI Development', text: 'End-to-end AI applications.', href: '/services/generative-ai-development' },
+  { title: 'RAG Development Services', text: 'Retrieval and grounded knowledge.', href: '/services/rag-development-services' },
+  { title: 'Generative AI Integration', text: 'AI features in existing systems.', href: '/services/generative-ai-integration' },
+  { title: 'AI Agent Development', text: 'Controlled multi-step actions.', href: '/services/ai-agent-development' },
+  { title: 'Conversational AI Solutions', text: 'Broader chat and voice programs.', href: '/solutions/conversational-ai' },
+  { title: 'NLP Development', text: 'Language processing and extraction.', href: '/services/natural-language-processing' },
+];
+---
+<div class="bot noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>AI Chatbot Development</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Custom conversational AI · US businesses</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">AI Chatbot Development Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Better conversations. Built around your business.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Give customers and employees a useful way to get answers, find information and request help. DigiWorks AI designs custom chatbots around your knowledge, brand and operational needs, connecting language models to approved information and existing systems with clear boundaries for human escalation.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your chatbot project</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore chatbot solutions ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">Conversation-first design · Grounded responses · Responsible deployment</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/ai-chatbot-development/hero.webp" width="1536" height="1024" alt="Customer service professional using a chatbot-enabled workstation" />
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <img src={item.icon} alt="" width="40" height="40" class="h-10 w-10" />
+          <h2 class="mt-4 font-display text-base font-bold text-white">{item.title}</h2>
+          <p class="mt-2 text-sm text-white/65">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is AI chatbot development?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">AI chatbot development is the process of designing, building and deploying software that understands user messages and responds through a conversational interface. A custom chatbot combines conversation logic, language models, relevant business knowledge and integrations to address defined user needs.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Unlike a generic chatbot, a business-specific assistant has a defined scope, approved information sources and a plan for unsupported questions. It can answer routine inquiries or guide users toward a person without assuming authority to make every decision.</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/ai-chatbot-development/team.webp" width="1015" height="517" alt="Team planning a chatbot conversation architecture" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Our services</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end AI chatbot development services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Start with a defined use case or combine these capabilities into a complete, production-ready conversational application.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            {item.href ? <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>{item.tags} →</a> : <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>}
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Design around the conversations that matter.</p>
+        <a class="btn-primary" href="#inquiry">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Conversation architecture</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How our AI chatbots work</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A chatbot must do more than generate fluent text. It needs to understand the request, respect user permissions, use relevant information and decide when a human should take over.</p>
+      <div class="bot-arch mt-10">
+        <div class="bot-arch__lane">
+          <p class="bot-arch__label">Conversation entry</p>
+          <div class="bot-arch__flow">
+            <article class="bot-arch__box"><h3>Website</h3><p>Public or authenticated chat</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Application</h3><p>Embedded product experience</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Messaging</h3><p>Supported business channel</p></article>
+          </div>
+        </div>
+        <div class="bot-arch__bridge" aria-hidden="true"><span>↓</span><p>Normalize request and session context</p></div>
+        <div class="bot-arch__lane">
+          <p class="bot-arch__label">Policy &amp; context</p>
+          <div class="bot-arch__flow">
+            <article class="bot-arch__box"><h3>Identity &amp; scope</h3><p>Apply access policies</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Conversation routing</h3><p>Intent, context, permitted tools</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Approved knowledge</h3><p>Retrieval or authorized lookup</p></article>
+          </div>
+        </div>
+        <div class="bot-arch__bridge" aria-hidden="true"><span>↓</span><p>Relevant context and validated inputs</p></div>
+        <div class="bot-arch__lane">
+          <p class="bot-arch__label">Response &amp; escalation</p>
+          <div class="bot-arch__flow">
+            <article class="bot-arch__box"><h3>LLM generation</h3><p>Context and instructions</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Output validation</h3><p>Policy checks and source review</p></article>
+            <span class="bot-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="bot-arch__box"><h3>Reply or handoff</h3><p>Fallback or human transfer</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-dusk/70">Evaluation, conversation analytics and feedback · Monitor quality at each stage</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {choices.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 max-w-4xl text-sm leading-relaxed text-dusk/65">Reference architecture. Actual routing, retrieval, validation and escalation depend on the project.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Chatbot types</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Custom AI chatbots for different business needs</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose the conversation experience based on the job it must perform, not on a one-size-fits-all bot.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {types.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Chatbot features</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Intelligent chatbot features built around your business</h2>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {features.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-white p-5">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Practical applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How AI chatbots solve real business challenges</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Use a chatbot where conversations are repetitive, information is available and the next step can be clearly defined.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {apps.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Business value</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why invest in custom AI chatbot development?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Define success before launch. Benefits depend on data quality, conversation design, adoption and the operating environment.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+        <table class="min-w-[640px] w-full text-left text-sm">
+          <thead class="bg-[#f4f7fb] text-[#102033]">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Business objective</th>
+              <th class="px-5 py-4 font-display font-bold">How to evaluate it</th>
+            </tr>
+          </thead>
+          <tbody class="text-[#526277]">
+            {outcomes.map((item) => (
+              <tr class="border-t border-[#e3ebf4]">
+                <td class="px-5 py-4 font-semibold text-[#102033]">{item.objective}</td>
+                <td class="px-5 py-4">{item.evaluate}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Choose the right solution</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">AI chatbots vs. traditional chatbots vs. AI agents</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A chatbot is a conversation experience. An AI agent is designed to pursue goals through tools and multi-step actions. Some systems combine both, but the requirements and safeguards differ.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[760px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Feature</th>
+              <th class="px-5 py-4 font-display font-bold">Rule-based chatbot</th>
+              <th class="px-5 py-4 font-display font-bold">Generative AI chatbot</th>
+              <th class="px-5 py-4 font-display font-bold">AI agent</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Interaction</td><td class="px-5 py-4">Predetermined flows</td><td class="px-5 py-4">Contextual conversation</td><td class="px-5 py-4">Goal-directed interaction</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Responses</td><td class="px-5 py-4">Scripted answers</td><td class="px-5 py-4">Generated or hybrid</td><td class="px-5 py-4">Generated and action-oriented</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Knowledge</td><td class="px-5 py-4">Fixed rules</td><td class="px-5 py-4">Models and approved sources</td><td class="px-5 py-4">Models, knowledge and tools</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Flexibility</td><td class="px-5 py-4">Limited by configured flows</td><td class="px-5 py-4">Higher within defined boundaries</td><td class="px-5 py-4">Depends on architecture</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">System access</td><td class="px-5 py-4">Predefined actions</td><td class="px-5 py-4">Scoped lookups or actions</td><td class="px-5 py-4">Multi-step tool usage</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Human oversight</td><td class="px-5 py-4">Configured transfer rules</td><td class="px-5 py-4">Policy-based escalation</td><td class="px-5 py-4">Approval and action controls</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Best suited for</td><td class="px-5 py-4">Predictable FAQs</td><td class="px-5 py-4">Customer and employee conversations</td><td class="px-5 py-4">Multi-step task execution</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm font-semibold text-cyan">Start with the simplest solution that meets the need.</p>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-dusk/65">For predictable questions, a rule-based flow may be sufficient. Use generative responses when variable phrasing and contextual knowledge add value. Reserve agentic capabilities for workflows that genuinely require controlled tool execution.</p>
+      <div class="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Chatbot readiness assessment</p>
+        <h3 class="mt-3 font-display text-xl font-bold text-dusk sm:text-2xl">Ready to upgrade your existing chatbot?</h3>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-dusk/70">Share your current conversation flows, knowledge sources and support challenges. Identify where a targeted AI upgrade could help, what should remain deterministic and how to test the new experience before rollout.</p>
+        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <p class="font-display text-lg font-bold text-dusk">Scope · feasibility · next steps</p>
+            <p class="mt-1 text-sm text-dusk/70">Start with the conversations and systems you already have.</p>
+          </div>
+          <a class="btn-primary ml-auto shrink-0 self-end sm:self-center" href="#inquiry">Request a chatbot assessment</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI chatbot development for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Conversation requirements vary by sector. Match the chatbot’s knowledge, allowed actions and handoff rules to the risks and operating needs of each environment. Industry examples are proposed applications, not claims of completed projects.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Clear deliverables</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our AI chatbot development process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A staged approach helps teams establish scope, validate the conversation experience and introduce a chatbot responsibly.</p>
+      <ol class="bot-steps">
+        {steps.map((step) => (
+          <li>
+            <span>{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <strong>Deliverable: {step.out}</strong>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-dusk/70"><strong class="text-dusk">Conversation design, engineering and evaluation belong in the same plan.</strong></p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Model-agnostic engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI chatbot technology stack</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Select the architecture according to conversation quality, privacy, integration requirements, latency and total cost. These are examples of technologies to evaluate for a project.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {stack.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-white p-5">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#102033]">{item.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.tools}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Connect your ecosystem</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Chatbot channels and business integrations</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Bring conversations into the places users already work or shop. Connectivity depends on platform permissions, available APIs and the chosen deployment scope.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {channels.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-[#f4f7fb] p-5">
+            <h3 class="font-display text-base font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-[#526277]">Technology and platform examples are not partnership claims. Confirm compatibility and scope during discovery.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Responsible conversations</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.15] text-dusk sm:text-4xl">Secure AI chatbots with responsible<br /><span class="text-gradient">conversation controls</span></h2>
+        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-dusk/70">A useful chatbot should be clear about what it knows, what it can access and when a person needs to intervene. Security must be part of the application architecture, not just a prompt.</p>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-dusk/55">No chatbot is inherently risk-free. Combine technical access enforcement, limited tools, evaluation and human review.</p>
+        <div class="mt-8 overflow-hidden rounded-3xl">
+          <img class="h-auto w-full object-cover" src="/ai-chatbot-development/security.webp" width="1630" height="860" alt="Security engineer reviewing chatbot access controls" />
+        </div>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {security.map((item) => (
+          <article class="glass rounded-3xl p-5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+            </div>
+            <h3 class="mt-3 font-display text-base font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Evaluation &amp; operations</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Measure and improve your AI chatbot’s performance</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Use representative test conversations and operational metrics to find gaps in knowledge, incorrect responses and unnecessary escalation. Set thresholds with your team before launch.</p>
+
+      <div class="mt-10 space-y-6">
+        <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-lg font-bold text-dusk md:text-xl">Chatbot quality dashboard</h3>
+            <span class="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dusk/60">Illustrative data / not client results</span>
+          </div>
+
+          <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3">
+            <article class="rounded-2xl border border-white/10 bg-[#0f2136] p-3 sm:p-4">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-cyan sm:text-[11px]">Resolution rate</p>
+              <p class="mt-2 font-display text-2xl font-extrabold leading-none text-dusk sm:text-3xl">78%</p>
+              <p class="mt-2 text-[11px] leading-snug text-dusk/55 sm:text-xs">Example eligible inquiries</p>
+            </article>
+            <article class="rounded-2xl border border-white/10 bg-[#0f2136] p-3 sm:p-4">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-cyan sm:text-[11px]">Answer accuracy</p>
+              <p class="mt-2 font-display text-2xl font-extrabold leading-none text-dusk sm:text-3xl">91%</p>
+              <p class="mt-2 text-[11px] leading-snug text-dusk/55 sm:text-xs">Example labeled test set</p>
+            </article>
+            <article class="rounded-2xl border border-white/10 bg-[#0f2136] p-3 sm:p-4">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-cyan sm:text-[11px]">Median latency</p>
+              <p class="mt-2 font-display text-2xl font-extrabold leading-none text-dusk sm:text-3xl">2.1 s</p>
+              <p class="mt-2 text-[11px] leading-snug text-dusk/55 sm:text-xs">Example response time</p>
+            </article>
+          </div>
+
+          <div class="mt-5 rounded-2xl border border-white/10 bg-[#0b1626] p-3 sm:p-4">
+            <svg viewBox="0 0 560 160" class="h-[130px] w-full sm:h-[150px]" role="img" aria-label="Illustrative weekly chart of answer accuracy and resolution rate">
+              <defs>
+                <linearGradient id="botAccFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#69b4ff" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#69b4ff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <!-- grid -->
+              <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                <line x1="48" y1="16" x2="540" y2="16" />
+                <line x1="48" y1="44" x2="540" y2="44" />
+                <line x1="48" y1="72" x2="540" y2="72" />
+                <line x1="48" y1="100" x2="540" y2="100" />
+                <line x1="48" y1="128" x2="540" y2="128" />
+              </g>
+              <!-- y labels 100..60 -->
+              <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif">
+                <text x="40" y="20" text-anchor="end">100%</text>
+                <text x="40" y="48" text-anchor="end">90%</text>
+                <text x="40" y="76" text-anchor="end">80%</text>
+                <text x="40" y="104" text-anchor="end">70%</text>
+                <text x="40" y="132" text-anchor="end">60%</text>
+              </g>
+              <!-- x labels -->
+              <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
+                <text x="48" y="152">W1</text>
+                <text x="146" y="152">W2</text>
+                <text x="244" y="152">W3</text>
+                <text x="342" y="152">W4</text>
+                <text x="440" y="152">W5</text>
+                <text x="538" y="152">W6</text>
+              </g>
+              <!-- accuracy ~81,86,90,92,91,91 -> y = 128 - (pct-60)*2.8 -->
+              <path d="M48 69.2 L146 55.2 L244 44 L342 38.4 L440 41.2 L538 41.2" fill="none" stroke="#69b4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M48 69.2 L146 55.2 L244 44 L342 38.4 L440 41.2 L538 41.2 L538 128 L48 128 Z" fill="url(#botAccFill)" />
+              <!-- resolution ~63,67,70,73,76,78 -->
+              <path d="M48 119.6 L146 108.4 L244 100 L342 91.6 L440 83.2 L538 77.6" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              <g fill="#69b4ff">
+                <circle cx="48" cy="69.2" r="3.2" /><circle cx="146" cy="55.2" r="3.2" /><circle cx="244" cy="44" r="3.2" /><circle cx="342" cy="38.4" r="3.2" /><circle cx="440" cy="41.2" r="3.2" /><circle cx="538" cy="41.2" r="3.2" />
+              </g>
+              <g fill="#5eead4">
+                <circle cx="48" cy="119.6" r="3.2" /><circle cx="146" cy="108.4" r="3.2" /><circle cx="244" cy="100" r="3.2" /><circle cx="342" cy="91.6" r="3.2" /><circle cx="440" cy="83.2" r="3.2" /><circle cx="538" cy="77.6" r="3.2" />
+              </g>
+            </svg>
+            <p class="mt-2 text-xs text-dusk/55"><span class="text-[#69b4ff]">● Answer accuracy</span> · <span class="text-[#5eead4]">● Resolution rate</span> · Simulated weekly values for design demonstration.</p>
+          </div>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04]">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-white/[0.05] text-dusk">
+              <tr>
+                <th class="px-5 py-4 font-display font-bold">Metric</th>
+                <th class="px-5 py-4 font-display font-bold">What it tells you</th>
+              </tr>
+            </thead>
+            <tbody class="text-dusk/70">
+              {metrics.map((item) => (
+                <tr class="border-t border-white/10">
+                  <td class="px-5 py-3.5 font-semibold text-dusk">{item.metric}</td>
+                  <td class="px-5 py-3.5">{item.tells}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-dusk/65">Use verified production metrics only after measurement; the dashboard above is intentionally illustrative.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Illustrative implementation</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI chatbot development in action</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Imagine an online store that receives frequent questions about returns. A custom support chatbot can retrieve the approved policy and provide a direct answer, while sending exceptions to a person who can make the decision. Illustrative scenario, not an actual DigiWorks client project.</p>
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#1d4ed8]">Example store assistant</p>
+          <div class="mt-5 space-y-4">
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <p class="text-xs font-semibold text-[#1d4ed8]">Customer</p>
+              <p class="mt-1 text-sm text-[#526277]">What is your return policy?</p>
+            </div>
+            <div class="rounded-2xl border border-[#dbe7ff] bg-white p-4">
+              <p class="text-xs font-semibold text-[#1d4ed8]">Assistant</p>
+              <p class="mt-1 text-sm text-[#526277]">Eligible items can be returned within 30 days of delivery. Some exclusions apply.</p>
+              <p class="mt-2 text-xs text-[#7a8aa0]">Source: Example store return policy</p>
+            </div>
+            <div class="rounded-2xl bg-white p-4 shadow-sm">
+              <p class="text-xs font-semibold text-[#1d4ed8]">Customer</p>
+              <p class="mt-1 text-sm text-[#526277]">Can you approve an exception?</p>
+            </div>
+            <div class="rounded-2xl border border-[#dbe7ff] bg-white p-4">
+              <p class="text-xs font-semibold text-[#1d4ed8]">Assistant</p>
+              <p class="mt-1 text-sm text-[#526277]">A support representative needs to review return exceptions. I can transfer this conversation to the team.</p>
+              <p class="mt-2 text-xs font-semibold text-[#b45309]">Human handoff requested</p>
+            </div>
+          </div>
+        </article>
+        <div class="grid gap-4">
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <h3 class="font-display text-lg font-bold text-[#102033]">Grounded answer</h3>
+            <p class="mt-2 text-sm text-[#526277]">The bot references the store’s maintained policy instead of inventing an answer.</p>
+          </article>
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <h3 class="font-display text-lg font-bold text-[#102033]">Defined authority</h3>
+            <p class="mt-2 text-sm text-[#526277]">The bot does not approve exceptions or change business records without authorization.</p>
+          </article>
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <h3 class="font-display text-lg font-bold text-[#102033]">Human continuity</h3>
+            <p class="mt-2 text-sm text-[#526277]">The representative receives relevant context and can take over the request.</p>
+          </article>
+          <div class="overflow-hidden rounded-3xl">
+            <img class="h-auto w-full object-cover" src="/ai-chatbot-development/support.webp" width="1920" height="1080" alt="Support specialist reviewing chatbot conversation handoff" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Your development partner</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Why choose DigiWorks AI for chatbot development?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Our proposed engineering approach centers on user needs, business knowledge and responsible operational controls, rather than deploying a generic chatbot with undefined behavior.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {partners.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Flexible engagements</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Scope your AI chatbot development project</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Choose an assessment, focused pilot or a production implementation according to your readiness and project requirements.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        {engagements.map((item) => (
+          <article class="flex h-full flex-col rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+                <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+              </div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-cyan">{item.step}</p>
+            </div>
+            <h3 class="mt-5 font-display text-xl font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            <ul class="mt-4 space-y-1.5 text-sm text-dusk/70">
+              {item.items.map((line) => (
+                <li class="flex gap-2"><span class="text-cyan" aria-hidden="true">·</span><span>{line}</span></li>
+              ))}
+            </ul>
+            <a class="mt-auto inline-flex pt-6 text-sm font-semibold text-cyan" href="#inquiry">{item.cta}</a>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-dusk/65">Cost and schedule depend on supported intents, data preparation, integrations, channels, security requirements, evaluation scope and ongoing usage. Confirm estimates after discovery.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Explore related capabilities</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Related generative AI services</h2>
+      <p class="mt-4 text-[15px] text-[#526277]">Combine complementary services when your project requires deeper retrieval engineering, AI integration or task execution.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm text-[#526277]">{item.text}</p>
+            <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>Explore →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">AI chatbot development FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Answers to common questions from businesses evaluating a custom chatbot project.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="bot-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Let's build an AI chatbot around your business.</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your customers, existing systems and the conversations you want to improve.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build better conversations for <span class="text-gradient">your business.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share a few details about users, channels and goals. We can discuss a practical path from requirements to a working chatbot.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What would you like the chatbot to do? Describe users, channels and goals…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+
+
+<style is:global>
+  .bot { background: rgb(10, 18, 30); color: #fff; }
+  .bot .dw-light { background: #fff; color: #122033; }
+  .bot summary { list-style: none; }
+  .bot summary::-webkit-details-marker { display: none; }
+  .bot details[open] .bot-plus { transform: rotate(45deg); }
+  .bot .bot-plus { transition: transform 0.3s; }
+  .bot .bot-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .bot .bot-steps li { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); border-radius: 1.5rem; padding: 1.35rem 1.25rem; }
+  .bot .bot-steps span { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 999px; background: #2f6bff; color: #fff; font-weight: 700; font-size: 0.85rem; }
+  .bot .bot-steps h3 { margin: 0.8rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .bot .bot-steps p { margin: 0.4rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.45; }
+  .bot .bot-steps strong { display: block; margin-top: 0.55rem; color: #69b4ff; font-size: 0.9rem; }
+  .bot .bot-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .bot .bot-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .bot .bot-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .bot .bot-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .bot .bot-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .bot .bot-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .bot .bot-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .bot .bot-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .bot .bot-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .bot .bot-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .bot .bot-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .bot .bot-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  @media (min-width: 900px) {
+    .bot .bot-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .bot .bot-arch__arrow { align-self: center; justify-self: center; }
+    .bot .bot-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .bot .bot-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  }
+</style>

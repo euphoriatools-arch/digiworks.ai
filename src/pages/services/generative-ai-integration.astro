@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GenerativeAiIntegrationLanding from '../../components/GenerativeAiIntegrationLanding.astro';
+
+const title = 'Generative AI Integration Services in USA | DigiWorks AI';
+const description = 'Integrate generative AI into existing applications, APIs, enterprise systems and workflows with DigiWorks AI’s secure, scalable integration services.';
+const faqs = [
+  { q: 'What are generative AI integration services?', a: 'They connect generative models to existing software, data and workflows using APIs, connectors and application logic. Typical scope includes architecture, authentication, context handling, validation, user experience, testing and operational monitoring.' },
+  { q: 'How can generative AI be integrated into existing software?', a: 'Start with a specific task, confirm supported APIs, select a model and design the request and response contract. Add access controls, validation and review, then test with representative inputs before releasing the feature.' },
+  { q: 'What is the difference between generative AI integration and development?', a: 'Integration extends existing applications with model-powered features. Custom development creates a new AI application or substantially redesigns one. The approaches can overlap, particularly when existing software needs new interfaces or backend services.' },
+  { q: 'Can generative AI integrate with existing CRM and ERP systems?', a: 'Yes, when suitable interfaces and permissions are available. A CRM can offer reviewed summaries or follow-up drafts, while ERP integrations may assist with documents and reporting. The business system should retain control of authoritative records.' },
+  { q: 'Can you integrate OpenAI, Claude or Gemini into existing applications?', a: 'These providers offer model APIs that can be evaluated for suitable workloads. The choice depends on data policies, capabilities, licensing, response quality, costs and deployment constraints. Provider selection and compatibility are confirmed during discovery.' },
+  { q: 'How do you protect sensitive enterprise data during AI integration?', a: 'Use least-privilege access, server-side credentials, encryption, data minimization and approved provider settings. Validate outputs, restrict tool permissions and define appropriate logging and retention. Specific compliance obligations require separate assessment.' },
+  { q: 'Can generative AI be integrated into legacy software?', a: 'Often, provided there is a supported interface, adapter or middleware path. Legacy architecture, documentation and permissions may limit feasibility. An assessment should identify integration risks, safe deployment options and recovery procedures first.' },
+  { q: 'How much does generative AI integration cost?', a: 'Cost depends on the number and complexity of integrations, data sensitivity, interface availability, development effort, evaluation and ongoing usage. A scoped assessment or pilot can clarify implementation cost before committing to production.' },
+  { q: 'How long does a generative AI integration project take?', a: 'Timing depends on access to systems, workflow complexity, data readiness, review requirements and deployment approvals. A focused pilot may be simpler than a multi-system implementation. Agree on milestones after the initial assessment.' },
+  { q: 'Do you provide ongoing maintenance and optimization after integration?', a: 'Ongoing support can be scoped to monitoring, model and prompt updates, connector changes, error investigation, evaluation and cost optimization. Confirm the support arrangement, responsibilities and service expectations as part of the project agreement.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/generative-ai-integration.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <GenerativeAiIntegrationLanding />
+</BaseLayout>

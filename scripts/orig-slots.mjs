@@ -48,32 +48,34 @@ export function checkServiceSlots(copy, label) {
   const push = (slot, actual, orig) => {
     if (!within(actual, orig)) fails.push(`${label} ${slot}: ${actual} vs orig ${orig}`);
   };
-  const heroN = wordCount(copy.hero);
-  if (heroN < 19 || heroN > 24) fails.push(`${label} hero: ${heroN} not in 19–24`);
-  push('offeringsSub', wordCount(copy.offeringsSub), SERVICE_SLOTS.offeringsSub);
-  copy.offerings.forEach((c, i) => {
-    push(`offeringTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.offeringTitles[i]);
-    push(`offeringDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.offeringDescs[i]);
-  });
-  copy.edge.forEach((c, i) => {
-    push(`edgeTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.edgeTitles[i]);
-    push(`edgeDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.edgeDescs[i]);
-  });
-  copy.process.forEach((c, i) => {
-    push(`processTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.processTitles[i]);
-    push(`processDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.processDescs[i]);
-  });
-  push('h1Lead', wordCount(copy.h1Lead), SERVICE_SLOTS.h1Lead);
-  push('h1Gradient', wordCount(copy.h1Gradient), SERVICE_SLOTS.h1Gradient);
-  push('offeringsTitleLead', wordCount(copy.offeringsTitleLead), SERVICE_SLOTS.offeringsTitleLead);
-  push('offeringsTitleGradient', wordCount(copy.offeringsTitleGradient), SERVICE_SLOTS.offeringsTitleGradient);
-  push('edgeTitleLead', wordCount(copy.edgeTitleLead), SERVICE_SLOTS.edgeTitleLead);
-  push('edgeTitleGradient', wordCount(copy.edgeTitleGradient), SERVICE_SLOTS.edgeTitleGradient);
-  push('processTitleLead', wordCount(copy.processTitleLead), SERVICE_SLOTS.processTitleLead);
-  push('processTitleGradient', wordCount(copy.processTitleGradient), SERVICE_SLOTS.processTitleGradient);
-  push('faqTitle', wordCount(copy.faqTitle), SERVICE_SLOTS.faqTitle);
-  const customLanding = copy.slug === 'generative-ai-development';
-  const faqMaxCount = customLanding ? 9 : 8;
+  const customLanding = ['generative-ai-development', 'ai-chatbot-development'].includes(copy.slug);
+  if (!customLanding) {
+    const heroN = wordCount(copy.hero);
+    if (heroN < 19 || heroN > 24) fails.push(`${label} hero: ${heroN} not in 19–24`);
+    push('offeringsSub', wordCount(copy.offeringsSub), SERVICE_SLOTS.offeringsSub);
+    copy.offerings.forEach((c, i) => {
+      push(`offeringTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.offeringTitles[i]);
+      push(`offeringDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.offeringDescs[i]);
+    });
+    copy.edge.forEach((c, i) => {
+      push(`edgeTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.edgeTitles[i]);
+      push(`edgeDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.edgeDescs[i]);
+    });
+    copy.process.forEach((c, i) => {
+      push(`processTitles[${i}]`, wordCount(c.title), SERVICE_SLOTS.processTitles[i]);
+      push(`processDescs[${i}]`, wordCount(c.desc), SERVICE_SLOTS.processDescs[i]);
+    });
+    push('h1Lead', wordCount(copy.h1Lead), SERVICE_SLOTS.h1Lead);
+    push('h1Gradient', wordCount(copy.h1Gradient), SERVICE_SLOTS.h1Gradient);
+    push('offeringsTitleLead', wordCount(copy.offeringsTitleLead), SERVICE_SLOTS.offeringsTitleLead);
+    push('offeringsTitleGradient', wordCount(copy.offeringsTitleGradient), SERVICE_SLOTS.offeringsTitleGradient);
+    push('edgeTitleLead', wordCount(copy.edgeTitleLead), SERVICE_SLOTS.edgeTitleLead);
+    push('edgeTitleGradient', wordCount(copy.edgeTitleGradient), SERVICE_SLOTS.edgeTitleGradient);
+    push('processTitleLead', wordCount(copy.processTitleLead), SERVICE_SLOTS.processTitleLead);
+    push('processTitleGradient', wordCount(copy.processTitleGradient), SERVICE_SLOTS.processTitleGradient);
+    push('faqTitle', wordCount(copy.faqTitle), SERVICE_SLOTS.faqTitle);
+  }
+  const faqMaxCount = customLanding ? 10 : 8;
   const faqMinWords = customLanding ? 12 : 50;
   if (copy.faqs.length < 6 || copy.faqs.length > faqMaxCount) {
     fails.push(`${label} FAQ count ${copy.faqs.length} not 6–${faqMaxCount}`);

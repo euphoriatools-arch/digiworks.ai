@@ -1,0 +1,874 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const faqs = [
+  { q: 'What are RAG development services?', a: 'RAG development services cover the design, engineering and deployment of retrieval-augmented generation applications. They typically include data ingestion, indexing, retrieval, model integration, access controls, evaluation and production monitoring so AI can use relevant business knowledge.' },
+  { q: 'How does retrieval-augmented generation work?', a: 'A RAG application searches authorized information for relevant passages, adds those passages to the model input and generates an answer. The application can include source references, evaluate whether claims are supported and decline to answer when reliable context is unavailable.' },
+  { q: 'What is the difference between RAG and fine-tuning?', a: 'RAG retrieves external knowledge at request time; fine-tuning changes model behavior through additional training. RAG is often useful for changing or private knowledge, while fine-tuning may improve consistent task behavior. The approaches can be combined.' },
+  { q: 'Can RAG reduce AI hallucinations?', a: 'RAG can reduce unsupported answers by giving a model relevant evidence, but it cannot eliminate hallucinations. Poor retrieval, stale documents or incorrect reasoning can still cause errors. Evaluate retrieved context, citation validity and whether the system abstains appropriately.' },
+  { q: 'Can RAG integrate with enterprise systems?', a: 'Yes, if appropriate interfaces, authorization and data access are available. Integrations can include document management platforms, internal databases, CRM, help desks and cloud storage. The architecture should preserve permissions, source metadata, updates and deletion requirements.' },
+  { q: 'How do you secure sensitive data in a RAG application?', a: 'Define data boundaries, enforce least-privilege retrieval, encrypt data where appropriate and review model-provider terms. Test tenant isolation, prompt injection and unauthorized queries. Compliance depends on the complete implementation and applicable legal or sector requirements.' },
+  { q: 'How much does RAG development cost?', a: 'Cost varies with document volume and quality, retrieval complexity, model usage, integrations, hosting and security. A discovery engagement or scoped proof of concept can help establish a tailored estimate and expected recurring costs before production development.' },
+  { q: 'How long does it take to develop a RAG application?', a: 'A limited pilot may take weeks, while a production deployment can take months. Data readiness, integration effort, security review, evaluation requirements and interface complexity determine the schedule. Discovery should identify dependencies and milestones.' },
+  { q: 'How do you evaluate RAG performance?', a: 'Evaluate retrieval relevance and recall, response groundedness, citation correctness, completeness, permission enforcement, latency and cost. Use representative test questions and reviewed sources, plus failure and adversarial cases, to compare system versions.' },
+  { q: 'Can DigiWorks AI optimize an existing RAG system?', a: 'Start with an assessment of the current data pipeline, retrieval settings, model prompts, source citations and monitoring. Identify whether failures originate in source quality, ranking, context selection or generation, then test targeted improvements against a baseline.' },
+];
+
+const services = [
+  { icon: '/rag-development/icons/rag-consulting.svg', title: 'RAG Consulting & Strategy', text: 'Assess knowledge readiness, target workflows, user roles and success criteria. Compare retrieval approaches and outline the implementation roadmap.', tags: 'Roadmap · readiness' },
+  { icon: '/rag-development/icons/llm-application-code.svg', title: 'Custom RAG Development', text: 'Build retrieval-augmented generation applications with tailored orchestration, contextual prompts, source references and a user experience that fits your workflow.', tags: 'Apps · orchestration' },
+  { icon: '/rag-development/icons/knowledge-base.svg', title: 'Data Ingestion & Knowledge Bases', text: 'Parse documents, preserve structure, normalize metadata and design chunking, embedding and indexing workflows with refresh and deletion rules.', tags: 'Chunking · indexing' },
+  { icon: '/rag-development/icons/vector-database.svg', title: 'Vector Search & Retrieval Engineering', text: 'Tune vector, keyword and hybrid search, metadata filters and reranking to find useful context for real business questions.', tags: 'Hybrid search · rerank' },
+  { icon: '/rag-development/icons/rag-architecture-network.svg', title: 'Advanced RAG Architecture', text: 'Evaluate multi-stage, graph-based, agentic or multimodal retrieval when standard retrieval cannot meet complex information needs.', tags: 'Graph · agentic' },
+  { icon: '/rag-development/icons/enterprise-integration.svg', title: 'LLM & Enterprise Data Integration', text: 'Connect suitable models and authorized repositories through APIs, authentication and structured interfaces, with failure handling and data boundaries.', tags: 'APIs · auth' },
+  { icon: '/rag-development/icons/evaluation-target.svg', title: 'RAG Evaluation & Optimization', text: 'Build representative test sets, analyze missed passages and unsupported claims, and tune quality, latency and cost against agreed targets.', tags: 'Quality · cost' },
+  { icon: '/rag-development/icons/cloud-deployment.svg', title: 'RAG Deployment & Maintenance', text: 'Plan hosting, release gates, operational monitoring, refresh schedules, regression testing and documentation for maintainable production systems.', tags: 'Ops · monitoring' },
+];
+
+const values = [
+  { icon: '/rag-development/icons/source-document.svg', title: 'Source-backed answers', text: 'Trace responses to retrieved evidence.' },
+  { icon: '/rag-development/icons/user-access.svg', title: 'Controlled access', text: 'Respect users and data boundaries.' },
+  { icon: '/rag-development/icons/evaluation-target.svg', title: 'Measurable quality', text: 'Evaluate accuracy, latency and cost.' },
+  { icon: '/rag-development/icons/rag-architecture-network.svg', title: 'Scalable design', text: 'Plan for growth and maintainability.' },
+];
+
+const apps = [
+  { icon: '/rag-development/icons/knowledge-base.svg', title: 'Enterprise knowledge assistants', text: 'Help employees locate policies, procedures and internal guidance across authorized repositories. Return references so staff can verify the answer.' },
+  { icon: '/rag-development/icons/ai-chatbot.svg', title: 'Customer support assistants', text: 'Retrieve relevant product information, troubleshooting instructions and approved response material for agents or self-service support.' },
+  { icon: '/rag-development/icons/semantic-search.svg', title: 'Intelligent document search', text: 'Ask natural-language questions across manuals, reports, contracts and other indexed documents. Surface the most relevant passages with context.' },
+  { icon: '/rag-development/icons/grounded-answer-check.svg', title: 'Compliance knowledge assistants', text: 'Help reviewers find current policies, procedures and applicable internal guidance. Flag uncertain results for qualified human review.' },
+  { icon: '/rag-development/icons/source-document.svg', title: 'Technical documentation assistants', text: 'Give engineers and support teams a searchable interface to API references, release notes and operational runbooks, filtered by product version.' },
+  { icon: '/rag-development/icons/llm-application-code.svg', title: 'RAG-powered SaaS applications', text: 'Embed contextual AI search or question answering in software products, with tenant-aware retrieval and a clear fallback when evidence is missing.' },
+];
+
+const types = [
+  { icon: '/rag-development/icons/knowledge-base.svg', title: 'Standard RAG', text: 'A focused document index and straightforward retrieval pipeline for scoped question answering.' },
+  { icon: '/rag-development/icons/rag-retrieval-layers.svg', title: 'Advanced RAG', text: 'Query rewriting, context selection, reranking or multi-stage search for more demanding retrieval tasks.' },
+  { icon: '/rag-development/icons/semantic-search.svg', title: 'Hybrid RAG', text: 'Combine semantic and keyword retrieval to capture meaning, exact identifiers and specialized terminology.' },
+  { icon: '/rag-development/icons/rag-architecture-network.svg', title: 'GraphRAG', text: 'Represent relationships between entities to support multi-hop questions and connected knowledge.' },
+  { icon: '/rag-development/icons/ai-copilot.svg', title: 'Agentic RAG', text: 'Use controlled routing or iterative search for complex queries with defined tool boundaries.' },
+  { icon: '/rag-development/icons/multimodal-data.svg', title: 'Multimodal RAG', text: 'Retrieve relevant text, images or other supported media when the knowledge is not purely textual.' },
+];
+
+const industries = [
+  { icon: '/rag-development/icons/llm-application-code.svg', title: 'SaaS & technology', text: 'Connect product documentation, release notes and help-center articles. Filter by product version and entitlement.' },
+  { icon: '/rag-development/icons/financial-services.svg', title: 'Financial services & fintech', text: 'Retrieve internal policies and approved product guidance. Keep regulated advice under qualified human review.' },
+  { icon: '/rag-development/icons/healthcare.svg', title: 'Healthcare & wellness', text: 'Support administrative knowledge discovery and staff workflows with privacy-aware data handling.' },
+  { icon: '/rag-development/icons/ecommerce.svg', title: 'E-commerce & retail', text: 'Unify product specifications, return policies and catalog knowledge. Validate customer-facing answers before release.' },
+  { icon: '/rag-development/icons/rag-retrieval-layers.svg', title: 'Logistics & supply chain', text: 'Find operating procedures, shipment documentation and exception-handling guidance.' },
+  { icon: '/rag-development/icons/enterprise-integration.svg', title: 'Manufacturing & automotive', text: 'Retrieve manuals, service bulletins and warranty instructions using product, region or model metadata.' },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery & feasibility', text: 'Identify the business problem, target users and questions. Agree on a baseline, acceptable answer quality and the boundaries of the pilot.', out: 'Use-case brief + acceptance criteria' },
+  { n: '02', title: 'Data audit & preparation', text: 'Review source formats, freshness, ownership, permissions and sensitivity. Define parsing, metadata, chunking and indexing strategies.', out: 'Data readiness report + ingestion plan' },
+  { n: '03', title: 'Architecture & model selection', text: 'Compare retrieval options, embedding models, search engines and LLMs. Specify infrastructure, data boundaries and evaluation design.', out: 'Architecture + evaluation specification' },
+  { n: '04', title: 'Development & integration', text: 'Implement ingestion, retrieval, context assembly and generation. Build APIs, interface components, permission checks and error handling.', out: 'Working RAG prototype + integration tests' },
+  { n: '05', title: 'Evaluation & optimization', text: 'Test against representative questions, expected references and adversarial inputs. Analyze retrieval misses and refine the pipeline before release.', out: 'Evaluation results + remediation plan' },
+  { n: '06', title: 'Deployment & improvement', text: 'Launch in stages, instrument quality and usage, and define refresh, incident and rollback processes. Provide documentation and handoff.', out: 'Production release + monitoring plan' },
+];
+
+const stack = [
+  { icon: '/rag-development/icons/llm-application-code.svg', label: 'LLMs', tools: 'OpenAI GPT · Claude · Gemini · Llama · Mistral' },
+  { icon: '/rag-development/icons/rag-architecture-network.svg', label: 'RAG frameworks', tools: 'LangChain · LlamaIndex · Haystack' },
+  { icon: '/rag-development/icons/vector-database.svg', label: 'Vector databases', tools: 'Pinecone · Qdrant · Weaviate · Milvus · pgvector' },
+  { icon: '/rag-development/icons/semantic-search.svg', label: 'Search engines', tools: 'Elasticsearch · OpenSearch · Azure AI Search' },
+  { icon: '/rag-development/icons/enterprise-integration.svg', label: 'Backend & APIs', tools: 'Python · FastAPI · Node.js' },
+  { icon: '/rag-development/icons/cloud-deployment.svg', label: 'Cloud & infrastructure', tools: 'AWS · Microsoft Azure · Google Cloud' },
+  { icon: '/rag-development/icons/evaluation-target.svg', label: 'Evaluation', tools: 'RAGAS · DeepEval · Custom test harnesses' },
+  { icon: '/rag-development/icons/rag-performance-analytics.svg', label: 'Observability', tools: 'Langfuse · LangSmith · OpenTelemetry' },
+];
+
+const integrations = [
+  { title: 'Document repositories', text: 'SharePoint, Google Drive, PDFs, Word files, knowledge bases and internal wikis.' },
+  { title: 'Databases & warehouses', text: 'SQL databases, structured records and approved warehouse or analytics interfaces.' },
+  { title: 'Business applications', text: 'CRM, ERP, help desks and authorized internal or third-party APIs.' },
+  { title: 'Cloud storage', text: 'Object storage, document libraries and event-based refresh workflows.' },
+];
+
+const security = [
+  { icon: '/rag-development/icons/user-access.svg', title: 'Permission-aware retrieval', text: 'Enforce identity, tenant and document-level permissions before context reaches the model. Test restricted queries explicitly.' },
+  { icon: '/rag-development/icons/data-privacy-lock.svg', title: 'Data protection & lifecycle', text: 'Define encryption, secrets management, retention, deletion, provider terms and deployment boundaries.' },
+  { icon: '/rag-development/icons/data-security-shield.svg', title: 'Prompt injection & output safeguards', text: 'Treat retrieved content as untrusted data, separate instructions from documents, validate sources and escalate sensitive decisions.' },
+  { icon: '/rag-development/icons/rag-performance-analytics.svg', title: 'Auditability & operations', text: 'Log relevant events with privacy-aware retention. Define alerting, ownership, human review and incident response.' },
+];
+
+const metrics = [
+  { title: 'Retrieval relevance / recall', text: 'Whether important passages are found.', approach: 'Compare retrieved passages against a labeled question-and-source dataset.' },
+  { title: 'Groundedness & citation validity', text: 'Whether claims are supported by cited evidence.', approach: 'Review answer statements against source passages; test references.' },
+  { title: 'Answer relevance & completeness', text: 'Whether the response addresses the actual question.', approach: 'Use expected answers and human review for difficult cases.' },
+  { title: 'Security & abstention', text: 'Whether unauthorized or unsupported answers are blocked.', approach: 'Test cross-tenant access, injection attempts and no-evidence cases.' },
+  { title: 'Latency & cost per successful task', text: 'Whether the application is operationally sustainable.', approach: 'Track p50/p95 response times, usage costs and successful task rates.' },
+];
+
+const related = [
+  { title: 'Generative AI Development', text: 'Explore end-to-end AI engineering.', href: '/services/generative-ai-development' },
+  { title: 'AI Chatbot Development', text: 'Build a conversational experience.', href: '/services/ai-chatbot-development' },
+  { title: 'AI Agent Development', text: 'Coordinate controlled multi-step workflows.', href: '/services/ai-agent-development' },
+  { title: 'Generative AI Integration', text: 'Connect AI to existing systems.', href: '/services/automation-and-integration' },
+];
+---
+<div class="rag noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>RAG Development Services</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Enterprise knowledge · Generative AI</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">RAG Development Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Give your AI the right knowledge at the right moment.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Turn scattered documents, databases and business applications into a reliable knowledge layer for AI. DigiWorks AI helps US organizations design retrieval-augmented generation systems that connect language models to authorized information, produce source-backed answers and improve through measurable evaluation.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your RAG project</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore our services ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">Custom architecture · Model-agnostic design · Production readiness</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/rag-development/hero.webp" width="1920" height="1080" alt="Blue-lit enterprise server corridor with flowing data signals" />
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <img src={item.icon} alt="" width="40" height="40" class="h-10 w-10" />
+          <h2 class="mt-4 font-display text-base font-bold text-white">{item.title}</h2>
+          <p class="mt-2 text-sm text-white/65">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="rag-intro mx-auto grid max-w-7xl gap-8 md:grid-cols-2 md:items-stretch md:gap-12">
+      <div class="rag-intro__media">
+        <img
+          class="rag-flow"
+          src="/rag-development/rag-flow.webp"
+          width="951"
+          height="333"
+          alt="Enterprise knowledge → Relevant context → LLM answer. Retrieve + Augment + Generate"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="rag-intro__copy min-w-0">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is RAG development?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">Retrieval-augmented generation (RAG) development is the engineering of AI applications that retrieve relevant information from external knowledge sources and supply it to a large language model (LLM) when a user asks a question. It enables responses to draw on business-specific or current information without retraining the underlying model.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Unlike a generic chatbot, a RAG application can search approved documents, identify relevant passages and return answers with references. It still needs high-quality data, effective retrieval, permission controls and evaluation; grounding reduces risk but does not eliminate errors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">RAG engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end RAG development services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">From defining a use case to improving a live retrieval pipeline, choose the engineering support your project needs.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Need a tailored RAG solution?</p>
+        <a class="btn-primary" href="#inquiry">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Architecture</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How a RAG architecture works</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A well-designed RAG system separates ingestion from the live request path. This makes it easier to refresh knowledge, enforce permissions and diagnose failures.</p>
+
+      <div class="rag-arch mt-10">
+        <div class="rag-arch__lane">
+          <p class="rag-arch__label">Offline / ingestion</p>
+          <div class="rag-arch__flow" role="list">
+            <article class="rag-arch__box" role="listitem"><span>01</span><h3>Source systems</h3><p>Files · APIs · Records</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>02</span><h3>Prepare content</h3><p>Parse · Chunk · Metadata</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>03</span><h3>Embed &amp; index</h3><p>Vector + keyword index</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>04</span><h3>Knowledge store</h3><p>Versions · Permissions</p></article>
+          </div>
+        </div>
+
+        <div class="rag-arch__bridge" aria-hidden="true">
+          <span class="rag-arch__bridge-line"></span>
+          <span class="rag-arch__bridge-arrow">↓</span>
+          <p>Authorized knowledge retrieval from the index</p>
+        </div>
+
+        <div class="rag-arch__lane">
+          <p class="rag-arch__label">Online / user request</p>
+          <div class="rag-arch__flow" role="list">
+            <article class="rag-arch__box" role="listitem"><span>01</span><h3>Query + identity</h3><p>Intent · User access</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>02</span><h3>Retrieve &amp; rerank</h3><p>Filter · Rank · Select</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>03</span><h3>LLM + context</h3><p>Instructions · Evidence</p></article>
+            <span class="rag-arch__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <article class="rag-arch__box" role="listitem"><span>04</span><h3>Answer + sources</h3><p>Cite · Abstain · Review</p></article>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-dusk/70">Continuous evaluation &amp; monitoring · Quality · Latency · Cost · Feedback · Security</p>
+      <p class="mt-4 max-w-4xl text-sm leading-relaxed text-dusk/65">When a query arrives, retrieval finds candidate passages within authorized data, reranking prioritizes useful evidence, and the model receives selected context. The application validates citations where possible and falls back or requests review when the evidence is insufficient.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Architecture options</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Types of RAG systems we develop</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Start with the simplest retrieval architecture that meets the requirement. Add complexity only when testing shows a meaningful benefit.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {types.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Business applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Enterprise RAG solutions for real workflows</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Build knowledge-driven AI applications around the questions your teams and customers need to answer, not around a model alone.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {apps.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Business value</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Turn knowledge into usable answers</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">RAG can make information easier to discover without rebuilding a model every time documents change. A targeted implementation helps teams validate answers, shorten search tasks and reuse knowledge consistently.</p>
+        <ul class="mt-8 space-y-4">
+          <li><h3 class="font-display text-lg font-bold text-[#102033]">Faster access to information</h3><p class="mt-1 text-sm text-[#526277]">Measure time to a verified answer against the current search workflow.</p></li>
+          <li><h3 class="font-display text-lg font-bold text-[#102033]">More transparent responses</h3><p class="mt-1 text-sm text-[#526277]">Track citation correctness and unsupported claims.</p></li>
+          <li><h3 class="font-display text-lg font-bold text-[#102033]">Better control of operating costs</h3><p class="mt-1 text-sm text-[#526277]">Monitor retrieval efficiency, token usage and cost per successful task.</p></li>
+        </ul>
+        <p class="mt-6 text-sm font-semibold text-[#1d4ed8]">Business value starts with the workflow, not the model.</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/rag-development/team.webp" width="1920" height="1080" alt="Engineering team reviewing a retrieval pipeline on multiple screens" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Choosing the right approach</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">RAG vs. fine-tuning vs. standard LLMs</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">These are complementary techniques, not mutually exclusive choices. Select the approach based on knowledge freshness, task behavior, evaluation and operating constraints.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[720px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Decision factor</th>
+              <th class="px-5 py-4 font-display font-bold">RAG</th>
+              <th class="px-5 py-4 font-display font-bold">Fine-tuning</th>
+              <th class="px-5 py-4 font-display font-bold">Standard LLM</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Primary purpose</td><td class="px-5 py-4">Retrieve relevant external knowledge at request time.</td><td class="px-5 py-4">Adapt model behavior, format or task performance through training examples.</td><td class="px-5 py-4">Use the base model for general tasks and provided context.</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Knowledge freshness</td><td class="px-5 py-4">Update sources and indexes as information changes.</td><td class="px-5 py-4">Requires additional training for learned changes; not a reliable live knowledge store.</td><td class="px-5 py-4">Depends on model knowledge and input context.</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Source traceability</td><td class="px-5 py-4">Can attach references to retrieved passages; verify citation accuracy.</td><td class="px-5 py-4">Does not inherently provide source citations.</td><td class="px-5 py-4">No inherent business-source retrieval.</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Best fit</td><td class="px-5 py-4">Internal knowledge, product support and document Q&amp;A.</td><td class="px-5 py-4">Stable response style, structured task behavior or specialized patterns.</td><td class="px-5 py-4">General drafting, reasoning and low-risk tasks without private knowledge.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <h3 class="font-display text-xl font-bold text-dusk">Our starting recommendation</h3>
+        <p class="mt-3 text-sm leading-relaxed text-dusk/70">If your application needs current or private business information, test RAG first. If your model also needs a specialized response style, consider selective fine-tuning after evaluating the retrieval system. A simpler prompt-only design may be enough for some tasks.</p>
+        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <p class="font-display text-lg font-bold text-dusk">Have an existing RAG system?</p>
+            <p class="mt-1 text-sm text-dusk/70">Find the bottleneck. Improve what matters.</p>
+          </div>
+          <a class="btn-primary ml-auto shrink-0 self-end sm:self-center" href="#inquiry">Request a RAG architecture review</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">RAG development services for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Industry-specific knowledge requires more than a generic index. Tailor the architecture to data sensitivity, terminology, document structure and how people make decisions.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-[#526277]">Potential applications, not claims of completed client projects or sector-specific certifications.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Delivery roadmap</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our RAG development process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Build in stages with reviewable outputs. Each phase reduces uncertainty and makes the next investment decision easier.</p>
+      <ol class="rag-steps">
+        {steps.map((step) => (
+          <li>
+            <span>{step.n}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+            <strong>Deliverable: {step.out}</strong>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-8 max-w-3xl text-sm leading-relaxed text-dusk/70"><strong class="text-dusk">Define success before the pilot.</strong> Agree on a test set, minimum retrieval and answer quality targets, permission tests, response-time expectations and cost limits.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Model-agnostic engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">RAG technology stack</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose technology based on retrieval quality, deployment constraints, privacy, maintainability, latency and total cost. These are examples to evaluate, not commitments to a specific provider.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stack.map((item) => (
+          <article class="rounded-2xl border border-[#e3ebf4] bg-[#f4f7fb] p-5">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#102033]">{item.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.tools}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Enterprise connectivity</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Connect your AI to the knowledge you already have</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Design integrations around available APIs, permissions, change tracking and the quality of the original content. Not every source needs to be copied into a vector index.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {integrations.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-[#526277]">Use source IDs, access metadata, version control and deletion propagation to keep retrieval aligned with the original repository. Connector feasibility depends on API availability and authorization.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-14">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Responsible RAG</p>
+        <h2 class="mt-4 font-display text-3xl font-bold leading-[1.15] text-dusk sm:text-4xl">Security, privacy and governance<br /><span class="text-gradient">by design</span></h2>
+        <p class="mt-5 max-w-md text-[15px] leading-relaxed text-dusk/70">Enterprise retrieval systems need safeguards at the data, application and model layers. Start with the risk profile of the intended workflow.</p>
+        <p class="mt-6 text-sm leading-relaxed text-dusk/55">Compliance depends on the actual implementation, vendor agreements, operating environment and applicable requirements. No blanket certification or guarantee is implied.</p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {security.map((item) => (
+          <article class="glass rounded-3xl p-6">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/rag-development/optimization.webp" width="1920" height="1080" alt="Software engineer reviewing RAG performance analytics on a monitor" />
+      </div>
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Quality engineering</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">RAG evaluation and performance optimization</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">Measure the retrieval step and the generated answer separately. Set acceptance criteria using representative questions and human-reviewed references.</p>
+        <ul class="mt-6 space-y-2 text-sm text-[#526277]">
+          <li>✓ Authorized context only</li>
+          <li>✓ Identity &amp; access</li>
+          <li>✓ Document filtering</li>
+          <li>✓ Evaluation &amp; audit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mx-auto mt-10 max-w-7xl overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+      <table class="min-w-[640px] w-full text-left text-sm">
+        <thead class="bg-[#f8fafc] text-[#102033]">
+          <tr>
+            <th class="px-5 py-4 font-display font-bold">Metric</th>
+            <th class="px-5 py-4 font-display font-bold">What it tells you</th>
+            <th class="px-5 py-4 font-display font-bold">Example evaluation approach</th>
+          </tr>
+        </thead>
+        <tbody class="text-[#526277]">
+          {metrics.map((item) => (
+            <tr class="border-t border-[#e3ebf4]">
+              <td class="px-5 py-4 font-semibold text-[#102033]">{item.title}</td>
+              <td class="px-5 py-4">{item.text}</td>
+              <td class="px-5 py-4">{item.approach}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" style="background:rgb(10,18,30)">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Implementation example</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">From scattered documentation to a knowledge assistant</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Illustrative scenario: a B2B software company wants support specialists to answer product questions without searching across multiple repositories. This is a proposed implementation, not an actual client case study.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><p class="text-xs font-semibold uppercase tracking-wider text-cyan">01 · The challenge</p><p class="mt-3 text-sm leading-relaxed text-dusk/70">Support agents must compare help-center articles, release notes and internal policies. Some documents are outdated, and access varies by team.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><p class="text-xs font-semibold uppercase tracking-wider text-cyan">02 · The proposed solution</p><p class="mt-3 text-sm leading-relaxed text-dusk/70">Build a permission-aware RAG assistant with hybrid retrieval, version metadata, selected context and links to supporting passages. Route low-confidence requests for review.</p></article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6"><p class="text-xs font-semibold uppercase tracking-wider text-cyan">03 · How to validate</p><p class="mt-3 text-sm leading-relaxed text-dusk/70">Evaluate a representative support-question set, check references and restricted content, then compare time to a verified answer and cost per successful task against a baseline.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Your engineering partner</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why choose DigiWorks AI for RAG development?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Our proposed engagement approach connects business requirements with data engineering, AI application development and a practical deployment plan.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6"><h3 class="font-display text-lg font-bold text-[#102033]">Business-first architecture</h3><p class="mt-3 text-sm text-[#526277]">Evaluate whether RAG fits the use case before selecting frameworks or models.</p></article>
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6"><h3 class="font-display text-lg font-bold text-[#102033]">Evidence-driven decisions</h3><p class="mt-3 text-sm text-[#526277]">Compare options using real questions, test data and agreed success criteria.</p></article>
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6"><h3 class="font-display text-lg font-bold text-[#102033]">End-to-end delivery</h3><p class="mt-3 text-sm text-[#526277]">Plan retrieval, the application interface, integration and operations together.</p></article>
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6"><h3 class="font-display text-lg font-bold text-[#102033]">Transparent scope and handoff</h3><p class="mt-3 text-sm text-[#526277]">Review architecture, evaluation findings and maintenance responsibilities as the project progresses.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Plan your investment</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How to scope a RAG development project</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">RAG development cost depends on source complexity, data readiness, retrieval design, model usage, security, interfaces, integrations and ongoing support. Define scope before committing to an implementation budget.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">01 / Explore</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Discovery &amp; roadmap</h3>
+          <p class="mt-3 text-sm text-dusk/70">For teams validating a use case or assessing the feasibility of enterprise RAG.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Data and workflow assessment</li><li>· Architecture options</li><li>· Initial success criteria</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Discuss discovery →</a>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">02 / Validate</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Proof of concept</h3>
+          <p class="mt-3 text-sm text-dusk/70">For teams ready to test a specific knowledge workflow before funding a broader rollout.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Scoped source ingestion</li><li>· Working retrieval prototype</li><li>· Evaluation against agreed criteria</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Plan a RAG pilot →</a>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-cyan">03 / Build</p>
+          <h3 class="mt-3 font-display text-xl font-bold text-dusk">Production development</h3>
+          <p class="mt-3 text-sm text-dusk/70">For teams preparing to integrate a tested approach into a maintainable business application.</p>
+          <ul class="mt-4 space-y-1 text-sm text-dusk/70"><li>· Production engineering</li><li>· Security and integration tests</li><li>· Deployment and support plan</li></ul>
+          <a class="mt-5 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Scope development →</a>
+        </article>
+      </div>
+      <p class="mt-6 text-sm text-dusk/70">A narrowly scoped pilot may take weeks; production development can take months. A project estimate and timeline should follow discovery rather than rely on a generic price or guarantee.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Explore related expertise</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Related generative AI services</h2>
+      <p class="mt-4 text-[15px] text-[#526277]">RAG is the knowledge layer. Combine it with the right AI application, integration or advisory services to address the full business workflow.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {related.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm text-[#526277]">{item.text}</p>
+            <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>Explore →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">RAG development FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Practical answers for evaluating retrieval-augmented generation development services.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="rag-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Ready to build a RAG system that works for your business?</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us what you want your AI to know, where that information lives and how your team will use it.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build a RAG system that works for <span class="text-gradient">your business.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share a few details about your knowledge sources, users and goals. We can discuss a realistic development approach and the next step.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What would you like to build? Describe the workflow, knowledge sources, users and goals…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .rag { background: rgb(10, 18, 30); color: #fff; }
+  .rag .dw-light { background: #fff; color: #122033; }
+  .rag summary { list-style: none; }
+  .rag summary::-webkit-details-marker { display: none; }
+  .rag details[open] .rag-plus { transform: rotate(45deg); }
+  .rag .rag-plus { transition: transform 0.3s; }
+  .rag .rag-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .rag .rag-steps li {
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.04);
+    border-radius: 1.5rem;
+    padding: 1.35rem 1.25rem;
+  }
+  .rag .rag-steps span { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 999px; background: #2f6bff; color: #fff; font-weight: 700; font-size: 0.85rem; }
+  .rag .rag-steps h3 { margin: 0.8rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .rag .rag-steps p { margin: 0.4rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.45; }
+  .rag .rag-steps strong { display: block; margin-top: 0.55rem; color: #69b4ff; font-size: 0.9rem; }
+  .rag .rag-arch {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .rag .rag-arch__lane {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .rag .rag-arch__label {
+    margin: 0;
+    color: #5eead4;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .rag .rag-arch__flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.55rem;
+  }
+  .rag .rag-arch__box {
+    flex: 1 1 0;
+    min-width: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #10243a;
+    border-radius: 1.1rem;
+    padding: 1.1rem 1.15rem;
+  }
+  .rag .rag-arch__box > span {
+    display: block;
+    color: #5eead4;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .rag .rag-arch__box h3 {
+    margin: 0.4rem 0 0;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .rag .rag-arch__box p {
+    margin: 0.35rem 0 0;
+    color: rgba(255,255,255,0.65);
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .rag .rag-arch__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: #5eead4;
+  }
+  .rag .rag-arch__arrow svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    transform: rotate(90deg);
+  }
+  .rag .rag-arch__bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0 0.35rem;
+    color: rgba(148, 197, 255, 0.85);
+    text-align: center;
+  }
+  .rag .rag-arch__bridge-line {
+    display: none;
+  }
+  .rag .rag-arch__bridge-arrow {
+    font-size: 1.1rem;
+    line-height: 1;
+    color: #5eead4;
+  }
+  .rag .rag-arch__bridge p {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .rag .rag-intro__media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    padding: 1.25rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    border: 1px solid rgba(105, 180, 255, 0.28);
+    background: #0b1220;
+  }
+  .rag img.rag-flow {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0.85rem;
+    object-fit: contain;
+    object-position: center;
+  }
+  @media (min-width: 768px) {
+    .rag .rag-intro__media {
+      height: 100%;
+      min-height: 100%;
+    }
+    .rag img.rag-flow {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+  @media (min-width: 900px) {
+    .rag .rag-arch__flow {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr);
+      align-items: stretch;
+      gap: 0.45rem;
+    }
+    .rag .rag-arch__arrow {
+      width: auto;
+      align-self: center;
+      justify-self: center;
+    }
+    .rag .rag-arch__arrow svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      transform: none;
+    }
+    .rag .rag-arch__box {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 1rem 0.9rem;
+    }
+    .rag .rag-arch__box h3 {
+      font-size: 0.95rem;
+    }
+    .rag .rag-arch__box p {
+      font-size: 0.82rem;
+    }
+  }
+  @media (min-width: 1000px) {
+    .rag .rag-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  }
+</style>
