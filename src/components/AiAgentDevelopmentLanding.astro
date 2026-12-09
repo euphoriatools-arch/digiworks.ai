@@ -1,0 +1,1118 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+const faqs = [
+  { q: 'What are AI agent development services?', a: 'AI agent development services cover designing, building, integrating, testing and deploying agents that use models and authorized tools to complete defined tasks. The scope can include task planning, state management, approval rules, tool integrations and operational monitoring.' },
+  { q: 'How do AI agents work in business applications?', a: 'An agent interprets a goal, selects a permitted action, calls the relevant tool and checks the result. It continues only within configured limits, stopping or escalating when it cannot safely finish. The surrounding application enforces business rules and permissions.' },
+  { q: 'What is the difference between an AI agent and an AI chatbot?', a: 'A chatbot primarily supports conversations and answers. An agent primarily coordinates actions toward a task outcome. A conversational interface can also act as an agent when it has appropriately scoped tools and execution controls.' },
+  { q: 'What is the difference between an AI agent and an AI copilot?', a: 'A copilot helps a person perform work inside a workflow; an agent can independently coordinate defined task steps within its permissions. Either may use tools, but a copilot is typically user-directed while an agent is outcome-directed.' },
+  { q: 'What is the difference between single-agent and multi-agent systems?', a: 'A single agent manages a defined set of tools and tasks. A multi-agent system distributes responsibilities across coordinated agents. We recommend starting with the simpler architecture unless evaluation demonstrates a need for specialization.' },
+  { q: 'Can AI agents integrate with my existing business software?', a: 'Yes, where suitable APIs or connectors and authorized access exist. We assess system capabilities, data boundaries, authentication, supported operations and error handling before committing to an integration.' },
+  { q: 'How do you control AI agent actions and protect sensitive data?', a: 'Use scoped credentials, application-enforced authorization, validation, data minimization, execution budgets and human approval for restricted actions. Testing includes denied actions and adversarial inputs. Controls are tailored to the workflow and its risk.' },
+  { q: 'How much does custom AI agent development cost?', a: 'Cost depends on task scope, number of connected tools, data preparation, approvals, testing, infrastructure and support. We assess these requirements before proposing an estimate; a focused pilot can validate assumptions before a larger build.' },
+  { q: 'How long does it take to develop an AI agent?', a: 'The timeline depends on workflow complexity, system access, integration readiness, review requirements and acceptance criteria. We propose milestones after discovery and confirm the scope before agreeing to a production release.' },
+  { q: 'Do you provide AI agent deployment, monitoring and ongoing support?', a: 'A production engagement can include staged deployment, execution traces, alerts, version testing and an agreed support plan. Ongoing responsibilities, service levels and optimization scope should be confirmed in the project agreement.' },
+];
+const values = [
+  { title: 'Defined task outcomes', text: 'Start with measurable completion criteria.' },
+  { title: 'Authorized tool access', text: 'Connect only approved systems.' },
+  { title: 'Controlled autonomy', text: 'Set action boundaries and review gates.' },
+  { title: 'Operational traceability', text: 'Monitor execution and exceptions.' },
+];
+const services = [
+  { icon: '/ai-agent-development/icons/ai-agent-development-code-icon.svg', title: 'Custom AI agent development', text: 'Build task-specific agents with clear goals, authorized actions and outcome checks.', tags: 'Custom · goals' },
+  { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'Agentic workflow development', text: 'Coordinate multi-step tasks, deterministic checkpoints and exception paths.', tags: 'Workflow · exceptions' },
+  { icon: '/ai-agent-development/icons/ai-agent-intelligence-icon.svg', title: 'LLM-powered agent development', text: 'Select suitable models and design planning, tool selection and task instructions.', tags: 'Models · planning' },
+  { icon: '/ai-agent-development/icons/ai-agent-api-connection-icon.svg', title: 'AI agent tool & API integration', text: 'Connect approved CRM, ERP, helpdesk and other business interfaces.', tags: 'APIs · tools' },
+  { icon: '/ai-agent-development/icons/ai-agent-database-integration-icon.svg', title: 'Agent memory & context engineering', text: 'Manage relevant task state, retrieved context and controlled persistence.', tags: 'State · context' },
+  { icon: '/ai-agent-development/icons/ai-agent-user-collaboration-icon.svg', title: 'Human-in-the-loop development', text: 'Route consequential actions and unresolved exceptions to authorized reviewers.', tags: 'Review · approvals' },
+  { icon: '/ai-agent-development/icons/ai-agent-validation-icon.svg', title: 'AI agent testing & evaluation', text: 'Test task completion, arguments, permissions and recovery against agreed criteria.', tags: 'Eval · security' },
+  { icon: '/ai-agent-development/icons/ai-agent-deployment-icon.svg', title: 'AI agent deployment & AgentOps', text: 'Plan staged releases, monitoring, budget limits and long-term maintenance.', tags: 'Ops · monitoring' },
+];
+const agentTypes = [
+  { icon: '/ai-agent-development/icons/ai-agent-goal-execution-icon.svg', title: 'Task execution agents', text: 'Complete defined operational tasks and confirm the resulting state.' },
+  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'Conversational action agents', text: 'Translate a request into permitted actions and report the outcome.' },
+  { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'Decision support agents', text: 'Collect evidence and recommend next steps for review.' },
+  { icon: '/ai-agent-development/icons/ai-agent-application-icon.svg', title: 'Customer service agents', text: 'Process eligible requests, update tickets and route exceptions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-intelligence-icon.svg', title: 'Research & knowledge agents', text: 'Gather scoped information and compile structured findings.' },
+  { icon: '/ai-agent-development/icons/ai-agent-document-processing-icon.svg', title: 'Document processing agents', text: 'Coordinate extraction, matching, verification and record updates.' },
+];
+const toolContext = [
+  { icon: '/ai-agent-development/icons/ai-agent-api-connection-icon.svg', title: 'Tool calling', text: 'Structured tool requests, validated arguments and scoped API access.' },
+  { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'Knowledge retrieval', text: 'Bring relevant authorized information into the task context.' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Working memory', text: 'Preserve necessary intermediate results within a run.' },
+  { icon: '/ai-agent-development/icons/ai-agent-database-integration-icon.svg', title: 'Persistent state', text: 'Resume approved workflows without repeating completed actions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Permission management', text: 'Enforce access in the application and connected system.' },
+  { icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg', title: 'Execution limits', text: 'Constrain time, tool calls, retries and model usage.' },
+];
+const approvalTiers = [
+  { tier: 'Read', example: 'Retrieve permitted records', control: 'Within assigned scope' },
+  { tier: 'Draft', example: 'Prepare a proposed update', control: 'Review as required' },
+  { tier: 'Write', example: 'Modify an approved record', control: 'Policy gate and validation' },
+  { tier: 'High impact', example: 'Sensitive or irreversible action', control: 'Explicit approval or prohibited' },
+];
+const usecases = [
+  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'Customer service', text: 'Retrieve account context, prepare eligible ticket updates and route exceptions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-goal-execution-icon.svg', title: 'Sales operations', text: 'Validate lead records and propose CRM updates under approved rules.' },
+  { icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg', title: 'IT service management', text: 'Classify requests, run permitted checks and prepare incident records.' },
+  { icon: '/ai-agent-development/icons/ai-agent-document-processing-icon.svg', title: 'Invoice processing', text: 'Extract fields, compare purchase orders and flag discrepancies.' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Supply chain operations', text: 'Check shipment records and coordinate exception-handling tasks.' },
+  { icon: '/ai-agent-development/icons/ai-agent-user-collaboration-icon.svg', title: 'Employee onboarding', text: 'Coordinate requests and update approved onboarding checklists.' },
+  { icon: '/ai-agent-development/icons/ai-agent-application-icon.svg', title: 'E-commerce operations', text: 'Check order status and prepare eligible service actions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'Enterprise research', text: 'Collect authorized source material and assemble a reviewable report.' },
+];
+const outcomes = [
+  { obj: 'Less manual effort', measure: 'Human effort per completed task' },
+  { obj: 'Faster workflows', measure: 'Median completion time' },
+  { obj: 'Consistent execution', measure: 'Correct completion rate' },
+  { obj: 'Better exception handling', measure: 'Correct escalation rate' },
+  { obj: 'Operational capacity', measure: 'Successful tasks per period' },
+  { obj: 'Traceability', measure: 'Complete audit records' },
+  { obj: 'Cost control', measure: 'Cost per successful task' },
+  { obj: 'Reduced rework', measure: 'Duplicate or correction rate' },
+];
+const outcomeRows = [
+  [outcomes[0], outcomes[1]],
+  [outcomes[2], outcomes[3]],
+  [outcomes[4], outcomes[5]],
+  [outcomes[6], outcomes[7]],
+];
+const compare = [
+  { factor: 'Primary job', agent: 'Complete defined tasks', chatbot: 'Answer and engage', copilot: 'Assist a user', rpa: 'Run fixed procedures' },
+  { factor: 'Planning', agent: 'Dynamic within scope', chatbot: 'Usually limited', copilot: 'User-directed', rpa: 'Predefined' },
+  { factor: 'Tool use', agent: 'Core capability', chatbot: 'Optional', copilot: 'Scoped assistance', rpa: 'Scripted actions' },
+  { factor: 'Human role', agent: 'Approvals and exceptions', chatbot: 'Conversation or handoff', copilot: 'Ongoing collaboration', rpa: 'Exception handling' },
+  { factor: 'Best fit', agent: 'Variable multi-step work', chatbot: 'Customer conversations', copilot: 'Employee productivity', rpa: 'Predictable processes' },
+];
+const industries = [
+  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'Marketing & advertising', text: 'Coordinate campaign reporting, lead qualification and content approval handoffs across approved tools.' },
+  { icon: '/ai-agent-development/icons/ai-agent-application-icon.svg', title: 'E-commerce & retail', text: 'Investigate order exceptions, prepare catalog updates and route eligible support tasks.' },
+  { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Healthcare & wellness', text: 'Support administrative intake, appointment request routing and document review with privacy controls.' },
+  { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'Logistics & supply chain', text: 'Coordinate shipment exception checks, freight document processing and supplier tasks.' },
+  { icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg', title: 'Fintech & financial services', text: 'Validate documentation and investigate operational exceptions with review requirements; no unauthorized transactions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg', title: 'Automotive', text: 'Coordinate service requests, warranty documentation and approved dealership CRM updates.' },
+];
+const steps = [
+  { n: '01', title: 'Workflow discovery & feasibility', text: 'Identify task ownership, current process, constraints and measurable outcomes.', out: 'Requirements and feasibility report' },
+  { n: '02', title: 'Architecture & behavior design', text: 'Define model choice, instructions, tool availability, state and stop conditions.', out: 'Architecture and behavior specification' },
+  { n: '03', title: 'Tool integration & permissions', text: 'Map APIs, authentication, approval rules and data boundaries.', out: 'Tool inventory and permission matrix' },
+  { n: '04', title: 'Development & prototyping', text: 'Implement scoped execution, validation, context and review paths.', out: 'Working prototype' },
+  { n: '05', title: 'Simulation, evaluation & security', text: 'Test normal tasks, denied approvals, invalid requests, tool failures and recovery.', out: 'Evaluation and release-readiness report' },
+  { n: '06', title: 'Controlled production deployment', text: 'Release in stages with monitoring, ownership and emergency controls.', out: 'Deployed agent and operational documentation' },
+  { n: '07', title: 'AgentOps & improvement', text: 'Review traces, quality, model changes, exceptions and operating cost.', out: 'Monitoring and maintenance plan' },
+];
+const stack = [
+  { label: 'Foundation models and providers', tools: [
+    { name: 'OpenAI', icon: '/ai-agent-development/logos/openai-logo.svg' },
+    { name: 'Anthropic', icon: '/ai-agent-development/logos/anthropic-logo.svg' },
+    { name: 'Gemini', icon: '/ai-agent-development/logos/google-gemini-logo.svg' },
+    { name: 'Meta', icon: '/ai-agent-development/logos/meta-logo.svg' },
+  ]},
+  { label: 'Engineering and orchestration', tools: [
+    { name: 'LangChain', icon: '/ai-agent-development/logos/langchain-logo.svg' },
+    { name: 'Python', icon: '/ai-agent-development/logos/python-logo.svg' },
+    { name: 'FastAPI', icon: '/ai-agent-development/logos/fastapi-logo.svg' },
+    { name: 'Node.js', icon: '/ai-agent-development/logos/nodejs-logo.svg' },
+  ]},
+  { label: 'Data, cloud and observability', tools: [
+    { name: 'PostgreSQL', icon: '/ai-agent-development/logos/postgresql-logo.svg' },
+    { name: 'Google Cloud', icon: '/ai-agent-development/logos/google-cloud-logo.svg' },
+    { name: 'Docker', icon: '/ai-agent-development/logos/docker-logo.svg' },
+    { name: 'Kubernetes', icon: '/ai-agent-development/logos/kubernetes-logo.svg' },
+    { name: 'OpenTelemetry', icon: '/ai-agent-development/logos/opentelemetry-logo.svg' },
+  ]},
+];
+const moreTech = 'Mistral, OpenAI Agents SDK, LangGraph, CrewAI, Microsoft Agent Framework, MCP, Temporal, Redis, Qdrant, AWS, Azure, Langfuse, Promptfoo and DeepEval.';
+const integrations = [
+  { title: 'CRM', text: 'Salesforce, HubSpot, Dynamics 365' },
+  { title: 'ERP', text: 'SAP, Oracle, NetSuite' },
+  { title: 'Helpdesk', text: 'Zendesk, Freshdesk, Intercom' },
+  { title: 'IT service management', text: 'ServiceNow, Jira Service Management' },
+  { title: 'Collaboration', text: 'Slack, Microsoft Teams' },
+  { title: 'Enterprise data', text: 'PostgreSQL, SharePoint, approved databases' },
+  { title: 'Document platforms', text: 'Google Drive, Microsoft 365' },
+  { title: 'Custom systems', text: 'REST APIs, webhooks and MCP servers' },
+];
+const security = [
+  { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Least-privilege access', text: 'Restrict tools, records and write permissions to the assigned task.' },
+  { icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg', title: 'Data privacy & encryption', text: 'Plan retention, secure transport and protected storage.' },
+  { icon: '/ai-agent-development/icons/ai-agent-validation-icon.svg', title: 'Tool validation', text: 'Validate arguments, returned results and business rules.' },
+  { icon: '/ai-agent-development/icons/ai-agent-user-collaboration-icon.svg', title: 'Approval checkpoints', text: 'Pause restricted actions until a valid decision is recorded.' },
+  { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Prompt injection mitigation', text: 'Treat retrieved content and tool responses as untrusted inputs.' },
+  { icon: '/ai-agent-development/icons/ai-agent-analytics-icon.svg', title: 'Audit trails', text: 'Record execution events and reviewer decisions without unnecessary sensitive data.' },
+  { icon: '/ai-agent-development/icons/ai-agent-performance-icon.svg', title: 'Safe retries', text: 'Use idempotency and state checks to avoid duplicate effects.' },
+  { icon: '/ai-agent-development/icons/ai-agent-time-efficiency-icon.svg', title: 'Stop rules & incident response', text: 'Set execution ceilings, escalation procedures and disable controls.' },
+];
+const quality = [
+  { metric: 'Task success', tells: 'Correct final business state' },
+  { metric: 'Tool selection & arguments', tells: 'Appropriate tool and valid schema' },
+  { metric: 'Approval compliance', tells: 'No restricted action without approval' },
+  { metric: 'Unauthorized action rate', tells: 'Attempts and any violations' },
+  { metric: 'Escalation accuracy', tells: 'Correct reviewer and context' },
+];
+const operational = [
+  { metric: 'P95 task latency', tells: 'Execution time under load' },
+  { metric: 'Cost per success', tells: 'Total cost of completed work' },
+  { metric: 'Recovery', tells: 'Handled tool failures' },
+  { metric: 'Duplicate actions', tells: 'Unintended repeated changes' },
+  { metric: 'Regression tests', tells: 'No unacceptable deterioration' },
+];
+const agentOps = [
+  { icon: '/ai-agent-development/icons/ai-agent-analytics-icon.svg', title: 'Execution tracing', text: 'Track tool calls, outcomes and exceptions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-performance-icon.svg', title: 'Failure monitoring', text: 'Detect stalled runs and service errors.' },
+  { icon: '/ai-agent-development/icons/ai-agent-validation-icon.svg', title: 'Controlled retries', text: 'Recover safely without repeated side effects.' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Model routing', text: 'Match model capability to the task.' },
+  { icon: '/ai-agent-development/icons/ai-agent-time-efficiency-icon.svg', title: 'Execution budgets', text: 'Cap latency, tool calls and model spending.' },
+  { icon: '/ai-agent-development/icons/ai-agent-cloud-deployment-icon.svg', title: 'Version management', text: 'Evaluate prompt and model changes before release.' },
+];
+const why = [
+  { icon: '/ai-agent-development/icons/ai-agent-goal-execution-icon.svg', title: 'Business-outcome engineering', text: 'Define successful completion before development.' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Purpose-built architecture', text: 'Start with the simplest suitable execution pattern.' },
+  { icon: '/ai-agent-development/icons/ai-agent-api-connection-icon.svg', title: 'Enterprise tool connectivity', text: 'Plan integrations around authorized APIs and records.' },
+  { icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg', title: 'Controlled autonomy', text: 'Design permissions, approval gates and stop conditions.' },
+  { icon: '/ai-agent-development/icons/ai-agent-validation-icon.svg', title: 'Evaluation-driven development', text: 'Test representative tasks and failure scenarios.' },
+  { icon: '/ai-agent-development/icons/ai-agent-deployment-icon.svg', title: 'Production AgentOps', text: 'Plan traces, support and operating budgets from the outset.' },
+];
+const engagements = [
+  { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'Agent assessment', text: 'Validate one workflow. Receive a task specification, tool inventory and architecture recommendation.' },
+  { icon: '/ai-agent-development/icons/ai-agent-development-code-icon.svg', title: 'Agent pilot', text: 'Test a scoped prototype with representative inputs and agreed evaluation criteria.' },
+  { icon: '/ai-agent-development/icons/ai-agent-cloud-deployment-icon.svg', title: 'Production agent', text: 'Build, integrate and release a maintainable agent with monitoring and operational documentation.' },
+];
+const related = [
+  { icon: '/ai-agent-development/icons/ai-agent-intelligence-icon.svg', title: 'Generative AI Development', text: 'End-to-end generative AI engineering.', href: '/services/generative-ai-development' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Autonomous AI Agents', text: 'Advanced coordination and multi-agent systems.', href: '/services/autonomous-ai-agents' },
+  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'AI Chatbot Development', text: 'Custom conversational interfaces.', href: '/services/ai-chatbot-development' },
+  { icon: '/ai-agent-development/icons/ai-agent-development-code-icon.svg', title: 'LLM Application Development', text: 'Complete language-powered software products.', href: '/services/llm-application-development' },
+  { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'RAG Development Services', text: 'Knowledge retrieval and grounding.', href: '/services/rag-development-services' },
+  { icon: '/ai-agent-development/icons/ai-agent-api-connection-icon.svg', title: 'Generative AI Integration', text: 'AI capabilities in existing applications.', href: '/services/generative-ai-integration' },
+  { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'AI Automation Solutions', text: 'Department-level automation outcomes.', href: '/solutions/ai-automation' },
+];
+---
+
+<div class="gai noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>AI Agent Development</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Custom agent engineering · US businesses</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">AI Agent Development Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Move beyond answers. Get real work done.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Build AI agents that coordinate tasks, use approved business tools and verify outcomes. DigiWorks AI designs custom agents for the workflows your team manages every day, from document processing to service operations. We plan permissions, human checkpoints and performance evaluation from discovery through deployment.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your AI agent project</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore agent solutions ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">Defined outcomes · Authorized tools · Controlled autonomy</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/ai-agent-development/hero.webp" width="1920" height="1080" alt="Engineering team collaborating on AI agent development" />
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <h3 class="font-display text-base font-bold text-dusk">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is AI agent development?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">AI agent development is the process of building software that uses AI models, task instructions and authorized tools to achieve a defined goal. Unlike a text-only assistant, an agent can choose a next step, call a tool, inspect the result and continue until it completes the task or reaches a stopping condition.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Our approach starts with the task, not the model. We identify where a flexible agent adds value and where ordinary rules-based software is more reliable. The result is a scope tailored to your systems, risk and business requirements.</p>
+        <ul class="mt-6 space-y-4 text-sm text-[#526277]">
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/ai-agent-development/icons/ai-agent-goal-execution-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Defined goals</strong> — Clear completion criteria and stopping conditions.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/ai-agent-development/icons/ai-agent-api-connection-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Authorized tools</strong> — Only approved systems and scoped actions.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/ai-agent-development/icons/ai-agent-user-collaboration-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Human checkpoints</strong> — Review gates for consequential or uncertain actions.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/ai-agent-development/team.webp" width="1920" height="1080" alt="Team collaborating on AI agent strategy and workflow design" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">What we build</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end AI agent development services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose a focused engagement or combine capabilities for a complete production agent.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Reference architecture</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How AI agents work</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A controlled execution loop turns a business request into a verified result, not an open-ended series of model calls.</p>
+
+      <div class="gai-arch mt-10">
+        <div class="gai-arch__lane">
+          <div class="gai-arch__flow gai-arch__flow--5">
+            <article class="gai-arch__box"><h3>Goal or trigger</h3><p>Authorized request</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box gai-arch__box--accent"><h3>Agent planner</h3><p>Select next action</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Policy gate</h3><p>Scope + validation</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Tool execution</h3><p>Approved API</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Observe result</h3><p>Check outcome</p></article>
+          </div>
+        </div>
+
+        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Decide: continue, stop or escalate</p></div>
+
+        <div class="gai-arch__decisions">
+          <article class="gai-arch__decision">
+            <h3>Approval required?</h3>
+            <p>Pause before a restricted action. Show the proposed change and its evidence to the appropriate reviewer. Rejection stops or escalates the run.</p>
+          </article>
+          <article class="gai-arch__decision">
+            <h3>Goal achieved?</h3>
+            <p>Verify the result against business rules. If not complete, continue only within configured time, cost and tool-call limits.</p>
+          </article>
+          <article class="gai-arch__decision gai-arch__decision--outcome">
+            <h3>Verified outcome</h3>
+            <p>Return the completed result, record authorized actions and make exceptions visible to the business owner.</p>
+          </article>
+        </div>
+
+        <p class="gai-arch__loop">Bounded feedback loop: continue, stop or escalate</p>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">Where the model fits</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">The model can interpret variable inputs and propose the next step. The application controls tool permissions, validates requests and decides whether an operation is allowed.</p>
+        </article>
+        <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">Where deterministic logic fits</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Stable business rules, authorization, financial thresholds and duplicate protection belong in enforceable software, not only in model instructions.</p>
+        </article>
+      </div>
+      <p class="mt-6 text-sm text-dusk/55">Conceptual architecture; tools, review rules and stopping conditions depend on the agreed implementation.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Agent types</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Custom AI agents for different business needs</h2>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {agentTypes.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <h2 class="mt-16 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Choose the right agent architecture</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Start with the simplest design that meets the workflow. Add coordination only when complexity justifies it.</p>
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        <article class="gai-choice rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6 sm:p-7">
+          <h3 class="font-display text-xl font-bold text-[#102033]">Single agent + tools</h3>
+          <div class="gai-choice__flow mt-6" aria-hidden="true">
+            <div class="gai-choice__node">
+              <span class="gai-choice__node-title">Agent</span>
+              <span class="gai-choice__node-sub">One task owner</span>
+            </div>
+            <span class="gai-choice__arrow">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="gai-choice__node gai-choice__node--accent">
+              <span class="gai-choice__node-title">Tools</span>
+              <span class="gai-choice__node-sub">Scoped actions</span>
+            </div>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-[#526277]">Best for well-defined tasks with a manageable set of systems.</p>
+        </article>
+        <article class="gai-choice rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6 sm:p-7">
+          <h3 class="font-display text-xl font-bold text-[#102033]">Coordinated agents</h3>
+          <div class="gai-choice__flow mt-6" aria-hidden="true">
+            <div class="gai-choice__node">
+              <span class="gai-choice__node-title">Orchestrator</span>
+              <span class="gai-choice__node-sub">Routes work</span>
+            </div>
+            <span class="gai-choice__arrow">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="gai-choice__node gai-choice__node--accent">
+              <span class="gai-choice__node-title">Specialists</span>
+              <span class="gai-choice__node-sub">Separate roles</span>
+            </div>
+          </div>
+          <p class="mt-5 text-sm leading-relaxed text-[#526277]">For complex responsibilities, explore our <a class="font-semibold text-[#1d4ed8]" href="/services/autonomous-ai-agents">Autonomous AI Agents</a> service.</p>
+        </article>
+      </div>
+      <p class="mt-6 text-sm leading-relaxed text-[#7a8799]">Routing, deterministic workflows and evaluator-assisted patterns can complement either architecture. Conventional automation remains an option for predictable work.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Tools & context</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Give agents the right tools and context</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">We design an explicit tool inventory and permission model before connecting the agent to live data.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {toolContext.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="mt-16 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Controlled autonomy with human oversight</h2>
+      <div class="mt-8 grid items-start gap-8 lg:grid-cols-2">
+        <div>
+          <div class="overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <table class="min-w-[560px] w-full text-left text-sm">
+              <thead class="bg-[#eef4ff] text-[#102033]">
+                <tr>
+                  <th class="px-5 py-4 font-display font-bold">Action tier</th>
+                  <th class="px-5 py-4 font-display font-bold">Example</th>
+                  <th class="px-5 py-4 font-display font-bold">Control</th>
+                </tr>
+              </thead>
+              <tbody class="text-[#526277]">
+                {approvalTiers.map((item) => (
+                  <tr class="border-t border-[#e3ebf4]">
+                    <td class="px-5 py-4 font-semibold text-[#102033]">{item.tier}</td>
+                    <td class="px-5 py-4">{item.example}</td>
+                    <td class="px-5 py-4">{item.control}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 text-sm leading-relaxed text-[#7a8799]">Permissions are enforced outside the model. A rejected or expired approval does not authorize execution.</p>
+        </div>
+        <div class="overflow-hidden rounded-3xl border border-[#e3ebf4]">
+          <img class="h-full min-h-[280px] w-full object-cover" src="/ai-agent-development/approval.webp" width="1920" height="1080" alt="Human approval workflow for consequential AI agent actions" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Use cases</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Enterprise AI agents built around your workflows</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Target repeatable tasks that have variable inputs, clear ownership and verifiable outcomes.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {usecases.map((item) => (
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)">
+              <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <h2 class="mt-16 font-display text-3xl font-bold text-dusk sm:text-4xl">Measure business value, not just AI activity</h2>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10" style="background:rgba(255,255,255,0.04)">
+        <table class="min-w-[720px] w-full text-left text-sm">
+          <thead style="background:rgba(255,255,255,0.05)" class="text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Objective</th>
+              <th class="px-5 py-4 font-display font-bold">Measure</th>
+              <th class="px-5 py-4 font-display font-bold">Objective</th>
+              <th class="px-5 py-4 font-display font-bold">Measure</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            {outcomeRows.map((pair) => (
+              <tr class="border-t border-white/10">
+                <td class="px-5 py-3.5 font-semibold text-dusk">{pair[0].obj}</td>
+                <td class="px-5 py-3.5">{pair[0].measure}</td>
+                <td class="px-5 py-3.5 font-semibold text-dusk">{pair[1].obj}</td>
+                <td class="px-5 py-3.5">{pair[1].measure}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-dusk/55">Potential use cases and proposed measures; results depend on baseline, workflow design and adoption.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Solution comparison</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI agents vs. chatbots vs. copilots vs. RPA</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose the service that fits the job, rather than purchasing more autonomy than your business needs.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+        <table class="min-w-[760px] w-full text-left text-sm">
+          <thead class="bg-[#f4f7fb] text-[#102033]">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Factor</th>
+              <th class="px-5 py-4 font-display font-bold">AI agent</th>
+              <th class="px-5 py-4 font-display font-bold">AI chatbot</th>
+              <th class="px-5 py-4 font-display font-bold">AI copilot</th>
+              <th class="px-5 py-4 font-display font-bold">RPA</th>
+            </tr>
+          </thead>
+          <tbody class="text-[#526277]">
+            {compare.map((item) => (
+              <tr class="border-t border-[#e3ebf4]">
+                <td class="px-5 py-4 font-semibold text-[#102033]">{item.factor}</td>
+                <td class="px-5 py-4">{item.agent}</td>
+                <td class="px-5 py-4">{item.chatbot}</td>
+                <td class="px-5 py-4">{item.copilot}</td>
+                <td class="px-5 py-4">{item.rpa}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-sm text-[#7a8799]">These categories overlap; classification is based on primary purpose and expected independence.</p>
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] px-6 py-5 sm:flex-row sm:items-center">
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#102033]">Is your workflow ready for an AI agent?</h3>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#526277]">Bring us one business process, its existing tools and the outcome you want. We can assess whether an agent, conventional automation or a simpler AI feature is the right starting point.</p>
+        </div>
+        <a class="btn-primary shrink-0 !px-6 !py-3" href="#inquiry">Request an agent assessment →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industries</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI agent development for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Configure execution policies around sector-specific workflows, data sensitivity and operational responsibilities.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5">
+        <h3 class="font-display text-lg font-bold text-[#102033]">Built around the workflow</h3>
+        <p class="mt-2 text-sm leading-relaxed text-[#526277]">During discovery, identify what systems own authoritative records, who can approve changes and which outcomes need human verification. Sector-specific compliance requirements are assessed with your responsible teams.</p>
+        <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href="#inquiry">Discuss your industry workflow →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="process">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Development process</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our AI agent development process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Seven stages with defined outputs help your team make informed decisions before expanding scope.</p>
+      <ol class="gai-steps">
+        {steps.map((item) => (
+          <li>
+            <span>{item.n}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text} <span class="gai-steps__sep">/</span> <strong>Deliverable: {item.out}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="technology">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology ecosystem</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Technologies behind intelligent AI agents</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">We evaluate models and frameworks for task quality, tool reliability, data handling and total operating cost.</p>
+      <div class="gai-stack mt-10">
+        {stack.map((group) => (
+          <div class="gai-stack__row">
+            <p class="gai-stack__label">{group.label}</p>
+            <div class="gai-stack__tools">
+              {group.tools.map((tool) => (
+                <span class="gai-stack__chip">
+                  <img src={tool.icon} alt="" width="28" height="28" />
+                  <span>{tool.name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <article class="mt-8 rounded-3xl border border-white/10 p-5 md:p-6" style="background:rgba(255,255,255,0.04)">
+        <h3 class="font-display text-base font-bold text-dusk">Additional options to evaluate</h3>
+        <p class="mt-3 text-sm leading-relaxed text-dusk/70">{moreTech}</p>
+      </article>
+      <h3 class="mt-12 font-display text-2xl font-bold text-dusk">Connect agents to approved enterprise systems</h3>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {integrations.map((item) => (
+          <article class="rounded-2xl border border-white/10 p-5" style="background:rgba(255,255,255,0.04)">
+            <h4 class="font-display text-base font-bold text-dusk">{item.title}</h4>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-dusk/55">Candidate technologies, not partner endorsements. Actual integrations depend on API availability, permissions and the agreed scope.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Security and governance</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Secure AI agents with controlled execution</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A production agent needs security at the action boundary, not only at the conversation boundary.</p>
+
+      <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-3xl border border-white/10">
+          <img class="h-full min-h-[280px] w-full object-cover" src="/ai-agent-development/approval.webp" width="1920" height="1080" alt="Reviewer validating a restricted AI agent action before approval" />
+        </div>
+        <article class="flex h-full flex-col justify-center rounded-3xl border border-white/10 p-6 sm:p-8" style="background:rgba(255,255,255,0.04)">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Engineering principle</p>
+          <h3 class="mt-3 font-display text-2xl font-bold text-dusk">No tool action without authorization.</h3>
+          <p class="mt-4 text-sm leading-relaxed text-dusk/70">Scoped credentials, schema validation and application-level checks determine whether an operation is allowed. Model-generated requests never substitute for system permissions.</p>
+          <p class="mt-4 text-sm leading-relaxed text-dusk/70">Sensitive changes can require a named reviewer, an auditable decision and a fresh validation of the proposed operation.</p>
+        </article>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {security.map((item) => (
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)">
+              <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-dusk/55">Controls depend on the project and risk assessment; no automatic regulatory compliance is implied.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="evaluation">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Evaluation and release</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Evaluate agents against real task completion</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">We define success in terms of verified outcomes, tool behavior and safeguards, then test against representative tasks before release.</p>
+
+      <div class="mt-10 rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.03)">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Illustrative evaluation console / simulated data</p>
+          <span class="rounded-full border border-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dusk/55">Not client results</span>
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:grid-cols-3">
+          <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Task success</p>
+            <p class="mt-2 font-display text-3xl font-extrabold text-white">93%</p>
+          </article>
+          <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Tool selection accuracy</p>
+            <p class="mt-2 font-display text-3xl font-extrabold text-white">97%</p>
+          </article>
+          <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Approval compliance</p>
+            <p class="mt-2 font-display text-3xl font-extrabold text-white">100%</p>
+          </article>
+        </div>
+
+        <div class="mt-5 rounded-2xl border border-white/10 p-3 sm:p-4" style="background:#0b1626">
+          <svg viewBox="0 0 560 168" class="h-[150px] w-full sm:h-[180px]" role="img" aria-label="Illustrative chart of task success and tool accuracy across evaluation versions V1 to V5">
+            <defs>
+              <linearGradient id="agentTaskFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#69b4ff" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#69b4ff" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+              <line x1="48" y1="16" x2="540" y2="16" />
+              <line x1="48" y1="44" x2="540" y2="44" />
+              <line x1="48" y1="72" x2="540" y2="72" />
+              <line x1="48" y1="100" x2="540" y2="100" />
+              <line x1="48" y1="128" x2="540" y2="128" />
+            </g>
+            <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif">
+              <text x="40" y="20" text-anchor="end">100%</text>
+              <text x="40" y="48" text-anchor="end">90%</text>
+              <text x="40" y="76" text-anchor="end">80%</text>
+              <text x="40" y="104" text-anchor="end">70%</text>
+              <text x="40" y="132" text-anchor="end">60%</text>
+            </g>
+            <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
+              <text x="80" y="152">V1</text>
+              <text x="180" y="152">V2</text>
+              <text x="280" y="152">V3</text>
+              <text x="380" y="152">V4</text>
+              <text x="480" y="152">V5</text>
+            </g>
+            <!-- Task success ~71,78,85,90,93 -->
+            <path d="M80 97.2 L180 77.6 L280 58 L380 44 L480 35.6" fill="none" stroke="#69b4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M80 97.2 L180 77.6 L280 58 L380 44 L480 35.6 L480 128 L80 128 Z" fill="url(#agentTaskFill)" />
+            <!-- Tool accuracy ~78,85,91,95,97 -->
+            <path d="M80 77.6 L180 58 L280 41.2 L380 30 L480 24.4" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <g fill="#69b4ff">
+              <circle cx="80" cy="97.2" r="3.2" /><circle cx="180" cy="77.6" r="3.2" /><circle cx="280" cy="58" r="3.2" /><circle cx="380" cy="44" r="3.2" /><circle cx="480" cy="35.6" r="3.2" />
+            </g>
+            <g fill="#5eead4">
+              <circle cx="80" cy="77.6" r="3.2" /><circle cx="180" cy="58" r="3.2" /><circle cx="280" cy="41.2" r="3.2" /><circle cx="380" cy="30" r="3.2" /><circle cx="480" cy="24.4" r="3.2" />
+            </g>
+          </svg>
+          <p class="mt-2 text-xs text-dusk/55"><span class="text-[#69b4ff]">● Task success</span> · <span class="text-[#5eead4]">● Tool accuracy</span> · Illustrative results, not client performance or guarantees.</p>
+        </div>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">Quality criteria</h3>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <table class="w-full text-left text-sm">
+              <tbody>
+                {quality.map((item) => (
+                  <tr class="border-t border-white/10 first:border-t-0">
+                    <td class="px-4 py-3.5 font-semibold text-dusk/55">{item.metric}</td>
+                    <td class="px-4 py-3.5 font-semibold text-dusk">{item.tells}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">Operational criteria</h3>
+          <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
+            <table class="w-full text-left text-sm">
+              <tbody>
+                {operational.map((item) => (
+                  <tr class="border-t border-white/10 first:border-t-0">
+                    <td class="px-4 py-3.5 font-semibold text-dusk/55">{item.metric}</td>
+                    <td class="px-4 py-3.5 font-semibold text-dusk">{item.tells}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="mt-6 text-sm text-dusk/55">Agree on acceptance thresholds with the business owner. A failed security or approval test can block release regardless of aggregate task success.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="operations">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">AgentOps</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Keep AI agents reliable after deployment</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">AgentOps covers the monitoring, evaluation and maintenance of deployed agents, including operational failures and spending.</p>
+
+      <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-2">
+        <div class="overflow-hidden rounded-3xl border border-white/10" style="background:#0b1120">
+          <img class="h-full min-h-[280px] w-full object-cover" src="/ai-agent-development/ops.webp" width="1920" height="1080" alt="Engineer monitoring AI agent operations dashboards and system architecture" />
+        </div>
+        <article class="flex h-full flex-col justify-center rounded-3xl border border-white/10 p-6 sm:p-8" style="background:#0b1626">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Illustrative cost model</p>
+          <div class="mt-5 space-y-3 text-sm">
+            <div class="flex justify-between border-b border-white/10 pb-3"><span class="text-dusk/60">Monthly tasks attempted</span><span class="font-semibold text-dusk">10,000</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-3"><span class="text-dusk/60">Model calls / task</span><span class="font-semibold text-dusk">4</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-3"><span class="text-dusk/60">Cost / call</span><span class="font-semibold text-dusk">$0.02</span></div>
+          </div>
+          <div class="mt-5 rounded-2xl border border-white/10 p-4" style="background:#07111f">
+            <p class="text-[11px] uppercase tracking-wider text-cyan">Estimated monthly model expenditure</p>
+            <p class="mt-2 font-display text-3xl font-extrabold text-white">$800</p>
+            <p class="mt-2 text-xs text-dusk/55">$0.08 per attempted task. Hypothetical rates; excludes tools, infrastructure, storage, review and support.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {agentOps.map((item) => (
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)">
+              <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="in-action">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Application in action</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">AI agent development in action</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">An invoice agent can coordinate document extraction, a permitted ERP lookup, discrepancy checks and a reviewer decision before updating a record.</p>
+
+      <div class="mt-10 overflow-hidden rounded-3xl border border-white/10 p-5 sm:p-7 md:p-8" style="background:rgba(7,17,31,0.72)">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Demo environment / Run #1042</p>
+            <h3 class="mt-2 font-display text-xl font-bold text-white sm:text-2xl">Invoice operations agent</h3>
+          </div>
+          <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-200">Awaiting review</span>
+        </div>
+
+        <div class="mt-8 grid items-start gap-8 lg:grid-cols-2">
+          <div>
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Execution trace</p>
+            <ol class="gai-trace mt-5">
+              <li class="gai-trace__item is-done"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Receive invoice</strong><p>Document received</p></div></li>
+              <li class="gai-trace__item is-done"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Extract invoice details</strong><p>Required fields validated</p></div></li>
+              <li class="gai-trace__item is-done"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Retrieve purchase order</strong><p>Authorized ERP lookup</p></div></li>
+              <li class="gai-trace__item is-done"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Compare totals</strong><p>Discrepancy identified</p></div></li>
+              <li class="gai-trace__item is-active"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Request reviewer approval</strong><p>Waiting for decision</p></div></li>
+              <li class="gai-trace__item is-blocked"><span class="gai-trace__dot" aria-hidden="true"></span><div><strong>Update invoice record</strong><p>Blocked until valid approval</p></div></li>
+            </ol>
+          </div>
+
+          <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Proposed record update</p>
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-2xl border border-white/10 p-4" style="background:rgba(255,255,255,0.04)">
+                <p class="text-xs text-dusk/60">Invoice total</p>
+                <p class="mt-1 font-display text-xl font-bold text-dusk">$4,850.00</p>
+              </div>
+              <div class="rounded-2xl border border-white/10 p-4" style="background:rgba(255,255,255,0.04)">
+                <p class="text-xs text-dusk/60">Purchase order</p>
+                <p class="mt-1 font-display text-xl font-bold text-dusk">$4,500.00</p>
+              </div>
+            </div>
+            <div class="mt-4 rounded-2xl border border-amber-300/25 p-4" style="background:rgba(251,191,36,0.1)">
+              <p class="font-display text-base font-bold text-amber-100">$350 discrepancy</p>
+              <p class="mt-2 text-sm leading-relaxed text-amber-50/85">Human review required. Proposed action: mark invoice as exception pending resolution.</p>
+            </div>
+            <div class="mt-5 flex flex-col gap-3 sm:flex-row">
+              <a class="inline-flex items-center justify-center rounded-xl bg-[#1683ff] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#3b94ff]" href="#inquiry">Review proposed update →</a>
+              <a class="inline-flex items-center justify-center rounded-xl border border-white/15 px-4 py-3 text-sm font-semibold text-dusk/85 transition hover:bg-white/[0.06]" href="#inquiry">Reject and escalate →</a>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-6 text-xs leading-relaxed text-dusk/50">Hypothetical product interface. No payment is initiated. Approval concerns a proposed invoice-record update only; no real client information or performance claim.</p>
+      </div>
+
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">What this demonstrates</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Task coordination, tool validation, exception detection and a blocked write until the business policy is satisfied.</p>
+        </article>
+        <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">What your team controls</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Which records are visible, which actions are permitted, who approves changes and when the agent must stop.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Why DigiWorks AI</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why choose DigiWorks AI as your AI agent development company?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">An agent project should combine software engineering and a measurable business outcome. Our proposed approach prioritizes the following.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {why.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="mt-14 font-display text-2xl font-bold text-[#102033]">AI agent development for every business stage</h3>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {engagements.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-[#7a8799]">What determines cost and timeline? Task complexity, number of tools, permissions, expected volume, security requirements and evaluation depth shape the estimate. We scope the work before proposing a delivery plan.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="related">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Explore related services</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Explore related AI development services</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((item) => (
+          <a class="rounded-3xl border border-white/10 p-6 transition hover:border-cyan/40" style="background:rgba(255,255,255,0.04)" href={item.href}>
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Frequently asked questions</span></h2>
+        <p class="mt-4 text-dusk/75">Answers about AI agent development, controls, cost and operations.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Build AI agents that get real work done.</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your workflows, existing software and the tasks you want to complete.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build AI agents that get <span class="text-gradient">real work done.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your workflows, systems and the tasks you want to automate. We can discuss feasibility, tool permissions and next steps.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Business email" aria-label="Business email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company name" aria-label="Company name" autocomplete="organization" />
+            <input class={field} name="systems" placeholder="Existing business systems" aria-label="Existing business systems" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="Tasks you want to automate and project requirements…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Request a consultation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai .gai-steps { display: flex; flex-direction: column; gap: 0; margin: 2.5rem 0 0; padding: 0; list-style: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; background: rgba(255,255,255,0.03); overflow: hidden; }
+  .gai .gai-steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.35rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .gai .gai-steps li:last-child { border-bottom: 0; }
+  .gai .gai-steps > li > span { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 0.7rem; background: #1a3a66; color: #9fd4ff; font-weight: 700; font-size: 0.82rem; border: 1px solid rgba(105,180,255,0.25); }
+  .gai .gai-steps h3 { margin: 0.1rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-steps p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.5; }
+  .gai .gai-steps__sep { color: rgba(255,255,255,0.35); }
+  .gai .gai-steps strong { color: #9fd4ff; font-weight: 600; }
+  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.35rem; }
+  .gai .gai-stack__label { margin: 0 0 0.7rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-stack__tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .gai .gai-stack__chip { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem 0.55rem 0.65rem; border-radius: 0.85rem; border: 1px solid rgba(255,255,255,0.12); background: #fff; color: #102033; font-size: 0.92rem; font-weight: 600; line-height: 1.1; }
+  .gai .gai-stack__chip img { width: 1.55rem; height: 1.55rem; flex: none; object-fit: contain; }
+  .gai .gai-trace { list-style: none; margin: 0; padding: 0; }
+  .gai .gai-trace__item { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.85rem; position: relative; padding: 0 0 1.15rem; }
+  .gai .gai-trace__item:last-child { padding-bottom: 0; }
+  .gai .gai-trace__item:not(:last-child)::before { content: ""; position: absolute; left: 0.42rem; top: 1rem; bottom: 0; width: 1px; background: rgba(255,255,255,0.12); }
+  .gai .gai-trace__dot { width: 0.85rem; height: 0.85rem; margin-top: 0.2rem; border-radius: 999px; border: 2px solid rgba(255,255,255,0.25); background: transparent; }
+  .gai .gai-trace__item.is-done .gai-trace__dot { border-color: #34d399; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,0.15); }
+  .gai .gai-trace__item.is-active .gai-trace__dot { border-color: #fbbf24; background: #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.18); }
+  .gai .gai-trace__item.is-blocked .gai-trace__dot { border-color: rgba(255,255,255,0.28); background: rgba(255,255,255,0.08); }
+  .gai .gai-trace__item strong { display: block; color: #fff; font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+  .gai .gai-trace__item p { margin: 0.2rem 0 0; color: rgba(255,255,255,0.62); font-size: 0.86rem; line-height: 1.4; }
+  .gai .gai-trace__item.is-active strong { color: #fde68a; }
+  .gai .gai-trace__item.is-active p { color: rgba(253,230,138,0.8); }
+  .gai .gai-trace__item.is-blocked strong { color: rgba(255,255,255,0.55); }
+  .gai .gai-trace__item.is-blocked p { color: rgba(255,255,255,0.4); }
+  .gai .gai-choice__flow { display: flex; flex-direction: column; align-items: stretch; gap: 0.65rem; }
+  .gai .gai-choice__node { display: flex; flex-direction: column; gap: 0.2rem; border: 1px solid #d7e2ef; background: #fff; border-radius: 1rem; padding: 0.95rem 1.05rem; }
+  .gai .gai-choice__node--accent { border-color: rgba(29,78,216,0.28); background: #1d4ed8; }
+  .gai .gai-choice__node-title { color: #102033; font-size: 0.98rem; font-weight: 700; line-height: 1.2; }
+  .gai .gai-choice__node-sub { color: #526277; font-size: 0.84rem; line-height: 1.35; }
+  .gai .gai-choice__node--accent .gai-choice__node-title,
+  .gai .gai-choice__node--accent .gai-choice__node-sub { color: #fff; }
+  .gai .gai-choice__node--accent .gai-choice__node-sub { color: rgba(255,255,255,0.86); }
+  .gai .gai-choice__arrow { display: flex; align-items: center; justify-content: center; color: #1d4ed8; }
+  .gai .gai-choice__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  @media (min-width: 640px) {
+    .gai .gai-choice__flow { flex-direction: row; align-items: stretch; gap: 0.75rem; }
+    .gai .gai-choice__node { flex: 1 1 0; min-width: 0; }
+    .gai .gai-choice__arrow { flex: none; align-self: center; }
+    .gai .gai-choice__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+  }
+  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .gai .gai-arch__box--accent { border-color: rgba(22,131,255,0.55); background: #1683ff; }
+  .gai .gai-arch__box--accent h3 { color: #fff; }
+  .gai .gai-arch__box--accent p { color: rgba(255,255,255,0.88); }
+  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  .gai .gai-arch__decisions { display: grid; gap: 1rem; }
+  .gai .gai-arch__decision { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 1.25rem; padding: 1.25rem 1.35rem; }
+  .gai .gai-arch__decision h3 { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-arch__decision p { margin: 0.65rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.9rem; line-height: 1.55; }
+  .gai .gai-arch__decision--outcome { border-color: rgba(22,131,255,0.35); background: rgba(22,131,255,0.12); }
+  .gai .gai-arch__loop { margin: 0.25rem 0 0; text-align: center; color: #5eead4; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  @media (min-width: 900px) {
+    .gai .gai-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .gai .gai-arch__flow--3 { grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); }
+    .gai .gai-arch__flow--5 { grid-template-columns: minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr); }
+    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
+    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .gai .gai-arch__decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    .gai .gai-arch__box { padding: 1rem 0.95rem; }
+    .gai .gai-arch__box h3 { font-size: 0.95rem; }
+    .gai .gai-arch__box p { font-size: 0.82rem; }
+    .gai .gai-steps li { padding: 1.5rem 1.6rem; gap: 1.25rem; }
+  }
+</style>

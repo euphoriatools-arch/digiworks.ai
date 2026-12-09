@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LlmApplicationDevelopmentLanding from '../../components/LlmApplicationDevelopmentLanding.astro';
+
+const title = 'LLM Application Development Services in USA | DigiWorks AI';
+const description = 'Build custom LLM-powered applications with DigiWorks AI, from model selection and product engineering to secure deployment, evaluation and optimization.';
+const faqs = [
+  { q: 'What are LLM application development services?', a: 'LLM application development services build software around large language models. They can include product discovery, interface and backend engineering, model selection, prompt design, retrieval, evaluation, deployment and ongoing optimization. The exact scope depends on your application and business requirements.' },
+  { q: 'How does an LLM-powered application work?', a: 'A user submits an input through the application interface. The backend checks identity and business rules, assembles task instructions and relevant context, then calls a model. The software validates the result and displays or stores it only as permitted.' },
+  { q: 'What is the difference between LLM development and generative AI development?', a: 'LLM application development focuses on language-model software, including extraction, summarization and text generation. Generative AI development is broader and can include image, audio, video and multimodal models. Both can share engineering methods.' },
+  { q: 'Can you build a custom application using OpenAI, Claude or Gemini?', a: 'Yes, where the selected provider and model meet project needs. Model choice should be based on task evaluation, context limits, privacy, deployment constraints, licensing and operating costs, rather than brand preference alone.' },
+  { q: 'Do I need to train or fine-tune a large language model?', a: 'Usually not as a starting point. Many applications use an existing model with carefully designed prompts and appropriate retrieval. Fine-tuning is worth evaluating when a specific behavior remains inadequate and suitable permitted training data is available.' },
+  { q: 'Can an LLM application use my company’s private data?', a: 'It can use authorized business information if data access, permissions, retention and provider terms are appropriate. Retrieval or direct context can supply relevant information without changing model weights. The deployment must be designed for the sensitivity of the data.' },
+  { q: 'How do you evaluate the accuracy and reliability of LLM applications?', a: 'Use representative tasks, expected outputs, scoring rubrics and human review to measure correctness. Also test schema validity, access controls, refusals, latency, failures and cost. Regression checks help determine whether changes are safe to release.' },
+  { q: 'How much does LLM application development cost?', a: 'Costs depend on the product scope, interface, integrations, data preparation, model usage, hosting and evaluation requirements. A scoped proof of concept usually requires less effort than a full multi-tenant product. Request an estimate after discovery.' },
+  { q: 'How long does it take to build an LLM-powered application?', a: 'A focused prototype is generally quicker than a production application with security, integration and monitoring requirements. Timeline depends on available data, decisions, team capacity and acceptance criteria. Agree on milestones after evaluating scope.' },
+  { q: 'Do you provide LLM deployment, monitoring and ongoing optimization?', a: 'Deployment and ongoing support can be included in the engagement scope. Typical activities include monitoring model quality, latency, usage costs and failures, testing updates, and maintaining application infrastructure and prompts.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/llm-application-development.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <LlmApplicationDevelopmentLanding />
+</BaseLayout>

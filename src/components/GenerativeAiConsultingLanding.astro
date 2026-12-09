@@ -1,0 +1,1013 @@
+---
+import Header from './Header.astro';
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+const faqs = [
+  { q: 'What are generative AI consulting services?', a: 'Generative AI consulting services help organizations assess readiness, identify valuable use cases, compare technology options, estimate costs and establish an implementation plan. Depending on the engagement, the outputs may include a readiness report, business case, architecture recommendations and a phased roadmap.' },
+  { q: 'How can generative AI consulting help my business?', a: 'Consulting helps you identify where AI can support real business objectives and avoid investing in poorly defined initiatives. It clarifies implementation constraints, data requirements, expected benefits, oversight needs and the evidence required before a broader rollout.' },
+  { q: 'What is the difference between generative AI consulting and development?', a: 'Consulting determines what should be built and why, including feasibility and planning. Development engineers, tests and deploys a working AI application. Businesses can use consulting as a standalone engagement or combine it with a separately scoped development project.' },
+  { q: 'How do I know if my business is ready for generative AI?', a: 'Assess your business goals, data access, technology, governance, staff skills and process maturity. You may be ready for a limited pilot even if some gaps remain, provided those gaps do not compromise the pilot’s safety or evaluation.' },
+  { q: 'How do you identify and prioritize generative AI use cases?', a: 'We propose mapping business workflows, interviewing stakeholders and assessing candidate initiatives against expected value, feasibility, data readiness, cost, risk and organizational readiness. The resulting shortlist should include owners, measurable objectives and a rationale for the ranking.' },
+  { q: 'How do you select the right AI model for my business?', a: 'Model selection starts with the required tasks, privacy constraints, expected usage and integration needs. Compare representative outputs, response latency, operating costs and deployment options. In some cases a conventional application or existing AI tool is more suitable than a custom language model system.' },
+  { q: 'What deliverables are included in a generative AI consulting engagement?', a: 'Depending on scope, deliverables may include a readiness assessment, prioritized opportunities, strategy document, architecture recommendation, cost model, risk register, pilot evaluation framework and implementation roadmap. Agree the specific artifacts and acceptance criteria before work starts.' },
+  { q: 'How much does generative AI consulting cost?', a: 'Cost depends on the number of business functions assessed, the complexity of systems and data, the depth of architecture evaluation and the required deliverables. A focused workshop and a comprehensive enterprise assessment have different scopes. Request a tailored estimate after discovery.' },
+  { q: 'How long does a generative AI consulting engagement take?', a: 'Timing depends on scope, stakeholder availability, access to information and whether pilot validation is included. A focused workshop can be shorter than a comprehensive assessment. Agree milestones and dependencies before the engagement begins; the illustrative roadmap is not a promised timeline.' },
+  { q: 'Can DigiWorks AI help implement the recommended generative AI strategy?', a: 'DigiWorks AI offers generative AI development and related engineering services. Once consulting establishes a viable scope, the next step can be a separately agreed pilot, integration or custom development project. Implementation should follow the evaluation and governance requirements identified in the assessment.' },
+];
+const values = [
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Business-first strategy', text: 'Start with a measurable problem.' },
+  { icon: '/generative-ai-consulting/icons/vendor-evaluation-icon.svg', title: 'Model-neutral advice', text: 'Compare appropriate alternatives.' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'Responsible planning', text: 'Address risk before deployment.' },
+  { icon: '/generative-ai-consulting/icons/implementation-roadmap-icon.svg', title: 'Actionable deliverables', text: 'Move forward with a phased plan.' },
+];
+const services = [
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Generative AI strategy consulting', text: 'Define strategic objectives, operating priorities and the AI initiatives worth exploring. Connect each proposed initiative to a business owner and a measurable outcome.', tags: 'Strategy · outcomes' },
+  { icon: '/generative-ai-consulting/icons/readiness-assessment-icon.svg', title: 'AI readiness & maturity assessment', text: 'Review data availability, existing applications, infrastructure, skills and policies. Identify gaps that could prevent a pilot from becoming a reliable production system.', tags: 'Readiness · gaps' },
+  { icon: '/generative-ai-consulting/icons/opportunity-discovery-icon.svg', title: 'AI use case discovery & prioritization', text: 'Map repetitive or information-intensive workflows. Rank opportunities using value, feasibility, data readiness, cost and risk, then shortlist realistic candidates.', tags: 'Discovery · ranking' },
+  { icon: '/generative-ai-consulting/icons/technology-architecture-icon.svg', title: 'LLM & architecture consulting', text: 'Compare model providers, deployment environments, retrieval-augmented generation and fine-tuning. Use representative requirements rather than model popularity.', tags: 'Models · architecture' },
+  { icon: '/generative-ai-consulting/icons/roi-cost-calculation-icon.svg', title: 'AI business case & ROI advisory', text: 'Develop a cost model covering engineering, licensing, inference, review and maintenance. Estimate potential productivity value with documented assumptions.', tags: 'Cost · value' },
+  { icon: '/generative-ai-consulting/icons/pilot-validation-icon.svg', title: 'Proof of concept & pilot advisory', text: 'Define a bounded experiment, representative test data, acceptance thresholds and conditions for proceeding, revising or stopping the project.', tags: 'Pilot · criteria' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'Responsible AI & governance consulting', text: 'Identify privacy, security, reliability and oversight requirements. Recommend accountable owners, review checkpoints and risk controls suited to the use case.', tags: 'Governance · risk' },
+  { icon: '/generative-ai-consulting/icons/implementation-roadmap-icon.svg', title: 'AI adoption & implementation roadmaps', text: 'Translate recommendations into sequenced work packages, milestones, dependencies and ownership. Plan rollout, staff enablement and ongoing evaluation.', tags: 'Roadmap · ownership' },
+];
+const readiness = [
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Business strategy', text: 'Clear objectives, sponsorship and ownership.' },
+  { icon: '/generative-ai-consulting/icons/data-readiness-icon.svg', title: 'Data readiness', text: 'Quality, access rights and relevant source material.' },
+  { icon: '/generative-ai-consulting/icons/cloud-infrastructure-icon.svg', title: 'Technology infrastructure', text: 'Systems, APIs, hosting and reliability.' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'Governance', text: 'Policies, accountability and human oversight.' },
+  { icon: '/generative-ai-consulting/icons/stakeholder-engagement-icon.svg', title: 'People and skills', text: 'AI literacy and capacity to support change.' },
+  { icon: '/generative-ai-consulting/icons/business-process-icon.svg', title: 'Process readiness', text: 'Repeatable workflows and baseline measures.' },
+];
+const scoring = [
+  { label: 'Expected business value', weight: '30%', pct: 30 },
+  { label: 'Technical feasibility', weight: '20%', pct: 20 },
+  { label: 'Data readiness', weight: '15%', pct: 15 },
+  { label: 'Implementation cost', weight: '15%', pct: 15 },
+  { label: 'Risk and governance', weight: '10%', pct: 10 },
+  { label: 'Organizational readiness', weight: '10%', pct: 10 },
+];
+
+const quadrants = [
+  { icon: '/generative-ai-consulting/icons/verified-check-icon.svg', title: 'Quick wins', text: 'Knowledge assistants and document summaries — high value with higher feasibility.', tag: 'Prioritize first', bg: '#e8f8ef', border: '#9fd8b8', iconBg: '#c8eed8', tagColor: '#0f7a45' },
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Strategic bets', text: 'Complex AI agents and broader programs — high value but lower near-term feasibility.', tag: 'Plan carefully', bg: '#e8f1fc', border: '#9ec4f5', iconBg: '#c9ddf8', tagColor: '#1d4ed8' },
+  { icon: '/generative-ai-consulting/icons/pilot-validation-icon.svg', title: 'Selective pilots', text: 'Content drafting and similar lower-value, higher-feasibility tasks for controlled learning.', tag: 'Test & learn', bg: '#fff6e8', border: '#f0c98a', iconBg: '#ffe4b8', tagColor: '#b86a00' },
+  { icon: '/generative-ai-consulting/icons/opportunity-discovery-icon.svg', title: 'Defer', text: 'Unscoped AI initiatives with low value and lower feasibility — revisit later.', tag: 'Hold for now', bg: '#f1f4f8', border: '#c5ced9', iconBg: '#dde3ea', tagColor: '#526277' },
+];
+const archOptions = [
+  { icon: '/generative-ai-consulting/icons/software-engineering-icon.svg', title: 'Conventional software', text: 'Choose deterministic rules where outputs must be predictable.' },
+  { icon: '/generative-ai-consulting/icons/ai-software-icon.svg', title: 'Existing AI tools', text: 'Configure a suitable vendor product if it meets controls and requirements.' },
+  { icon: '/generative-ai-consulting/icons/generative-ai-model-icon.svg', title: 'Prompt-based LLM', text: 'Use a foundation model for defined generation or summarization tasks.' },
+  { icon: '/generative-ai-consulting/icons/knowledge-base-icon.svg', title: 'LLM + RAG', text: 'Retrieve authorized knowledge when answers require current business context.' },
+  { icon: '/generative-ai-consulting/icons/continuous-improvement-icon.svg', title: 'Fine-tuning', text: 'Evaluate when targeted behavior or formatting needs justify training.' },
+  { icon: '/generative-ai-consulting/icons/system-integration-icon.svg', title: 'AI agents', text: 'Consider controlled multi-step tool use for goal-directed workflows.' },
+];
+const deliverables = [
+  { icon: '/generative-ai-consulting/icons/consulting-report-icon.svg', title: 'AI readiness assessment report', text: 'Current capabilities, gaps, dependencies and preparation priorities.' },
+  { icon: '/generative-ai-consulting/icons/use-case-prioritization-icon.svg', title: 'Prioritized AI opportunity portfolio', text: 'Ranked use cases with value, feasibility and risk rationale.' },
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Generative AI strategy document', text: 'Business objectives, guiding principles and recommended initiatives.' },
+  { icon: '/generative-ai-consulting/icons/technology-architecture-icon.svg', title: 'Architecture recommendation', text: 'Model, data, hosting and integration options with trade-offs.' },
+  { icon: '/generative-ai-consulting/icons/roi-cost-calculation-icon.svg', title: 'Business case & cost model', text: 'Implementation and operating costs, benefit assumptions and sensitivity.' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'AI risk & governance plan', text: 'Risk register, suggested safeguards, accountability and oversight.' },
+  { icon: '/generative-ai-consulting/icons/pilot-validation-icon.svg', title: 'Pilot evaluation framework', text: 'Test scope, acceptance criteria and decision conditions.' },
+  { icon: '/generative-ai-consulting/icons/implementation-roadmap-icon.svg', title: 'Phased implementation roadmap', text: 'Milestones, dependencies, roles and next investment steps.' },
+];
+const outcomes = [
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Strategic clarity', text: 'Agree what to pursue and what to defer.' },
+  { icon: '/generative-ai-consulting/icons/verified-check-icon.svg', title: 'Reduced implementation uncertainty', text: 'Surface constraints before a build starts.' },
+  { icon: '/generative-ai-consulting/icons/vendor-evaluation-icon.svg', title: 'Better technology decisions', text: 'Compare options against real requirements.' },
+  { icon: '/generative-ai-consulting/icons/roi-cost-calculation-icon.svg', title: 'Investment transparency', text: 'Document cost and value assumptions.' },
+  { icon: '/generative-ai-consulting/icons/readiness-assessment-icon.svg', title: 'Organizational readiness', text: 'Identify skills, ownership and process gaps.' },
+  { icon: '/generative-ai-consulting/icons/implementation-roadmap-icon.svg', title: 'Sustainable adoption planning', text: 'Sequence work with clear decision gates.' },
+  { icon: '/generative-ai-consulting/icons/performance-metrics-icon.svg', title: 'Clear evaluation criteria', text: 'Define how success will be measured.' },
+  { icon: '/generative-ai-consulting/icons/stakeholder-engagement-icon.svg', title: 'Accountable operating ownership', text: 'Assign who owns outcomes and oversight.' },
+];
+const industries = [
+  { icon: '/generative-ai-consulting/icons/conversation-icon.svg', title: 'Marketing & advertising', text: 'Assess content and campaign workflows, brand governance and review requirements.' },
+  { icon: '/generative-ai-consulting/icons/ecommerce-icon.svg', title: 'E-commerce & retail', text: 'Prioritize customer experience, catalog operations and support use cases.' },
+  { icon: '/generative-ai-consulting/icons/data-privacy-icon.svg', title: 'Healthcare & wellness', text: 'Assess administrative use cases, data sensitivity and appropriate human oversight.' },
+  { icon: '/generative-ai-consulting/icons/business-process-icon.svg', title: 'Logistics & supply chain', text: 'Evaluate document-heavy workflows, supplier communication and operational data readiness.' },
+  { icon: '/generative-ai-consulting/icons/enterprise-business-icon.svg', title: 'Fintech & financial services', text: 'Assess sensitive document workflows, oversight and risk-based use-case prioritization.' },
+  { icon: '/generative-ai-consulting/icons/system-integration-icon.svg', title: 'Automotive', text: 'Identify opportunities in service operations, dealership workflows and technical knowledge.' },
+];
+const steps = [
+  { n: '01', title: 'Business discovery & stakeholder alignment', text: 'Define business goals, users, operational constraints and the decision-makers who own the outcome.', out: 'Business objectives and consulting scope' },
+  { n: '02', title: 'AI readiness assessment', text: 'Review data, infrastructure, skills, processes and governance gaps.', out: 'Readiness and gap assessment' },
+  { n: '03', title: 'Opportunity discovery & prioritization', text: 'Identify candidate use cases and evaluate expected value, feasibility and risk.', out: 'Prioritized opportunity portfolio' },
+  { n: '04', title: 'Technology & architecture evaluation', text: 'Compare viable models, existing tools, retrieval options and deployment environments.', out: 'Architecture recommendations' },
+  { n: '05', title: 'Business case & risk planning', text: 'Estimate costs, benefits, oversight needs and constraints using explicit assumptions.', out: 'Business case and risk register' },
+  { n: '06', title: 'Pilot strategy & evaluation planning', text: 'Define representative tasks, acceptance criteria, test boundaries and stop conditions.', out: 'Pilot scope and evaluation framework' },
+  { n: '07', title: 'Implementation roadmap & advisory handoff', text: 'Set phases, owners, dependencies and decision checkpoints for implementation.', out: 'Actionable implementation roadmap' },
+];
+
+const roadmapRows = [
+  { label: 'Discovery', start: 1, span: 2, tone: 'blue' },
+  { label: 'Readiness audit', start: 2, span: 3, tone: 'blue' },
+  { label: 'Opportunity mapping', start: 3, span: 3, tone: 'blue' },
+  { label: 'Architecture advisory', start: 5, span: 4, tone: 'blue' },
+  { label: 'Business case & risk', start: 5, span: 5, tone: 'blue' },
+  { label: 'Pilot validation*', start: 9, span: 4, tone: 'teal' },
+  { label: 'Final roadmap', start: 11, span: 2, tone: 'blue' },
+];
+
+const roadmapPhases = [
+  { n: '01', title: 'Days 1–30 · Assess', text: 'Confirm readiness, business objectives and opportunity shortlist.', gate: 'Gate: agree the problem and owners.' },
+  { n: '02', title: 'Days 31–60 · Design', text: 'Select an architecture, risk controls and business case.', gate: 'Gate: approve a bounded pilot or defer.' },
+  { n: '03', title: 'Days 61–90 · Validate', text: 'Evaluate a scoped pilot if approved.', gate: 'Gate: proceed, revise or stop based on evidence.' },
+];
+const stack = [
+  { label: 'Foundation models', tools: 'OpenAI GPT · Claude · Gemini · Llama · Mistral' },
+  { label: 'Enterprise platforms', tools: 'Azure AI · AWS Bedrock · Google Vertex AI' },
+  { label: 'Deployment', tools: 'Managed APIs · private cloud · self-hosting' },
+  { label: 'Knowledge architecture', tools: 'RAG · hybrid search · structured retrieval' },
+  { label: 'Orchestration', tools: 'LangChain · LangGraph · Semantic Kernel' },
+  { label: 'Integration', tools: 'REST APIs · middleware · CRM and ERP' },
+  { label: 'Evaluation', tools: 'Task benchmarks · adversarial tests' },
+  { label: 'Observability', tools: 'OpenTelemetry · Langfuse · custom monitoring' },
+];
+const governance = [
+  { icon: '/generative-ai-consulting/icons/data-privacy-icon.svg', title: 'Privacy & confidentiality', text: 'Identify sensitive data and minimize exposure.' },
+  { icon: '/generative-ai-consulting/icons/stakeholder-engagement-icon.svg', title: 'Accountability & ownership', text: 'Assign who owns decisions and outcomes.' },
+  { icon: '/generative-ai-consulting/icons/opportunity-discovery-icon.svg', title: 'Risk identification', text: 'Map foreseeable errors and misuse.' },
+  { icon: '/generative-ai-consulting/icons/verified-check-icon.svg', title: 'Human review & validation', text: 'Define when people must approve outputs.' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'Regulatory considerations', text: 'Note obligations that require specialist advice.' },
+  { icon: '/generative-ai-consulting/icons/audit-traceability-icon.svg', title: 'Auditability & traceability', text: 'Plan records for review and incident response.' },
+];
+const adoption = [
+  { icon: '/generative-ai-consulting/icons/ai-strategy-icon.svg', title: 'Executive alignment', text: 'Identify sponsors, priorities and decision rights.' },
+  { icon: '/generative-ai-consulting/icons/stakeholder-engagement-icon.svg', title: 'Stakeholder engagement', text: 'Involve affected users and collect feedback.' },
+  { icon: '/generative-ai-consulting/icons/business-process-icon.svg', title: 'Workflow redesign', text: 'Set responsibilities and handoff points.' },
+  { icon: '/generative-ai-consulting/icons/strategy-workshop-icon.svg', title: 'AI literacy planning', text: 'Identify skills and training needs.' },
+  { icon: '/generative-ai-consulting/icons/conversation-icon.svg', title: 'Change communication', text: 'Communicate expectations and support routes.' },
+  { icon: '/generative-ai-consulting/icons/continuous-improvement-icon.svg', title: 'Operational ownership', text: 'Assign monitoring and maintenance responsibilities.' },
+];
+const why = [
+  { icon: '/generative-ai-consulting/icons/business-performance-icon.svg', title: 'Business-first advisory', text: 'Start with a measurable outcome.' },
+  { icon: '/generative-ai-consulting/icons/vendor-evaluation-icon.svg', title: 'Model-neutral recommendations', text: 'Compare options against actual needs.' },
+  { icon: '/generative-ai-consulting/icons/consulting-report-icon.svg', title: 'Actionable deliverables', text: 'Document decisions and next steps.' },
+  { icon: '/generative-ai-consulting/icons/software-engineering-icon.svg', title: 'Engineering-informed strategy', text: 'Consider integration, testing and operations.' },
+  { icon: '/generative-ai-consulting/icons/responsible-ai-governance-icon.svg', title: 'Responsible AI planning', text: 'Identify safeguards and accountable owners.' },
+  { icon: '/generative-ai-consulting/icons/performance-metrics-icon.svg', title: 'Measurable success criteria', text: 'Agree quality, cost and value measures.' },
+];
+const engagements = [
+  { icon: '/generative-ai-consulting/icons/strategy-workshop-icon.svg', title: 'AI strategy workshop', text: 'Focused stakeholder discovery. Output: initial priorities and recommended next steps.' },
+  { icon: '/generative-ai-consulting/icons/readiness-assessment-icon.svg', title: 'AI readiness & roadmap', text: 'Comprehensive assessment and strategic planning. Output: findings, architecture and phased roadmap.' },
+  { icon: '/generative-ai-consulting/icons/continuous-improvement-icon.svg', title: 'Ongoing AI advisory', text: 'Decision support during implementation and adoption. Output: ongoing recommendations and review checkpoints.' },
+];
+const related = [
+  { title: 'Generative AI Development', text: 'Build the custom solution once the strategy is approved.', href: '/services/generative-ai-development' },
+  { title: 'RAG Development Services', text: 'Engineer knowledge retrieval and grounded answers.', href: '/services/rag-development-services' },
+  { title: 'Generative AI Integration', text: 'Embed AI into existing software and workflows.', href: '/services/generative-ai-integration' },
+  { title: 'AI Chatbot Development', text: 'Develop a tailored conversational application.', href: '/services/ai-chatbot-development' },
+  { title: 'AI Agent Development', text: 'Build controlled multi-step AI systems.', href: '/services/ai-agent-development' },
+  { title: 'AI Training & Support', text: 'Explore staff enablement and operational support.', href: '/services/ai-training-and-support' },
+];
+---
+<div class="gai noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>Consulting</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">AI strategy &amp; advisory · US businesses</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">Generative AI Consulting Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Turn AI uncertainty into a clear business strategy.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Know what to build, why it matters and what it will take to succeed. DigiWorks AI helps US organizations assess readiness, prioritize viable use cases, compare technology options and plan responsible generative AI adoption before committing to development.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Book an AI consultation</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore consulting services ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">Business-first decisions · Practical architecture · Actionable roadmaps</p>
+      </div>
+      <div class="overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/generative-ai-consulting/hero.webp" width="1529" height="860" alt="Executive AI strategy discussion at DigiWorks AI" />
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <img src={item.icon} alt="" width="40" height="40" class="h-10 w-10" />
+          <h2 class="mt-4 font-display text-base font-bold text-white">{item.title}</h2>
+          <p class="mt-2 text-sm text-white/65">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the service</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is generative AI consulting?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">Generative AI consulting is a professional advisory service that helps organizations evaluate, plan and adopt generative AI solutions. It combines business discovery, data and technology assessment, use-case prioritization, financial modeling and risk planning to guide implementation decisions.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Rather than starting with a model or a chatbot, we examine the work your teams need to improve. We consider existing systems, sensitive data, user expectations and the level of human review required. The result is a practical recommendation, whether that means using an existing AI tool, developing a custom solution or choosing conventional software.</p>
+        <ul class="mt-6 space-y-4 text-sm text-[#526277]">
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src="/generative-ai-consulting/icons/performance-metrics-icon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+            </span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Define the outcome</strong> — Agree on a baseline and a measurable improvement.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src="/generative-ai-consulting/icons/readiness-assessment-icon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+            </span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Evaluate the constraints</strong> — Identify readiness gaps and implementation trade-offs.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src="/generative-ai-consulting/icons/implementation-roadmap-icon.svg" alt="" width="28" height="28" class="h-7 w-7" />
+            </span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Plan the next investment</strong> — Create a scope, evaluation plan and decision checkpoints.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/generative-ai-consulting/workshop.webp" width="1024" height="576" alt="AI strategy workshop with DigiWorks AI advisors" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">End-to-end advisory</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our generative AI consulting services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose a focused advisory engagement or combine capabilities into a structured AI strategy. The scope and deliverables are agreed before work begins.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Start with a decision, not a technology.</p>
+        <a class="btn-primary" href="#inquiry">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Assess before investing</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How ready is your business for generative AI?</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-dusk/70">An enterprise generative AI readiness assessment identifies what is in place, what needs preparation and which opportunities can be explored responsibly.</p>
+          <ul class="mt-8 space-y-4">
+            {readiness.map((item) => (
+              <li class="flex items-start gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+                  <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+                </span>
+                <span class="pt-1.5">
+                  <strong class="font-display text-base font-bold text-dusk">{item.title}</strong>
+                  <span class="mt-0.5 block text-sm text-dusk/65">{item.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 text-sm text-dusk/60">A low score in governance or data readiness may warrant preparation before a pilot, even when the business opportunity is attractive.</p>
+        </div>
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-3">
+          <img class="h-auto w-full object-contain" src="/generative-ai-consulting/readiness.webp" width="1920" height="1080" alt="Illustrative generative AI readiness radar chart" />
+          <p class="mt-2 px-2 pb-1 text-center text-xs text-dusk/45">Example scores only; not client data or a validated assessment instrument.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Focus your investment</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Identify the right generative AI opportunities</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Evaluate each candidate against business impact, implementation effort and risk. A high-value opportunity is not necessarily the right first project if the information, permissions or users are not ready.</p>
+      <div class="mt-10 grid items-start gap-10 lg:grid-cols-2">
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#102033]">Example weighted scoring criteria</h3>
+          <p class="mt-2 text-sm text-[#526277]">Weights total 100%. Agree scoring scales and risk exclusions with stakeholders before ranking initiatives.</p>
+          <div class="mt-6 space-y-5">
+            {scoring.map((item) => (
+              <div>
+                <div class="mb-2 flex items-center justify-between gap-3">
+                  <span class="text-sm font-semibold text-[#102033]">{item.label}</span>
+                  <span class="font-mono text-sm font-bold text-[#1d4ed8]">{item.weight}</span>
+                </div>
+                <div class="h-3 overflow-hidden rounded-full bg-[#e8eef6]" role="progressbar" aria-valuenow={item.pct} aria-valuemin={0} aria-valuemax={100} aria-label={item.label}>
+                  <div class="gai-bar h-full rounded-full" style={`width:${item.pct}%`}></div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="mt-6 text-sm font-semibold text-[#1d4ed8]">Choose a bounded first initiative with a clear criterion for further investment.</p>
+        </div>
+        <div>
+          <h3 class="font-display text-xl font-bold text-[#102033]">Prioritization quadrants</h3>
+          <p class="mt-2 text-sm text-[#526277]">Illustrative positioning; scores depend on the organization.</p>
+          <div class="mt-6 grid gap-4 sm:grid-cols-2">
+            {quadrants.map((item) => (
+              <article class="rounded-3xl border p-5 shadow-[0_12px_32px_rgba(16,32,51,0.05)]" style={`background:${item.bg};border-color:${item.border}`}>
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl" style={`background:${item.iconBg}`}>
+                  <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+                </div>
+                <h4 class="mt-4 font-display text-base font-bold text-[#102033]">{item.title}</h4>
+                <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+                <p class="mt-3 text-xs font-semibold uppercase tracking-[0.14em]" style={`color:${item.tagColor}`}>{item.tag}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology decision framework</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Choose the right AI architecture before you build</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Our LLM consulting approach compares the simplest viable option with more customized alternatives. We evaluate quality, context needs, privacy, cost and maintainability before making a recommendation.</p>
+
+      <div class="gai-arch mt-10">
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">01 / Start with the problem</p>
+          <div class="gai-arch__flow gai-arch__flow--3">
+            <article class="gai-arch__box"><h3>Business problem</h3><p>Users, goals and constraints</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Assess requirements</h3><p>Data, risk, quality and cost</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Compare alternatives</h3><p>Test with representative tasks</p></article>
+          </div>
+        </div>
+        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Select the simplest option that meets requirements</p></div>
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">02 / Architecture options to evaluate</p>
+          <div class="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {archOptions.map((item) => (
+              <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+                  <img src={item.icon} alt="" width="28" height="28" class="h-7 w-7" />
+                </div>
+                <h3 class="mt-4 font-display text-base font-bold text-dusk">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Recommend, validate, then build</p></div>
+        <div class="gai-arch__lane">
+          <p class="gai-arch__label">03 / Decision handoff</p>
+          <div class="gai-arch__flow gai-arch__flow--3">
+            <article class="gai-arch__box"><h3>Document trade-offs</h3><p>Why this option fits</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Validate on real tasks</h3><p>Acceptance criteria first</p></article>
+            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <article class="gai-arch__box"><h3>Scope the next build</h3><p>Pilot or implementation plan</p></article>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4 text-sm text-dusk/70">The chosen approach may combine techniques. For example, a RAG application can use a managed model and a conventional permissions layer. Document the reasons for the recommendation and what would change it.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Financial clarity</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Understand the business value before investing in AI</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A generative AI business case separates potential benefits from implementation and ongoing costs. Establish a baseline, estimate adoption, and validate value during a pilot before treating forecasts as realized savings.</p>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-2">
+        <article class="overflow-hidden rounded-3xl border border-white/10 bg-[#0b1626]">
+          <div class="border-b border-white/10 bg-white/[0.04] px-5 py-4">
+            <h3 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan">Illustrative cost and value assumptions</h3>
+          </div>
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="bg-[#163056] text-dusk">
+                <th class="px-5 py-3 font-display font-bold">Input</th>
+                <th class="px-5 py-3 text-right font-display font-bold">Assumption</th>
+              </tr>
+            </thead>
+            <tbody class="text-dusk/75">
+              <tr class="border-t border-white/10"><td class="px-5 py-3.5 font-semibold text-dusk">Monthly hours potentially saved</td><td class="px-5 py-3.5 text-right">200 hours</td></tr>
+              <tr class="border-t border-white/10"><td class="px-5 py-3.5 font-semibold text-dusk">Estimated value per hour</td><td class="px-5 py-3.5 text-right">$35</td></tr>
+              <tr class="border-t border-white/10"><td class="px-5 py-3.5 font-semibold text-dusk">Monthly operating costs</td><td class="px-5 py-3.5 text-right">$2,000</td></tr>
+              <tr class="border-t border-white/10"><td class="px-5 py-3.5 font-semibold text-dusk">Initial implementation costs</td><td class="px-5 py-3.5 text-right">$15,000</td></tr>
+            </tbody>
+          </table>
+          <p class="border-t border-white/10 px-5 py-4 text-xs leading-relaxed text-dusk/55">Estimate engineering, licensing, inference, infrastructure, human review, training and maintenance. Include sensitivity scenarios if usage or adoption changes.</p>
+        </article>
+
+        <article class="rounded-3xl border border-white/10 bg-[#0b1626] p-5 md:p-6">
+          <h3 class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan">Illustrative productivity business case</h3>
+          <div class="mt-4 grid grid-cols-2 gap-3">
+            <div class="rounded-2xl border border-white/10 bg-[#07111f] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Potential monthly value</p>
+              <p class="mt-2 font-display text-3xl font-extrabold text-white">$7,000</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-[#07111f] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Monthly value less operating cost</p>
+              <p class="mt-2 font-display text-3xl font-extrabold text-white">$5,000</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-[#07111f] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">First-year estimated net value</p>
+              <p class="mt-2 font-display text-3xl font-extrabold text-white">$45,000</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-[#07111f] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan">Simple payback estimate</p>
+              <p class="mt-2 font-display text-3xl font-extrabold text-white">3 months</p>
+            </div>
+          </div>
+          <div class="mt-5 space-y-5">
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+                <span class="text-dusk/70">Potential yearly productivity value</span>
+                <span class="font-display font-bold text-white">$84k</span>
+              </div>
+              <div class="h-3 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={100} aria-valuemin={0} aria-valuemax={100} aria-label="Potential yearly productivity value">
+                <div class="gai-fin-bar is-value" style="width:100%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-3 text-sm">
+                <span class="text-dusk/70">Initial + annual operating costs</span>
+                <span class="font-display font-bold text-white">$39k</span>
+              </div>
+              <div class="h-3 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={46} aria-valuemin={0} aria-valuemax={100} aria-label="Initial and annual operating costs">
+                <div class="gai-fin-bar is-cost" style="width:46%"></div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-dusk/55">Assumes steady usage from month one; excludes other costs and ramp-up. Productivity value is not necessarily cash savings. Not a DigiWorks quote or guaranteed return.</p>
+        </article>
+      </div>
+
+      <p class="mt-6 max-w-3xl text-sm text-dusk/65">Measure before scaling. Test task quality, time spent, human correction and cost per successful outcome. Compare pilot results with the baseline before approving broader adoption.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Tangible outputs</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">What you receive from our generative AI consulting services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A useful engagement should leave your team with decision-ready artifacts, not just a presentation of AI possibilities. Deliverables depend on the agreed scope.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {deliverables.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-dusk/65">Use the recommendations to brief internal engineering teams, evaluate suppliers or scope a separate implementation with DigiWorks AI.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Business outcomes</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why invest in generative AI consulting?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Make technology decisions with a clearer understanding of value, risk and organizational constraints.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {outcomes.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Choose your service</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Consulting vs. development vs. integration</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Each service solves a different business need. Consulting establishes direction; development and integration turn approved requirements into software.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[760px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Factor</th>
+              <th class="px-5 py-4 font-display font-bold">AI consulting</th>
+              <th class="px-5 py-4 font-display font-bold">AI development</th>
+              <th class="px-5 py-4 font-display font-bold">AI integration</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Objective</td><td class="px-5 py-4">Decide what to build and why</td><td class="px-5 py-4">Build a custom AI product</td><td class="px-5 py-4">Add AI to existing software</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Starting point</td><td class="px-5 py-4">Opportunity or uncertainty</td><td class="px-5 py-4">Defined application requirements</td><td class="px-5 py-4">Existing system environment</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Core activities</td><td class="px-5 py-4">Assessment, strategy, planning</td><td class="px-5 py-4">Engineering, testing, deployment</td><td class="px-5 py-4">APIs, connectivity, workflows</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Main output</td><td class="px-5 py-4">Strategy and roadmap</td><td class="px-5 py-4">Working AI application</td><td class="px-5 py-4">Integrated AI functionality</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Best fit</td><td class="px-5 py-4">Evaluating AI investments</td><td class="px-5 py-4">Ready to build</td><td class="px-5 py-4">Extending existing systems</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Start with your current capabilities</p>
+        <h3 class="mt-3 font-display text-xl font-bold text-dusk sm:text-2xl">Discover your AI readiness.</h3>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-dusk/70">Not sure where to begin? Assess your current capabilities and identify the questions worth exploring in a strategy discussion. Explore readiness before committing to a build.</p>
+        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <p class="font-display text-lg font-bold text-dusk">Scope · feasibility · next steps</p>
+            <p class="mt-1 text-sm text-dusk/70">Start with the capabilities and systems you already have.</p>
+          </div>
+          <a class="btn-primary ml-auto shrink-0 self-end sm:self-center" href="/ai-readiness">Take the AI readiness assessment →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry advisory</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Generative AI consulting for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Match the opportunity to the operating environment. Industries differ in data sensitivity, approval requirements, customer expectations and available technology.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">A clear path forward</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our generative AI consulting process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Each stage produces an artifact that supports the next decision. We adapt the depth of discovery and assessment to the scope of the engagement.</p>
+      <ol class="gai-steps">
+        {steps.map((item) => (
+          <li>
+            <span>{item.n}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <strong>{item.out}</strong>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Phased implementation planning</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Move from AI strategy to a validated implementation plan</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A phased roadmap turns recommendations into practical steps. The example below shows how a three-month planning and validation sequence could be organized, with investment decisions at each checkpoint.</p>
+
+      <div class="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0b1626] p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Illustrative 90-day roadmap · 12 planning weeks</h3>
+          <span class="rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dusk/60">Example timeline</span>
+        </div>
+
+        <div class="mt-5 overflow-x-auto">
+          <div class="gai-roadmap min-w-[760px]">
+            <div class="gai-roadmap__head">
+              <div class="gai-roadmap__label-slot" aria-hidden="true"></div>
+              <div class="gai-roadmap__weeks">
+                {Array.from({ length: 12 }, (_, i) => (
+                  <span>W{i + 1}</span>
+                ))}
+              </div>
+            </div>
+            <div class="gai-roadmap__body">
+              {roadmapRows.map((row) => (
+                <div class="gai-roadmap__row">
+                  <p class="gai-roadmap__label">{row.label}</p>
+                  <div class="gai-roadmap__track" aria-hidden="true">
+                    {Array.from({ length: 12 }, () => <span class="gai-roadmap__cell"></span>)}
+                    <div
+                      class:list={['gai-roadmap__bar', row.tone === 'teal' ? 'is-teal' : 'is-blue']}
+                      style={`left: calc(((100% - 11 * 0.35rem) / 12) * ${row.start - 1} + 0.35rem * ${row.start - 1}); width: calc(((100% - 11 * 0.35rem) / 12) * ${row.span} + 0.35rem * ${row.span - 1})`}
+                    ></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 text-xs leading-relaxed text-dusk/50">*Pilot execution is separately scoped. The sequence and timing depend on data access, stakeholders and project requirements; not a guaranteed delivery schedule.</p>
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {roadmapPhases.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#2f6bff] text-sm font-bold text-white">{item.n}</span>
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            <p class="mt-3 text-sm font-semibold text-cyan">{item.gate}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Model-neutral advisory</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Evaluate the right generative AI technology</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Evaluate technology against your business requirements, not a preferred vendor. Candidate options include managed model APIs, existing enterprise tools and self-hosted models where the operational trade-offs are justified.</p>
+      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {stack.map((item) => (
+          <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+            <h3 class="font-display text-base font-bold text-dusk">{item.label}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/65">{item.tools}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-dusk/55">Technology names are evaluation candidates, not claims of partnership, certification or universal support.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="grid items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Risk &amp; accountability</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Plan for responsible generative AI adoption</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-dusk/70">Address risk before deployment by identifying sensitive data, foreseeable errors, misuse, accountability and human review requirements. The NIST AI Risk Management Framework and Generative AI Profile provide voluntary reference guidance for organizing these activities.</p>
+          <div class="mt-8 grid gap-4 sm:grid-cols-2">
+            {governance.map((item) => (
+              <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                <img src={item.icon} alt="" width="32" height="32" class="h-8 w-8" />
+                <h3 class="mt-3 font-display text-base font-bold text-dusk">{item.title}</h3>
+                <p class="mt-1 text-sm text-dusk/65">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p class="mt-6 text-xs text-dusk/50">Reference: NIST AI Risk Management Framework and Generative AI Profile. Advisory work does not establish legal compliance or replace qualified legal advice.</p>
+        </div>
+        <div class="overflow-hidden rounded-3xl border border-white/10 bg-[#0b1626] p-5 sm:p-6">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">NIST-inspired risk management concept</p>
+          <div class="gai-risk mt-5" role="img" aria-label="AI risk management framework with Govern, Map, Measure and Manage around a central hub">
+            <article class="gai-risk__node gai-risk__node--govern">
+              <h3>Govern</h3>
+              <p>Cross-cutting accountability</p>
+            </article>
+            <article class="gai-risk__node gai-risk__node--map">
+              <h3>Map</h3>
+              <p>Context &amp; risks</p>
+            </article>
+            <div class="gai-risk__hub">
+              <span>AI Risk</span>
+              <strong>Management</strong>
+            </div>
+            <article class="gai-risk__node gai-risk__node--measure">
+              <h3>Measure</h3>
+              <p>Evaluate risks</p>
+            </article>
+            <article class="gai-risk__node gai-risk__node--manage">
+              <h3>Manage</h3>
+              <p>Respond &amp; monitor</p>
+            </article>
+          </div>
+          <p class="mt-5 text-xs leading-relaxed text-white/45">Original conceptual diagram; not an official NIST graphic or certification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Organizational readiness</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Prepare your organization for successful AI adoption</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">An AI system is only useful if teams understand when to use it, who owns its outputs and how to handle errors. Consulting defines the operating model before rollout.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {adoption.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Your strategy &amp; engineering partner</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why choose DigiWorks AI?</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Our proposed consulting approach connects business decisions with practical engineering requirements. The aim is to provide a clear, usable implementation plan rather than a generic AI recommendation.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {why.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="mt-14 font-display text-2xl font-bold text-[#102033]">Generative AI consulting tailored to your business stage</h3>
+      <p class="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose a focused workshop, a detailed readiness and roadmap engagement, or ongoing decision support. Scope, timing and pricing are agreed after discovery.</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {engagements.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-[#526277]"><strong class="text-[#102033]">What affects consulting cost and timeline?</strong> The number of workflows, organization size, data availability, architecture complexity, governance needs and deliverable depth all affect scope. Request a tailored proposal instead of relying on a generic fixed price.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Explore complementary capabilities</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Related generative AI services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Move from strategic recommendations to the implementation capability that fits your approved scope.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {related.map((item) => (
+          <a class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 transition hover:border-cyan/40" href={item.href}>
+            <h3 class="font-display text-lg font-bold text-dusk">{item.title} →</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Generative AI consulting FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Answers to common questions about assessing readiness, prioritizing use cases and planning generative AI adoption.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Build your generative AI strategy with confidence.</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your objectives, existing technology and the AI opportunities you want to explore.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build your generative AI strategy with <span class="text-gradient">confidence.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your objectives, current systems and constraints. We can discuss viability, preparation needs and the next step.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What do you want to achieve? Tell us about goals, systems and AI opportunities…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Request a strategy consultation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai .gai-steps { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  .gai .gai-steps li { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.04); border-radius: 1.5rem; padding: 1.35rem 1.25rem; }
+  .gai .gai-steps span { display: grid; width: 2.6rem; height: 2.6rem; place-items: center; border-radius: 999px; background: #2f6bff; color: #fff; font-weight: 700; font-size: 0.85rem; }
+  .gai .gai-steps h3 { margin: 0.8rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-steps p { margin: 0.4rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.45; }
+  .gai .gai-steps strong { display: block; margin-top: 0.55rem; color: #69b4ff; font-size: 0.9rem; }
+  .gai .gai-bar {
+    min-width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #1d4ed8 0%, #69b4ff 100%);
+    transform-origin: left center;
+    animation: gai-bar-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .gai .gai-fin-bar {
+    display: block;
+    height: 100%;
+    min-height: 0.75rem;
+    border-radius: 999px;
+    transform-origin: left center;
+    animation: gai-bar-fill 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .gai .gai-fin-bar.is-value { background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 100%); }
+  .gai .gai-fin-bar.is-cost { background: linear-gradient(90deg, #64748b 0%, #94a3b8 100%); }
+  @keyframes gai-bar-fill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .gai .gai-roadmap__head,
+  .gai .gai-roadmap__row { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; }
+  .gai .gai-roadmap__weeks,
+  .gai .gai-roadmap__track { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; }
+  .gai .gai-roadmap__weeks span { text-align: center; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+  .gai .gai-roadmap__body { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 0.85rem; }
+  .gai .gai-roadmap__label { margin: 0; font-size: 0.86rem; font-weight: 600; line-height: 1.25; color: rgba(255,255,255,0.82); }
+  .gai .gai-roadmap__track { position: relative; min-height: 2.1rem; }
+  .gai .gai-roadmap__cell { display: block; height: 2.1rem; border-radius: 0.55rem; background: rgba(255,255,255,0.05); }
+  .gai .gai-roadmap__bar { position: absolute; top: 0; z-index: 1; height: 2.1rem; border-radius: 0.55rem; box-shadow: inset 0 1px 0 rgba(255,255,255,0.18); }
+  .gai .gai-roadmap__bar.is-blue { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+  .gai .gai-roadmap__bar.is-teal { background: linear-gradient(90deg, #0f766e, #14b8a6); }
+  .gai .gai-risk {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 0.85rem 0.75rem;
+    align-items: center;
+    justify-items: center;
+    min-height: 22rem;
+  }
+  .gai .gai-risk__node {
+    width: 100%;
+    max-width: 11.5rem;
+    border: 1px solid rgba(105, 180, 255, 0.35);
+    background: #10243a;
+    border-radius: 1rem;
+    padding: 0.95rem 1rem;
+    text-align: center;
+  }
+  .gai .gai-risk__node h3 { margin: 0; color: #fff; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .gai .gai-risk__node p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.62); font-size: 0.8rem; line-height: 1.35; }
+  .gai .gai-risk__node--govern { grid-column: 2; grid-row: 1; }
+  .gai .gai-risk__node--map { grid-column: 1; grid-row: 2; }
+  .gai .gai-risk__node--measure { grid-column: 3; grid-row: 2; }
+  .gai .gai-risk__node--manage { grid-column: 2; grid-row: 3; }
+  .gai .gai-risk__hub {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    place-content: center;
+    width: 8.5rem;
+    height: 8.5rem;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.55);
+    background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8 70%);
+    box-shadow: 0 0 0 8px rgba(47, 107, 255, 0.18);
+    text-align: center;
+    color: #fff;
+  }
+  .gai .gai-risk__hub span { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+  .gai .gai-risk__hub strong { display: block; margin-top: 0.2rem; font-size: 0.95rem; font-weight: 800; letter-spacing: 0.02em; }
+  @media (max-width: 640px) {
+    .gai .gai-risk { grid-template-columns: 1fr; grid-template-rows: auto; min-height: 0; }
+    .gai .gai-risk__node--govern,
+    .gai .gai-risk__node--map,
+    .gai .gai-risk__node--measure,
+    .gai .gai-risk__node--manage,
+    .gai .gai-risk__hub { grid-column: 1; grid-row: auto; max-width: none; }
+    .gai .gai-risk__hub { width: 7.5rem; height: 7.5rem; margin: 0.35rem auto; }
+  }
+  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  @media (min-width: 900px) {
+    .gai .gai-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .gai .gai-arch__flow--3 { grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); }
+    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
+    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .gai .gai-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+    .gai .gai-steps li:last-child:nth-child(7) { grid-column: 2; }
+  }
+</style>

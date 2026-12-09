@@ -48,7 +48,7 @@ export function checkServiceSlots(copy, label) {
   const push = (slot, actual, orig) => {
     if (!within(actual, orig)) fails.push(`${label} ${slot}: ${actual} vs orig ${orig}`);
   };
-  const customLanding = ['generative-ai-development', 'ai-chatbot-development'].includes(copy.slug);
+  const customLanding = ['generative-ai-development', 'ai-chatbot-development', 'ai-agent-development'].includes(copy.slug);
   if (!customLanding) {
     const heroN = wordCount(copy.hero);
     if (heroN < 19 || heroN > 24) fails.push(`${label} hero: ${heroN} not in 19–24`);

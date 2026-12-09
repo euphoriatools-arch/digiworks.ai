@@ -3,14 +3,14 @@ import type { ServicePageCopy } from './types';
 export const agentCopy: ServicePageCopy = {
   slug: 'ai-agent-development',
   name: 'AI Agent Development',
-  title: 'AI Agent Development Services for Business | DigiWorks AI',
+  title: 'AI Agent Development Services in USA | DigiWorks AI',
   description:
-    'AI agent development services: agents that call tools and complete work in your systems for US teams. Austin HQ. Book a free discovery session.',
+    'Build custom AI agents with DigiWorks AI to automate multi-step workflows, connect enterprise tools and complete business tasks with controlled autonomy.',
   h1: 'AI Agent Development Services',
   h1Lead: 'AI Agent',
   h1Gradient: 'Development Services',
   hero:
-    'AI agent development services: tool-using agents that finish tickets, records, and approvals for US teams from Austin offices today.',
+    'Build AI agents that coordinate tasks, use approved business tools and verify outcomes. DigiWorks AI designs custom agents for the workflows your team manages every day, from document processing to service operations. We plan permissions, human checkpoints and performance evaluation from discovery through deployment.',
   offeringsTitle: 'Our AI agent development services',
   offeringsTitleLead: 'Our AI agent',
   offeringsTitleGradient: 'development services',
@@ -58,34 +58,50 @@ export const agentCopy: ServicePageCopy = {
   ],
   faqs: [
     {
-      q: 'What is AI agent development vs a chatbot?',
-      a: 'AI agent development services build a system that takes steps: call tools, look up records, and finish a workflow in software you already run. A chatbot answers in a conversation and stops there. DigiWorks AI ships the agent as production software from Austin, usually in 8–20 weeks. You name the job, the APIs, and the exception queue in discovery. Chat-only products stay on AI chatbot development. Multi-agent fleets stay on Autonomous AI Agents. Company-wide we have 150+ production AI deployments; this page is the single tool-using agent.',
+      q: 'What are AI agent development services?',
+      a: 'AI agent development services cover designing, building, integrating, testing and deploying agents that use models and authorized tools to complete defined tasks. The scope can include task planning, state management, approval rules, tool integrations and operational monitoring.',
     },
     {
-      q: 'How can AI agents help an operations team?',
-      a: 'They take the repetitive path through tickets, records, and approvals so people handle exceptions. The value is completed work, not a longer chat transcript. DigiWorks AI wires the agent to tools you already run, with traces so you can see what it called. Typical delivery is 8–20 weeks after scope is agreed. If every step still needs a person, you do not have an agent yet—we will say that in discovery. Cost moves with tool count, permissions, and how many systems must write back.',
+      q: 'How do AI agents work in business applications?',
+      a: 'An agent interprets a goal, selects a permitted action, calls the relevant tool and checks the result. It continues only within configured limits, stopping or escalating when it cannot safely finish. The surrounding application enforces business rules and permissions.',
     },
     {
-      q: 'Do you build conversational agents and task agents?',
-      a: 'Yes. This page covers agents that talk and still take actions, and agents that run a job with little chat. Conversation-only products are scoped on AI chatbot development. When several agents must coordinate without colliding, that engagement is Autonomous AI Agents. DigiWorks AI will not hide a fleet inside a single-agent statement of work. Name the workflow and the tool owner before we set a date. Dedicated AI Pods ready in 2–3 weeks apply when that job is already named.',
+      q: 'What is the difference between an AI agent and an AI chatbot?',
+      a: 'A chatbot primarily supports conversations and answers. An agent primarily coordinates actions toward a task outcome. A conversational interface can also act as an agent when it has appropriately scoped tools and execution controls.',
     },
     {
-      q: 'Can agents connect to tools we already run?',
-      a: 'Yes. We connect to CRM, ERP, and internal APIs you already operate, with the access you grant. Closed IAM stops the work in discovery; we do not pretend a demo with fake tools is the same as production. Writes should be safe to retry so Friday failures do not duplicate records. After launch we watch stuck jobs. This is not a data-platform program or a department-wide automation rollout—those have their own URLs. Austin HQ, US teams, typical window 8–20 weeks.',
+      q: 'What is the difference between an AI agent and an AI copilot?',
+      a: 'A copilot helps a person perform work inside a workflow; an agent can independently coordinate defined task steps within its permissions. Either may use tools, but a copilot is typically user-directed while an agent is outcome-directed.',
     },
     {
-      q: 'What stack do you use?',
-      a: 'An LLM plus tools, retrieval, and your APIs—whatever fits the workflow you named. We do not lock AI agent development services to one vendor brand on this page. Application-path guards, when tools can dump stores, live on AI Application Security. NLP pipelines without an agent stay on NLP development. Generative drafts inside a tool without tool-calling stay on generative AI development. You keep the systems of record you already run. Named certifications are confirmed in scoping, not assumed here.',
+      q: 'What is the difference between single-agent and multi-agent systems?',
+      a: 'A single agent manages a defined set of tools and tasks. A multi-agent system distributes responsibilities across coordinated agents. We recommend starting with the simpler architecture unless evaluation demonstrates a need for specialization.',
     },
     {
-      q: 'Do you support the agent after launch?',
-      a: 'Yes. Production agents need traces, failure handling, and prompt or tool updates as live traffic changes. Support is scoped to this agent, not an unnamed department. A new tool is a change request. Unowned agents are how retries duplicate invoices. DigiWorks AI will name the operator before you ask for a go-live date. The first production period typically sits inside the 8–20 week delivery, then continues as the path changes. Book a free discovery session if the workflow is named.',
+      q: 'Can AI agents integrate with my existing business software?',
+      a: 'Yes, where suitable APIs or connectors and authorized access exist. We assess system capabilities, data boundaries, authentication, supported operations and error handling before committing to an integration.',
+    },
+    {
+      q: 'How do you control AI agent actions and protect sensitive data?',
+      a: 'Use scoped credentials, application-enforced authorization, validation, data minimization, execution budgets and human approval for restricted actions. Testing includes denied actions and adversarial inputs. Controls are tailored to the workflow and its risk.',
+    },
+    {
+      q: 'How much does custom AI agent development cost?',
+      a: 'Cost depends on task scope, number of connected tools, data preparation, approvals, testing, infrastructure and support. We assess these requirements before proposing an estimate; a focused pilot can validate assumptions before a larger build.',
+    },
+    {
+      q: 'How long does it take to develop an AI agent?',
+      a: 'The timeline depends on workflow complexity, system access, integration readiness, review requirements and acceptance criteria. We propose milestones after discovery and confirm the scope before agreeing to a production release.',
+    },
+    {
+      q: 'Do you provide AI agent deployment, monitoring and ongoing support?',
+      a: 'A production engagement can include staged deployment, execution traces, alerts, version testing and an agreed support plan. Ongoing responsibilities, service levels and optimization scope should be confirmed in the project agreement.',
     },
   ],
   relatedServices: [
     { href: '/services/autonomous-ai-agents', label: 'Autonomous AI Agents' },
     { href: '/services/ai-chatbot-development', label: 'AI Chatbot Development' },
-    { href: '/services/natural-language-processing', label: 'Natural Language Processing' },
+    { href: '/services/llm-application-development', label: 'LLM Application Development' },
   ],
   relatedSolutions: [
     { href: '/solutions/conversational-ai', label: 'Conversational AI' },
@@ -98,8 +114,7 @@ export const agentCopy: ServicePageCopy = {
     { href: '/industries/ai-for-logistics-and-supply-chain', label: 'AI for Logistics & Supply Chain' },
   ],
   bodyLinks: [
-    { phrase: 'chat-only work is AI chatbot development', href: '/services/ai-chatbot-development' },
-    { phrase: 'Multi-step fleets are Autonomous AI Agents instead', href: '/services/autonomous-ai-agents' },
-    { phrase: 'see AI Application Security for tool guards', href: '/services/ai-security' },
+    { phrase: 'Autonomous AI Agents', href: '/services/autonomous-ai-agents' },
+    { phrase: 'AI Automation', href: '/solutions/ai-automation' },
   ],
 };

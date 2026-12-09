@@ -1,0 +1,846 @@
+---
+import Header from './Header.astro';
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+const faqs = [
+  { q: 'What are LLM application development services?', a: 'LLM application development services build software around large language models. They can include product discovery, interface and backend engineering, model selection, prompt design, retrieval, evaluation, deployment and ongoing optimization. The exact scope depends on your application and business requirements.' },
+  { q: 'How does an LLM-powered application work?', a: 'A user submits an input through the application interface. The backend checks identity and business rules, assembles task instructions and relevant context, then calls a model. The software validates the result and displays or stores it only as permitted.' },
+  { q: 'What is the difference between LLM development and generative AI development?', a: 'LLM application development focuses on language-model software, including extraction, summarization and text generation. Generative AI development is broader and can include image, audio, video and multimodal models. Both can share engineering methods.' },
+  { q: 'Can you build a custom application using OpenAI, Claude or Gemini?', a: 'Yes, where the selected provider and model meet project needs. Model choice should be based on task evaluation, context limits, privacy, deployment constraints, licensing and operating costs, rather than brand preference alone.' },
+  { q: 'Do I need to train or fine-tune a large language model?', a: 'Usually not as a starting point. Many applications use an existing model with carefully designed prompts and appropriate retrieval. Fine-tuning is worth evaluating when a specific behavior remains inadequate and suitable permitted training data is available.' },
+  { q: 'Can an LLM application use my company’s private data?', a: 'It can use authorized business information if data access, permissions, retention and provider terms are appropriate. Retrieval or direct context can supply relevant information without changing model weights. The deployment must be designed for the sensitivity of the data.' },
+  { q: 'How do you evaluate the accuracy and reliability of LLM applications?', a: 'Use representative tasks, expected outputs, scoring rubrics and human review to measure correctness. Also test schema validity, access controls, refusals, latency, failures and cost. Regression checks help determine whether changes are safe to release.' },
+  { q: 'How much does LLM application development cost?', a: 'Costs depend on the product scope, interface, integrations, data preparation, model usage, hosting and evaluation requirements. A scoped proof of concept usually requires less effort than a full multi-tenant product. Request an estimate after discovery.' },
+  { q: 'How long does it take to build an LLM-powered application?', a: 'A focused prototype is generally quicker than a production application with security, integration and monitoring requirements. Timeline depends on available data, decisions, team capacity and acceptance criteria. Agree on milestones after evaluating scope.' },
+  { q: 'Do you provide LLM deployment, monitoring and ongoing optimization?', a: 'Deployment and ongoing support can be included in the engagement scope. Typical activities include monitoring model quality, latency, usage costs and failures, testing updates, and maintaining application infrastructure and prompts.' },
+];
+const values = [
+  { icon: '/llm-application-development/icons/llm-layers-icon.svg', title: 'Full-stack product engineering', text: 'Interfaces, APIs and business logic.' },
+  { icon: '/llm-application-development/icons/llm-sliders-icon.svg', title: 'Model flexibility', text: 'Select models by task and constraints.' },
+  { icon: '/llm-application-development/icons/llm-gauge-icon.svg', title: 'Evaluation-driven quality', text: 'Measure outcomes before release.' },
+  { icon: '/llm-application-development/icons/llm-chart-icon.svg', title: 'Cost-aware deployment', text: 'Track latency, usage and reliability.' },
+];
+const services = [
+  { icon: '/llm-application-development/icons/llm-app-icon.svg', title: 'Custom LLM Application Development', text: 'Build web applications and internal tools around language-model capabilities. Define user roles, input workflows, validated responses and application-specific business rules.', tags: 'Web · internal tools' },
+  { icon: '/llm-application-development/icons/llm-cloud-icon.svg', title: 'LLM-Powered SaaS Development', text: 'Create AI-native software products with authentication, tenant boundaries, account management, usage metering and a maintainable product architecture.', tags: 'SaaS · multi-tenant' },
+  { icon: '/llm-application-development/icons/llm-brain-icon.svg', title: 'LLM Selection & Architecture Design', text: 'Compare candidate models using real task examples, deployment constraints, licensing, latency and cost. Choose the smallest architecture that meets the requirements.', tags: 'Models · architecture' },
+  { icon: '/llm-application-development/icons/llm-code-icon.svg', title: 'Prompt Engineering & Structured Outputs', text: 'Design reusable instructions and context assembly, with version control and output schemas. Validate generated fields before downstream systems consume them.', tags: 'Prompts · schemas' },
+  { icon: '/llm-application-development/icons/llm-sliders-icon.svg', title: 'LLM Customization & Fine-Tuning', text: 'Assess whether model adaptation improves specialized behavior. Prepare permitted training examples, holdout evaluations and regression checks before release.', tags: 'Fine-tuning · eval' },
+  { icon: '/llm-application-development/icons/llm-search-icon.svg', title: 'Knowledge-Grounded LLM Applications', text: 'Connect applications to authorized source material through retrieval when business facts must remain current. Keep source attribution and permission checks visible.', tags: 'RAG · grounding', href: '/services/rag-development-services' },
+  { icon: '/llm-application-development/icons/llm-check-icon.svg', title: 'LLM Testing & Evaluation', text: 'Create representative test sets, task-specific scoring rubrics, human review and regression suites. Agree on acceptance thresholds before expanding usage.', tags: 'QA · rubrics' },
+  { icon: '/llm-application-development/icons/llm-settings-icon.svg', title: 'LLM Deployment & LLMOps', text: 'Configure production infrastructure, version management, logging and monitoring. Track model usage and investigate failures to support ongoing improvement.', tags: 'Ops · monitoring' },
+];
+const types = [
+  { icon: '/llm-application-development/icons/llm-file-icon.svg', title: 'Document intelligence applications', text: 'Extract fields, classify documents and produce summaries for reviewers. Show supporting source passages and flag missing information instead of inventing values.' },
+  { icon: '/llm-application-development/icons/llm-cloud-icon.svg', title: 'AI-native SaaS products', text: 'Build a new software product with language features at its core, including user onboarding, account boundaries, plan limits and usage analytics.' },
+  { icon: '/llm-application-development/icons/llm-search-icon.svg', title: 'Enterprise research applications', text: 'Help analysts organize information, compare approved sources and synthesize findings. Keep citations and evidence accessible for verification.' },
+  { icon: '/llm-application-development/icons/llm-pen-icon.svg', title: 'Content and writing applications', text: 'Generate briefs, revise copy and review drafts against brand or editorial guidelines. Preserve the ability to edit, approve or reject content.' },
+  { icon: '/llm-application-development/icons/llm-code-icon.svg', title: 'AI software engineering tools', text: 'Support code explanation, documentation and developer workflows with repository-scoped access, review steps and appropriate security controls.' },
+  { icon: '/llm-application-development/icons/llm-chart-icon.svg', title: 'Business analysis applications', text: 'Turn verified reports into narrative summaries and structured findings. Keep calculations in deterministic software where precision is required.' },
+];
+const criteria = [
+  { label: 'Task performance', text: 'Correctness on representative inputs and difficult edge cases.' },
+  { label: 'Context and output format', text: 'Required input lengths, response schemas and multimodal needs.' },
+  { label: 'Latency and throughput', text: 'Response-time targets, concurrency and peak request volume.' },
+  { label: 'Cost and licensing', text: 'Inference charges, infrastructure, commercial rights and support.' },
+  { label: 'Privacy and maintainability', text: 'Retention terms, deployment boundaries, version lifecycle and fallback options.' },
+];
+const usecases = [
+  { title: 'Contract review assistance', text: 'Extract clauses with source references; flag unclear terms for a qualified reviewer.' },
+  { title: 'Intelligent document processing', text: 'Map unstructured documents to validated fields and exception queues.' },
+  { title: 'Enterprise research', text: 'Summarize approved materials and retain evidence for verification.' },
+  { title: 'Marketing content', text: 'Draft brand-aligned content for editorial review and approval.' },
+  { title: 'Software documentation', text: 'Create documentation drafts from permitted code and specifications.' },
+  { title: 'Business reporting', text: 'Generate narrative explanations from verified metrics.' },
+  { title: 'New SaaS features', text: 'Build language-based product functionality with usage controls.' },
+  { title: 'Compliance documentation', text: 'Organize policy evidence for professional review.' },
+];
+const benefits = [
+  { icon: '/llm-application-development/icons/llm-clock-icon.svg', title: 'Faster task completion', text: 'Measure time per completed task and document turnaround.' },
+  { icon: '/llm-application-development/icons/llm-check-icon.svg', title: 'Better output consistency', text: 'Track extraction accuracy, corrections and reviewer acceptance.' },
+  { icon: '/llm-application-development/icons/llm-spark-icon.svg', title: 'New product capabilities', text: 'Measure feature adoption, active use and successful outcomes.' },
+  { icon: '/llm-application-development/icons/llm-chart-icon.svg', title: 'Controlled operating cost', text: 'Track cost per successful task and model switching effort.' },
+];
+const industries = [
+  { icon: '/llm-application-development/icons/llm-pen-icon.svg', title: 'Marketing & advertising', text: 'Content briefs, campaign analysis and brand-aligned writing tools.' },
+  { icon: '/llm-application-development/icons/llm-app-icon.svg', title: 'E-commerce & retail', text: 'Catalog enrichment, review summaries and product content workflows.' },
+  { icon: '/llm-application-development/icons/llm-lock-icon.svg', title: 'Healthcare & wellness', text: 'Administrative document extraction and drafting with privacy controls and professional oversight.' },
+  { icon: '/llm-application-development/icons/llm-link-icon.svg', title: 'Logistics & supply chain', text: 'Freight document extraction, delivery exception summaries and supplier reports.' },
+  { icon: '/llm-application-development/icons/llm-shield-icon.svg', title: 'Fintech & financial services', text: 'Financial document analysis and compliance evidence organization for authorized reviewers.' },
+  { icon: '/llm-application-development/icons/llm-settings-icon.svg', title: 'Automotive', text: 'Warranty document extraction, technical manual analysis and service report generation.' },
+];
+const steps = [
+  { n: '01', title: 'Product discovery & feasibility', text: 'Define target users, task boundaries, workflow inputs, expected outputs and baseline measures.', out: 'Product requirements and feasibility report' },
+  { n: '02', title: 'Model selection & architecture planning', text: 'Compare candidate models, hosting, data access and application constraints using representative tasks.', out: 'Architecture and evaluation plan' },
+  { n: '03', title: 'UI/UX design & prototyping', text: 'Map user journeys, source views, generated-output review and error recovery.', out: 'Application design and prototype' },
+  { n: '04', title: 'LLM application engineering', text: 'Implement interface, backend, prompts, APIs and retrieval only where needed.', out: 'Functional application' },
+  { n: '05', title: 'Evaluation, testing & security', text: 'Test functionality, task quality, data isolation, output handling, costs and latency.', out: 'Release-readiness report' },
+  { n: '06', title: 'Production deployment', text: 'Configure infrastructure, authentication, monitoring, version controls and rollback.', out: 'Production application and runbook' },
+  { n: '07', title: 'LLMOps & continuous improvement', text: 'Track usage, failures and feedback; review model and prompt changes against agreed tests.', out: 'Maintenance and optimization plan' },
+];
+const L = '/llm-application-development/logos';
+const stack = [
+  {
+    label: 'Foundation models / providers',
+    tools: [
+      { name: 'OpenAI', icon: `${L}/openai-logo.svg` },
+      { name: 'Anthropic', icon: `${L}/anthropic-logo.svg` },
+      { name: 'Google Gemini', icon: `${L}/google-gemini-logo.svg` },
+      { name: 'Meta', icon: `${L}/meta-logo.svg` },
+    ],
+  },
+  {
+    label: 'Frameworks and model development',
+    tools: [
+      { name: 'Hugging Face', icon: `${L}/huggingface-logo.svg` },
+      { name: 'PyTorch', icon: `${L}/pytorch-logo.svg` },
+      { name: 'LangChain', icon: `${L}/langchain-logo.svg` },
+      { name: 'Python', icon: `${L}/python-logo.svg` },
+    ],
+  },
+  {
+    label: 'Application and infrastructure',
+    tools: [
+      { name: 'React', icon: `${L}/react-logo.svg` },
+      { name: 'Next.js', icon: `${L}/nextjs-logo.svg` },
+      { name: 'FastAPI', icon: `${L}/fastapi-logo.svg` },
+      { name: 'Node.js', icon: `${L}/nodejs-logo.svg` },
+      { name: 'PostgreSQL', icon: `${L}/postgresql-logo.svg` },
+    ],
+  },
+  {
+    label: 'Cloud and operations',
+    tools: [
+      { name: 'Google Cloud', icon: `${L}/google-cloud-logo.svg` },
+      { name: 'Docker', icon: `${L}/docker-logo.svg` },
+      { name: 'Kubernetes', icon: `${L}/kubernetes-logo.svg` },
+      { name: 'MLflow', icon: `${L}/mlflow-logo.svg` },
+      { name: 'OpenTelemetry', icon: `${L}/opentelemetry-logo.svg` },
+    ],
+  },
+];
+const moreTech = 'Mistral, Llama, Claude, PEFT, LlamaIndex, Semantic Kernel, vLLM, Hugging Face TGI, Pinecone, Qdrant, Weaviate, pgvector, Vue.js, .NET, AWS Bedrock, Microsoft Azure AI, Vertex AI, RAGAS, DeepEval, Promptfoo and Langfuse.';
+const security = [
+  { icon: '/llm-application-development/icons/llm-lock-icon.svg', title: 'Data privacy & encryption', text: 'Define permitted data flows, retention requirements and encryption controls.' },
+  { icon: '/llm-application-development/icons/llm-users-icon.svg', title: 'Tenant isolation & access control', text: 'Authenticate users and enforce organization-level permissions on data retrieval and generated output.' },
+  { icon: '/llm-application-development/icons/llm-shield-icon.svg', title: 'Prompt injection mitigation', text: 'Treat retrieved documents and user content as untrusted input. Limit tools and validate requests.' },
+  { icon: '/llm-application-development/icons/llm-check-icon.svg', title: 'Structured output validation', text: 'Validate schema, permitted values and domain rules. Reject incomplete results or route for review.' },
+  { icon: '/llm-application-development/icons/llm-settings-icon.svg', title: 'Secure APIs & secrets', text: 'Keep credentials server-side, scope service permissions and rotate secrets.' },
+  { icon: '/llm-application-development/icons/llm-users-icon.svg', title: 'Human review & approval', text: 'Require approval for consequential outputs, data changes or decisions.' },
+  { icon: '/llm-application-development/icons/llm-file-icon.svg', title: 'Audit trails & retention', text: 'Record appropriate events and version information without unnecessarily storing sensitive payloads.' },
+  { icon: '/llm-application-development/icons/llm-gauge-icon.svg', title: 'Usage limits & rate controls', text: 'Apply per-user quotas, request limits and monitoring to manage abuse and spend.' },
+];
+const release = [
+  { metric: 'Task accuracy', tells: 'Expected answer / field match' },
+  { metric: 'Schema validity', tells: 'Conformance to supported format' },
+  { metric: 'Groundedness', tells: 'Evidence supports claims' },
+  { metric: 'Instruction adherence', tells: 'Task requirements satisfied' },
+  { metric: 'Reviewer acceptance', tells: 'Usable without correction' },
+  { metric: 'Regression tests', tells: 'No unacceptable degradation' },
+  { metric: 'Security tests', tells: 'Access boundaries enforced' },
+  { metric: 'P95 latency', tells: 'Within agreed threshold' },
+  { metric: 'Cost per success', tells: 'Within agreed budget' },
+];
+const why = [
+  { icon: '/llm-application-development/icons/llm-layers-icon.svg', title: 'Full-stack product engineering', text: 'Design interfaces, APIs, application logic and model connectivity together.' },
+  { icon: '/llm-application-development/icons/llm-sliders-icon.svg', title: 'Model-flexible architecture', text: 'Evaluate suitable model options rather than defaulting to one provider.' },
+  { icon: '/llm-application-development/icons/llm-gauge-icon.svg', title: 'Evaluation-driven development', text: 'Agree on task tests and release criteria early in the project.' },
+  { icon: '/llm-application-development/icons/llm-shield-icon.svg', title: 'Security by design', text: 'Plan permissions, privacy and output safeguards throughout the build.' },
+  { icon: '/llm-application-development/icons/llm-chart-icon.svg', title: 'Performance and cost awareness', text: 'Track latency, token use and cost per successful task.' },
+  { icon: '/llm-application-development/icons/llm-rocket-icon.svg', title: 'Maintainable AI software', text: 'Plan for version updates, monitoring and long-term product evolution.' },
+];
+const engagements = [
+  { icon: '/llm-application-development/icons/llm-target-icon.svg', title: 'Proof of concept', text: 'Validate one focused capability with representative test data and a limited prototype.' },
+  { icon: '/llm-application-development/icons/llm-spark-icon.svg', title: 'AI product MVP', text: 'Build core features, interface and backend for an initial user pilot.' },
+  { icon: '/llm-application-development/icons/llm-rocket-icon.svg', title: 'Production application', text: 'Engineer, secure, deploy and monitor a complete product within the agreed scope.' },
+];
+const related = [
+  { icon: '/llm-application-development/icons/llm-layers-icon.svg', title: 'Generative AI Development Services', text: 'End-to-end engineering across generative AI use cases and model modalities. Explore the primary service overview.', href: '/services/generative-ai-development' },
+  { icon: '/llm-application-development/icons/llm-search-icon.svg', title: 'RAG Development Services', text: 'Build retrieval infrastructure, permission-aware search and knowledge-grounded responses.', href: '/services/rag-development-services' },
+  { icon: '/llm-application-development/icons/llm-link-icon.svg', title: 'Generative AI Integration', text: 'Embed model capabilities into applications and workflows you already operate.', href: '/services/generative-ai-integration' },
+  { icon: '/llm-application-development/icons/llm-message-icon.svg', title: 'AI Chatbot Development', text: 'Build conversational interfaces with knowledge grounding, scoped actions and escalation.', href: '/services/ai-chatbot-development' },
+  { icon: '/llm-application-development/icons/llm-brief-icon.svg', title: 'Generative AI Consulting', text: 'Assess business opportunities, AI readiness, feasibility and implementation strategy.', href: '/services/generative-ai-consulting' },
+  { icon: '/llm-application-development/icons/llm-spark-icon.svg', title: 'AI Agent Development', text: 'Design goal-directed systems with bounded multi-step tool use and approvals.', href: '/services/ai-agent-development' },
+];
+---
+<div class="gai noise relative min-h-screen overflow-x-clip">
+<Header />
+<main id="main">
+  <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+    <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
+      <div>
+        <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+          <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+          <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+          <span>LLM Application Development</span>
+        </nav>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Custom language model software · US businesses</p>
+        <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl">LLM Application Development Services</h1>
+        <p class="mt-3 max-w-xl font-display text-xl font-semibold leading-snug text-white/90 sm:text-2xl">Powerful language models. Practical software.</p>
+        <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Build an AI-native product that does more than generate text. DigiWorks AI designs custom LLM applications around your users, business logic and data — from document intelligence and SaaS products to structured outputs, evaluation and production deployment.</p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your LLM application</a>
+          <a class="text-sm font-semibold text-cyan" href="#services">Explore LLM solutions ↓</a>
+        </div>
+        <p class="mt-6 text-xs text-white/45">Select the right model · Control operating costs · Keep human review in the loop</p>
+      </div>
+      <div class="relative overflow-hidden rounded-3xl border border-white/10 bg-ink">
+        <img class="h-auto w-full object-cover" src="/llm-application-development/hero.webp" width="1920" height="1080" alt="Software engineer reviewing a document intelligence LLM application" />
+        <div class="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6">
+          <div class="rounded-2xl border border-white/15 bg-[#0b1626]/95 p-4 shadow-[0_16px_40px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-5">
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan">Illustrative product preview</p>
+            <p class="mt-1 font-display text-base font-bold text-white sm:text-lg">Document intelligence workspace</p>
+            <dl class="mt-3 space-y-2 text-sm">
+              <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+                <dt class="text-white/55">Source</dt>
+                <dd class="font-medium text-white">Service agreement.pdf</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+                <dt class="text-white/55">Extraction</dt>
+                <dd class="font-medium text-[#5eead4]">Schema valid</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 border-t border-white/10 pt-2">
+                <dt class="text-white/55">Review status</dt>
+                <dd class="font-medium text-white">Awaiting approval</dd>
+              </div>
+            </dl>
+            <a class="mt-4 inline-flex text-sm font-semibold text-cyan" href="#inquiry">Review output →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map((item) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <img src={item.icon} alt="" width="40" height="40" class="h-10 w-10" />
+          <h2 class="mt-4 font-display text-base font-bold text-white">{item.title}</h2>
+          <p class="mt-2 text-sm text-white/65">{item.text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Understand the approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is LLM application development?</h2>
+        <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">LLM application development is the process of building software that uses large language models to understand, generate, transform or extract information from language-based inputs. It combines model inference with an application interface, backend services, prompts, data access, business rules and quality checks.</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Rather than training a foundation model from scratch, many businesses use an existing model and adapt the application around a specific task. Retrieval, fine-tuning or a private deployment can be added when the requirements justify them.</p>
+        <ul class="mt-6 space-y-4 text-sm text-[#526277]">
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/llm-application-development/icons/llm-app-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">A complete product</strong> — A usable interface, accounts, business logic and workflows.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/llm-application-development/icons/llm-search-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">Context that fits the task</strong> — Approved source material, input constraints and retrieval when needed.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src="/llm-application-development/icons/llm-check-icon.svg" alt="" width="28" height="28" class="h-7 w-7" /></span>
+            <span class="pt-1.5"><strong class="text-[#102033]">A measurable release</strong> — Application tests, task evaluations and controlled deployment.</span>
+          </li>
+        </ul>
+      </div>
+      <div class="overflow-hidden rounded-3xl">
+        <img class="h-auto w-full object-cover" src="/llm-application-development/team.webp" width="1920" height="1080" alt="Product team collaborating on an LLM application build" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">What we build</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end LLM application development services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">From an initial prototype to a production software product, combine the engineering capabilities that fit your project.</p>
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {services.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            {item.href ? <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>{item.tags} →</a> : <p class="mt-4 text-sm font-semibold text-[#1d4ed8]">{item.tags}</p>}
+          </article>
+        ))}
+      </div>
+      <div class="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5 sm:flex-row sm:items-center">
+        <p class="font-display text-lg font-bold text-[#102033]">Start with representative inputs and a clear success standard.</p>
+        <a class="btn-primary" href="#inquiry">Talk to us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technical architecture</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How an LLM-powered application works</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A complete application separates the user experience, application logic, language model calls and validation. Optional retrieval or tool access is constrained by the task.</p>
+
+      <div class="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0b1120]">
+        <img class="h-auto w-full object-contain" src="/llm-application-development/architecture.webp" width="1920" height="1080" alt="LLM application architecture showing user interface, backend, orchestration, model inference, validation, approved data, scoped tools, application output and LLMOps" />
+      </div>
+
+      <div class="mt-8 grid gap-5 md:grid-cols-2">
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <h3 class="font-display text-lg font-bold text-dusk">Application layer owns business rules</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Authenticate users, check permissions, validate inputs and persist approved results. The model should not become the system of record.</p>
+        </article>
+        <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <h3 class="font-display text-lg font-bold text-dusk">Model layer handles language tasks</h3>
+          <p class="mt-3 text-sm leading-relaxed text-dusk/70">Compose instructions and context, choose an appropriate model, interpret outputs and route uncertain or failed results to review.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Custom software products</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Types of LLM applications we develop</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose a product architecture around the job your users need to complete, rather than forcing every workflow into a chat interface.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {types.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-8 text-sm text-[#526277]">Not just a chatbot. LLM products can use forms, document viewers, dashboards and batch jobs. Explore our <a class="font-semibold text-[#1d4ed8]" href="/services/ai-chatbot-development">AI Chatbot Development</a> service when conversation is the primary interface.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Model strategy</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Choose the right large language model for your application</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">We evaluate candidate models against representative product tasks. Benchmark quality, reliability and the total cost of delivery before choosing a provider.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[640px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Selection criterion</th>
+              <th class="px-5 py-4 font-display font-bold">What we assess</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            {criteria.map((item) => (
+              <tr class="border-t border-white/10">
+                <td class="px-5 py-4 font-semibold text-dusk">{item.label}</td>
+                <td class="px-5 py-4">{item.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-10 font-display text-xl font-bold text-dusk">Managed APIs vs. self-hosted models</h3>
+      <div class="mt-5 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[720px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Factor</th>
+              <th class="px-5 py-4 font-display font-bold">Managed model APIs</th>
+              <th class="px-5 py-4 font-display font-bold">Self-hosted models</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Initial setup</td><td class="px-5 py-4">Typically less infrastructure to operate</td><td class="px-5 py-4">Requires serving infrastructure and expertise</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Control</td><td class="px-5 py-4">Provider-supported options</td><td class="px-5 py-4">Greater configuration flexibility</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Data handling</td><td class="px-5 py-4">Depends on provider terms and settings</td><td class="px-5 py-4">Direct infrastructure control; safeguards still needed</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Operating cost</td><td class="px-5 py-4">Usually consumption-based</td><td class="px-5 py-4">Compute, utilization, maintenance and staffing</td></tr>
+            <tr class="border-t border-white/10"><td class="px-5 py-4 font-semibold text-dusk">Best fit</td><td class="px-5 py-4">Fast product validation and managed inference</td><td class="px-5 py-4">Specific privacy, control or deployment needs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm text-dusk/60">Hybrid options can be evaluated. Neither architecture is inherently more secure or less expensive.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Response engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Engineer reliable LLM application responses</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Good prompting is an engineering discipline: define the task, supply relevant context, constrain outputs and handle failure paths.</p>
+      <div class="mt-10 grid gap-6 lg:grid-cols-2">
+        <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+          <h3 class="font-display text-xl font-bold text-[#102033]">Prompt and context management</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#526277]">Separate system instructions, trusted reference data and user-provided input. Version templates, choose context by task and test changes against a stable evaluation set.</p>
+        </article>
+        <article class="overflow-hidden rounded-3xl border p-5" style="background:#0b1626;border-color:rgba(255,255,255,0.12)">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em]" style="color:#5eead4">Illustrative structured output</p>
+          <pre class="mt-4 overflow-x-auto rounded-2xl p-4 text-xs leading-relaxed" style="background:#07111f;color:#9fd4ff">{`{
+  "duration_months": 12,
+  "payment_terms": "Net 30",
+  "review_required": true,
+  "source_section": "02"
+}`}</pre>
+          <p class="mt-3 text-xs" style="color:rgba(255,255,255,0.5)">A valid schema does not guarantee factual correctness. Handle refusals, incomplete results and validation failures.</p>
+        </article>
+      </div>
+      <h3 class="mt-12 font-display text-2xl font-bold text-[#102033]">Prompt engineering vs. RAG vs. LLM fine-tuning</h3>
+      <div class="mt-6 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+        <table class="min-w-[720px] w-full text-left text-sm">
+          <thead class="bg-[#f4f7fb] text-[#102033]">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Factor</th>
+              <th class="px-5 py-4 font-display font-bold">Prompt engineering</th>
+              <th class="px-5 py-4 font-display font-bold">RAG</th>
+              <th class="px-5 py-4 font-display font-bold">Fine-tuning</th>
+            </tr>
+          </thead>
+          <tbody class="text-[#526277]">
+            <tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">Primary purpose</td><td class="px-5 py-4">Guide task behavior</td><td class="px-5 py-4">Supply relevant external knowledge</td><td class="px-5 py-4">Adapt model behavior</td></tr>
+            <tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">Model weights</td><td class="px-5 py-4">Unchanged</td><td class="px-5 py-4">Unchanged</td><td class="px-5 py-4">Updated or adapted</td></tr>
+            <tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">Best for</td><td class="px-5 py-4">Defined generation tasks</td><td class="px-5 py-4">Current business facts and evidence</td><td class="px-5 py-4">Specialized repeatable patterns</td></tr>
+            <tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">Implementation</td><td class="px-5 py-4">Instructions, examples, tests</td><td class="px-5 py-4">Indexing, retrieval and evaluation</td><td class="px-5 py-4">Permitted dataset and training evaluation</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-6 text-sm text-[#526277]">Start with a baseline. Add retrieval-augmented generation for knowledge needs or fine-tuning only when evaluation supports the investment.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Practical applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How businesses use LLM-powered applications</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Make each workflow concrete by defining the input, output and review requirement. These examples describe potential applications, not completed projects.</p>
+      <div class="mt-8 overflow-x-auto rounded-3xl border border-white/10 bg-white/[0.04]">
+        <table class="min-w-[640px] w-full text-left text-sm">
+          <thead class="bg-white/[0.05] text-dusk">
+            <tr>
+              <th class="px-5 py-4 font-display font-bold">Use case</th>
+              <th class="px-5 py-4 font-display font-bold">Application behavior</th>
+            </tr>
+          </thead>
+          <tbody class="text-dusk/70">
+            {usecases.map((item) => (
+              <tr class="border-t border-white/10">
+                <td class="px-5 py-4 font-semibold text-dusk">{item.title}</td>
+                <td class="px-5 py-4">{item.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h3 class="mt-12 font-display text-2xl font-bold text-dusk">Why invest in custom LLM application development?</h3>
+      <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {benefits.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Ready to build?</p>
+        <h2 class="mt-3 font-display text-xl font-bold text-dusk sm:text-2xl">Validate your LLM product idea before you scale.</h2>
+        <p class="mt-3 max-w-3xl text-sm leading-relaxed text-dusk/70">Discuss your target users, data and success criteria. Identify the simplest credible path from concept to a testable application.</p>
+        <div class="mt-6 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.06] p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="min-w-0 flex-1">
+            <p class="font-display text-lg font-bold text-dusk">Scope · feasibility · next steps</p>
+            <p class="mt-1 text-sm text-dusk/70">Start with one focused capability and representative test data.</p>
+          </div>
+          <a class="btn-primary ml-auto shrink-0 self-end sm:self-center" href="#inquiry">Request an application assessment →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">LLM application development for US industries</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Adapt language-powered software to industry-specific data, workflows and review requirements.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {industries.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
+              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="process">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Development process</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our LLM application development process</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Move from a product hypothesis to a supported application with explicit decision points, deliverables and acceptance criteria.</p>
+      <ol class="gai-steps">
+        {steps.map((item) => (
+          <li>
+            <span>{item.n}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text} <span class="gai-steps__sep">/</span> <strong>Deliverable: {item.out}</strong></p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="technology">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology ecosystem</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Technologies behind our LLM application development</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Select the tools that fit your application requirements, deployment environment and engineering constraints. The stack is evaluated for each project.</p>
+      <div class="gai-stack mt-10">
+        {stack.map((group) => (
+          <div class="gai-stack__row">
+            <p class="gai-stack__label">{group.label}</p>
+            <div class="gai-stack__tools">
+              {group.tools.map((tool) => (
+                <span class="gai-stack__chip">
+                  <img src={tool.icon} alt="" width="28" height="28" />
+                  <span>{tool.name}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <article class="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
+        <h3 class="font-display text-base font-bold text-dusk">Additional candidate technologies</h3>
+        <p class="mt-3 text-sm leading-relaxed text-dusk/70">{moreTech}</p>
+      </article>
+      <p class="mt-6 text-sm text-dusk/55">Brand marks identify vendors, not product-specific badges. Technology names are options for evaluation, not verified partnerships, certifications or universal support.</p>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Responsible engineering</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Secure LLM applications designed for enterprise use</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Protect sensitive information at the application boundary and make failure behavior explicit. The model is not a substitute for access controls or business validation.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {security.map((item) => (
+          <article class="rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="evaluation">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Evaluation-driven development</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Build LLM applications with measurable quality</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Traditional application tests verify software behavior. Task-specific evaluations measure model outputs against representative inputs, including edge cases and failures.</p>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-2 lg:items-stretch">
+        <div class="overflow-hidden rounded-3xl border border-white/10" style="background:#0b1120">
+          <img class="h-full min-h-full w-full object-cover object-top" src="/llm-application-development/evaluation.webp" width="1920" height="1080" alt="Illustrative evaluation dashboard with simulated task accuracy, schema validity and human acceptance metrics" />
+        </div>
+
+        <article class="flex h-full flex-col rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+          <h3 class="font-display text-lg font-bold text-dusk">Release criteria</h3>
+          <div class="mt-4 flex-1 overflow-hidden rounded-2xl border border-white/10">
+            <table class="h-full w-full text-left text-sm">
+              <tbody>
+                {release.map((item) => (
+                  <tr class="border-t border-white/10 first:border-t-0">
+                    <td class="px-4 py-3.5 font-semibold text-dusk/55 sm:px-5">{item.metric}</td>
+                    <td class="px-4 py-3.5 font-semibold text-dusk sm:px-5">{item.tells}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="mt-6 rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+        <h3 class="font-display text-lg font-bold text-dusk">Evaluate before you release</h3>
+        <p class="mt-3 text-sm leading-relaxed text-dusk/70">Build a holdout dataset, calibrate automated scores with human reviewers, set acceptance criteria and retest model or prompt changes.</p>
+        <p class="mt-3 text-xs text-dusk/50">Dashboard values are simulated and do not represent DigiWorks client results.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="operations">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Production operations</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Scale your LLM application without losing control of costs</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Build operational visibility into the product: track successful tasks, failures, latency and consumption across application versions.</p>
+
+      <div class="mt-10 grid gap-5 lg:grid-cols-2 lg:items-stretch">
+        <div class="flex flex-col gap-5">
+          <div class="overflow-hidden rounded-3xl border border-white/10" style="background:#0b1120">
+            <img class="h-auto w-full object-cover" src="/llm-application-development/llmops.webp" width="1920" height="1080" alt="Engineer monitoring LLM application dashboards and cloud operations" />
+          </div>
+          <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+            <h3 class="font-display text-lg font-bold text-dusk">Operational optimization</h3>
+            <p class="mt-3 text-sm leading-relaxed text-dusk/70">Use model routing, context reduction, eligible caching, asynchronous processing and quotas where appropriate. Monitor latency, throughput and regression behavior before scaling infrastructure.</p>
+          </article>
+        </div>
+
+        <div class="overflow-hidden rounded-3xl border border-white/10" style="background:#0b1120">
+          <img class="h-full min-h-full w-full object-cover object-top" src="/llm-application-development/cost.webp" width="1920" height="1080" alt="Illustrative monthly inference estimate token cost model showing input cost, output cost and estimated monthly inference cost" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Application in action</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">From unstructured documents to structured business information</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Imagine a contract intelligence workspace that extracts selected fields, shows the supporting text and flags ambiguities before a reviewer approves the result.</p>
+      <div class="mt-10 overflow-hidden rounded-3xl border border-[#e3ebf4]">
+        <img class="h-auto w-full object-cover" src="/llm-application-development/workspace.webp" width="1920" height="1080" alt="Illustrative contract intelligence workspace extracting structured fields from a service agreement" />
+      </div>
+      <p class="mt-4 text-sm text-[#7a8799]">Illustrative product interface, not a client case study or legal advice application. A schema-valid output can still contain factual errors; review and acceptance rules remain essential.</p>
+    </div>
+  </section>
+
+  <section class="section-pad dw-light" style="background:#f4f7fb">
+    <div class="mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Why DigiWorks AI</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Your LLM application development company</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Our proposed delivery approach connects language model capabilities with product engineering, testable requirements and responsible deployment.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {why.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <h3 class="mt-14 font-display text-2xl font-bold text-[#102033]">LLM development for every product stage</h3>
+      <p class="mt-3 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Cost and timing depend on feature scope, integrations, data preparation, model and deployment choice, expected usage and evaluation requirements. Confirm estimates after discovery.</p>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        {engagements.map((item) => (
+          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="related">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Explore the generative AI cluster</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Find the right AI engineering service</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">LLM application development focuses on complete language-model software products. Other specialized services address a different part of the generative AI journey.</p>
+      <div class="mt-10 grid gap-5 md:grid-cols-2">
+        {related.map((item) => (
+          <a class="rounded-3xl border border-white/10 p-6 transition hover:border-cyan/40" style="background:rgba(255,255,255,0.04)" href={item.href}>
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-pad aurora relative" id="faq">
+    <div class="relative mx-auto max-w-3xl">
+      <div class="text-center">
+        <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span>
+        <h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">LLM application development FAQs</span></h2>
+        <p class="mt-4 text-dusk/75">Answers to common technical and commercial questions for product teams and business leaders.</p>
+      </div>
+      <div class="mt-12 space-y-4">
+        {faqs.map((item, index) => (
+          <details class="glass group relative overflow-hidden">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+              <span class="flex items-baseline gap-4">
+                <span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span>
+                <span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span>
+              </span>
+              <span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span>
+            </summary>
+            <p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true">
+      <div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div>
+    </div>
+    <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+    <div class="relative mx-auto max-w-3xl text-center">
+      <h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Turn your LLM application idea into working software.</span></h2>
+      <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your product vision, target users, data requirements and the language model capabilities you need.</p>
+      <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get a Quote <span aria-hidden="true">→</span></a></div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+    <div class="relative mx-auto max-w-7xl">
+      <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+        <div class="relative grid gap-12 lg:grid-cols-2">
+          <div>
+            <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+            <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Turn your LLM application idea into <span class="text-gradient">working software.</span></h2>
+            <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share your project requirements, users and data constraints. We can discuss feasibility, architecture and next steps.</p>
+            <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+          </div>
+          <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+            <div class="grid gap-3 sm:grid-cols-2">
+              <input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" />
+              <input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" />
+            </div>
+            <input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" />
+            <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="Describe the application, users, data and language-model capabilities you need…" aria-label="Project details"></textarea>
+            <button class="btn-primary w-full !py-4 !text-base" type="submit">Request a consultation <span aria-hidden="true">→</span></button>
+            <p class="text-center text-[11px] text-dusk/45">We reply within 1 business day. By submitting you agree to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="relative mt-24 overflow-hidden">
+  <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <div class="grid gap-12 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+        <ul class="space-y-2.5">
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+          <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-14 border-t border-dusk/10 pt-10">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>
+        </div>
+        <a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">Austin</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p>
+          </div>
+        </div>
+        <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]">
+          <div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div>
+          <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div>
+          <div class="p-4">
+            <h4 class="font-display text-base font-bold text-dusk">London</h4>
+            <p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p>
+            <p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row">
+      <p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p>
+      <div class="flex gap-5 text-xs">
+        <a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a>
+        <a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai .gai-steps { display: flex; flex-direction: column; gap: 0; margin: 2.5rem 0 0; padding: 0; list-style: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; background: rgba(255,255,255,0.03); overflow: hidden; }
+  .gai .gai-steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.35rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .gai .gai-steps li:last-child { border-bottom: 0; }
+  .gai .gai-steps > li > span { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 0.7rem; background: #1a3a66; color: #9fd4ff; font-weight: 700; font-size: 0.82rem; border: 1px solid rgba(105,180,255,0.25); }
+  .gai .gai-steps h3 { margin: 0.1rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-steps p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.5; }
+  .gai .gai-steps__sep { color: rgba(255,255,255,0.35); }
+  .gai .gai-steps strong { color: #9fd4ff; font-weight: 600; }
+  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.35rem; }
+  .gai .gai-stack__label { margin: 0 0 0.7rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-stack__tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .gai .gai-stack__chip { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem 0.55rem 0.65rem; border-radius: 0.85rem; border: 1px solid rgba(255,255,255,0.12); background: #fff; color: #102033; font-size: 0.92rem; font-weight: 600; line-height: 1.1; }
+  .gai .gai-stack__chip img { width: 1.55rem; height: 1.55rem; flex: none; object-fit: contain; }
+  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  @media (min-width: 900px) {
+    .gai .gai-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .gai .gai-arch__flow--3 { grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); }
+    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
+    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .gai .gai-steps li { padding: 1.5rem 1.6rem; gap: 1.25rem; }
+  }
+</style>

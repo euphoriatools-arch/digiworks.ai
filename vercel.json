@@ -1108,6 +1108,26 @@
       "permanent": true
     },
     {
+      "source": "/services/generative-ai-consulting",
+      "destination": "/services/generative-ai-consulting.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/generative-ai-consulting/",
+      "destination": "/services/generative-ai-consulting.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/llm-application-development",
+      "destination": "/services/llm-application-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/llm-application-development/",
+      "destination": "/services/llm-application-development.html",
+      "permanent": true
+    },
+    {
       "source": "/services/ai-ml-development",
       "destination": "/services/ai-ml-development.html",
       "permanent": true

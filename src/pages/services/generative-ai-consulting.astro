@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GenerativeAiConsultingLanding from '../../components/GenerativeAiConsultingLanding.astro';
+
+const title = 'Generative AI Consulting Services in USA | DigiWorks AI';
+const description = 'Discover where generative AI fits your business with DigiWorks AI consulting services, readiness assessments, model advisory and practical adoption roadmaps.';
+const faqs = [
+  { q: 'What are generative AI consulting services?', a: 'Generative AI consulting services help organizations assess readiness, identify valuable use cases, compare technology options, estimate costs and establish an implementation plan. Depending on the engagement, the outputs may include a readiness report, business case, architecture recommendations and a phased roadmap.' },
+  { q: 'How can generative AI consulting help my business?', a: 'Consulting helps you identify where AI can support real business objectives and avoid investing in poorly defined initiatives. It clarifies implementation constraints, data requirements, expected benefits, oversight needs and the evidence required before a broader rollout.' },
+  { q: 'What is the difference between generative AI consulting and development?', a: 'Consulting determines what should be built and why, including feasibility and planning. Development engineers, tests and deploys a working AI application. Businesses can use consulting as a standalone engagement or combine it with a separately scoped development project.' },
+  { q: 'How do I know if my business is ready for generative AI?', a: 'Assess your business goals, data access, technology, governance, staff skills and process maturity. You may be ready for a limited pilot even if some gaps remain, provided those gaps do not compromise the pilot’s safety or evaluation.' },
+  { q: 'How do you identify and prioritize generative AI use cases?', a: 'We propose mapping business workflows, interviewing stakeholders and assessing candidate initiatives against expected value, feasibility, data readiness, cost, risk and organizational readiness. The resulting shortlist should include owners, measurable objectives and a rationale for the ranking.' },
+  { q: 'How do you select the right AI model for my business?', a: 'Model selection starts with the required tasks, privacy constraints, expected usage and integration needs. Compare representative outputs, response latency, operating costs and deployment options. In some cases a conventional application or existing AI tool is more suitable than a custom language model system.' },
+  { q: 'What deliverables are included in a generative AI consulting engagement?', a: 'Depending on scope, deliverables may include a readiness assessment, prioritized opportunities, strategy document, architecture recommendation, cost model, risk register, pilot evaluation framework and implementation roadmap. Agree the specific artifacts and acceptance criteria before work starts.' },
+  { q: 'How much does generative AI consulting cost?', a: 'Cost depends on the number of business functions assessed, the complexity of systems and data, the depth of architecture evaluation and the required deliverables. A focused workshop and a comprehensive enterprise assessment have different scopes. Request a tailored estimate after discovery.' },
+  { q: 'How long does a generative AI consulting engagement take?', a: 'Timing depends on scope, stakeholder availability, access to information and whether pilot validation is included. A focused workshop can be shorter than a comprehensive assessment. Agree milestones and dependencies before the engagement begins; the illustrative roadmap is not a promised timeline.' },
+  { q: 'Can DigiWorks AI help implement the recommended generative AI strategy?', a: 'DigiWorks AI offers generative AI development and related engineering services. Once consulting establishes a viable scope, the next step can be a separately agreed pilot, integration or custom development project. Implementation should follow the evaluation and governance requirements identified in the assessment.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/generative-ai-consulting.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <GenerativeAiConsultingLanding />
+</BaseLayout>
