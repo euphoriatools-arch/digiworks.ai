@@ -86,12 +86,42 @@ const compare = [
   { factor: 'Best fit', agent: 'Variable multi-step work', chatbot: 'Customer conversations', copilot: 'Employee productivity', rpa: 'Predictable processes' },
 ];
 const industries = [
-  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'Marketing & advertising', text: 'Coordinate campaign reporting, lead qualification and content approval handoffs across approved tools.' },
-  { icon: '/ai-agent-development/icons/ai-agent-application-icon.svg', title: 'E-commerce & retail', text: 'Investigate order exceptions, prepare catalog updates and route eligible support tasks.' },
-  { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Healthcare & wellness', text: 'Support administrative intake, appointment request routing and document review with privacy controls.' },
-  { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'Logistics & supply chain', text: 'Coordinate shipment exception checks, freight document processing and supplier tasks.' },
-  { icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg', title: 'Fintech & financial services', text: 'Validate documentation and investigate operational exceptions with review requirements; no unauthorized transactions.' },
-  { icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg', title: 'Automotive', text: 'Coordinate service requests, warranty documentation and approved dealership CRM updates.' },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg',
+    title: 'Marketing & advertising',
+    text: 'Coordinate campaign reporting, lead qualification and content approval handoffs across approved tools.',
+    points: ['Campaign reporting coordination', 'Lead qualification checks', 'Content approval handoffs', 'Approved tool workflows', 'Reviewer routing'],
+  },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-application-icon.svg',
+    title: 'E-commerce & retail',
+    text: 'Investigate order exceptions, prepare catalog updates and route eligible support tasks.',
+    points: ['Order exception investigation', 'Catalog update preparation', 'Support task routing', 'Authorized order system checks', 'Merchandising review handoffs'],
+  },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-security-icon.svg',
+    title: 'Healthcare & wellness',
+    text: 'Support administrative intake, appointment request routing and document review with privacy controls.',
+    points: ['Administrative intake support', 'Appointment request routing', 'Document review assistance', 'Privacy controls', 'Staff ownership handoffs'],
+  },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg',
+    title: 'Logistics & supply chain',
+    text: 'Coordinate shipment exception checks, freight document processing and supplier tasks.',
+    points: ['Shipment exception checks', 'Freight document processing', 'Supplier task coordination', 'Authorized record validation', 'Stop-condition enforcement'],
+  },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg',
+    title: 'Fintech & financial services',
+    text: 'Validate documentation and investigate operational exceptions with review requirements; no unauthorized transactions.',
+    points: ['Document validation', 'Operational exception investigation', 'Reviewer-required actions', 'Unauthorized transaction blocks', 'Approval-gated steps'],
+  },
+  {
+    icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg',
+    title: 'Automotive',
+    text: 'Coordinate service requests, warranty documentation and approved dealership CRM updates.',
+    points: ['Service request coordination', 'Warranty documentation support', 'Approved CRM updates', 'Dealership staff routing', 'Write-permission boundaries'],
+  },
 ];
 const steps = [
   { n: '01', title: 'Workflow discovery & feasibility', text: 'Identify task ownership, current process, constraints and measurable outcomes.', out: 'Requirements and feasibility report' },
@@ -123,16 +153,16 @@ const stack = [
     { name: 'OpenTelemetry', icon: '/ai-agent-development/logos/opentelemetry-logo.svg' },
   ]},
 ];
-const moreTech = 'Mistral, OpenAI Agents SDK, LangGraph, CrewAI, Microsoft Agent Framework, MCP, Temporal, Redis, Qdrant, AWS, Azure, Langfuse, Promptfoo and DeepEval.';
+const moreTech = ['Mistral', 'OpenAI Agents SDK', 'LangGraph', 'CrewAI', 'Microsoft Agent Framework', 'MCP', 'Temporal', 'Redis', 'Qdrant', 'AWS', 'Azure', 'Langfuse', 'Promptfoo', 'DeepEval'];
 const integrations = [
-  { title: 'CRM', text: 'Salesforce, HubSpot, Dynamics 365' },
-  { title: 'ERP', text: 'SAP, Oracle, NetSuite' },
-  { title: 'Helpdesk', text: 'Zendesk, Freshdesk, Intercom' },
-  { title: 'IT service management', text: 'ServiceNow, Jira Service Management' },
-  { title: 'Collaboration', text: 'Slack, Microsoft Teams' },
-  { title: 'Enterprise data', text: 'PostgreSQL, SharePoint, approved databases' },
-  { title: 'Document platforms', text: 'Google Drive, Microsoft 365' },
-  { title: 'Custom systems', text: 'REST APIs, webhooks and MCP servers' },
+  { icon: '/ai-agent-development/icons/ai-agent-user-collaboration-icon.svg', title: 'CRM', text: 'Salesforce, HubSpot, Dynamics 365' },
+  { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'ERP', text: 'SAP, Oracle, NetSuite' },
+  { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'Helpdesk', text: 'Zendesk, Freshdesk, Intercom' },
+  { icon: '/ai-agent-development/icons/ai-agent-automation-settings-icon.svg', title: 'IT service management', text: 'ServiceNow, Jira Service Management' },
+  { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Collaboration', text: 'Slack, Microsoft Teams' },
+  { icon: '/ai-agent-development/icons/ai-agent-database-integration-icon.svg', title: 'Enterprise data', text: 'PostgreSQL, SharePoint, approved databases' },
+  { icon: '/ai-agent-development/icons/ai-agent-document-processing-icon.svg', title: 'Document platforms', text: 'Google Drive, Microsoft 365' },
+  { icon: '/ai-agent-development/icons/ai-agent-development-code-icon.svg', title: 'Custom systems', text: 'REST APIs, webhooks and MCP servers' },
 ];
 const security = [
   { icon: '/ai-agent-development/icons/ai-agent-security-icon.svg', title: 'Least-privilege access', text: 'Restrict tools, records and write permissions to the assigned task.' },
@@ -143,20 +173,6 @@ const security = [
   { icon: '/ai-agent-development/icons/ai-agent-analytics-icon.svg', title: 'Audit trails', text: 'Record execution events and reviewer decisions without unnecessary sensitive data.' },
   { icon: '/ai-agent-development/icons/ai-agent-performance-icon.svg', title: 'Safe retries', text: 'Use idempotency and state checks to avoid duplicate effects.' },
   { icon: '/ai-agent-development/icons/ai-agent-time-efficiency-icon.svg', title: 'Stop rules & incident response', text: 'Set execution ceilings, escalation procedures and disable controls.' },
-];
-const quality = [
-  { metric: 'Task success', tells: 'Correct final business state' },
-  { metric: 'Tool selection & arguments', tells: 'Appropriate tool and valid schema' },
-  { metric: 'Approval compliance', tells: 'No restricted action without approval' },
-  { metric: 'Unauthorized action rate', tells: 'Attempts and any violations' },
-  { metric: 'Escalation accuracy', tells: 'Correct reviewer and context' },
-];
-const operational = [
-  { metric: 'P95 task latency', tells: 'Execution time under load' },
-  { metric: 'Cost per success', tells: 'Total cost of completed work' },
-  { metric: 'Recovery', tells: 'Handled tool failures' },
-  { metric: 'Duplicate actions', tells: 'Unintended repeated changes' },
-  { metric: 'Regression tests', tells: 'No unacceptable deterioration' },
 ];
 const agentOps = [
   { icon: '/ai-agent-development/icons/ai-agent-analytics-icon.svg', title: 'Execution tracing', text: 'Track tool calls, outcomes and exceptions.' },
@@ -183,9 +199,11 @@ const related = [
   { icon: '/ai-agent-development/icons/ai-agent-intelligence-icon.svg', title: 'Generative AI Development', text: 'End-to-end generative AI engineering.', href: '/services/generative-ai-development' },
   { icon: '/ai-agent-development/icons/ai-agent-orchestration-icon.svg', title: 'Autonomous AI Agents', text: 'Advanced coordination and multi-agent systems.', href: '/services/autonomous-ai-agents' },
   { icon: '/ai-agent-development/icons/ai-agent-communication-icon.svg', title: 'AI Chatbot Development', text: 'Custom conversational interfaces.', href: '/services/ai-chatbot-development' },
+  { icon: '/ai-agent-development/icons/ai-agent-application-icon.svg', title: 'AI Copilot Development', text: 'Embedded assistance inside everyday software.', href: '/services/ai-copilot-development' },
   { icon: '/ai-agent-development/icons/ai-agent-development-code-icon.svg', title: 'LLM Application Development', text: 'Complete language-powered software products.', href: '/services/llm-application-development' },
   { icon: '/ai-agent-development/icons/ai-agent-search-icon.svg', title: 'RAG Development Services', text: 'Knowledge retrieval and grounding.', href: '/services/rag-development-services' },
   { icon: '/ai-agent-development/icons/ai-agent-api-connection-icon.svg', title: 'Generative AI Integration', text: 'AI capabilities in existing applications.', href: '/services/generative-ai-integration' },
+  { icon: '/ai-agent-development/icons/ai-agent-governance-icon.svg', title: 'Generative AI Consulting', text: 'Strategy, readiness and feasibility assessments.', href: '/services/generative-ai-consulting' },
   { icon: '/ai-agent-development/icons/ai-agent-business-workflow-icon.svg', title: 'AI Automation Solutions', text: 'Department-level automation outcomes.', href: '/solutions/ai-automation' },
 ];
 ---
@@ -276,43 +294,43 @@ const related = [
 
   <section class="section-pad aurora relative">
     <div class="relative mx-auto max-w-7xl">
-      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Reference architecture</p>
-      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">How AI agents work</h2>
+      <h2 class="font-display text-3xl font-bold text-dusk sm:text-4xl">How AI agents work</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">A controlled execution loop turns a business request into a verified result, not an open-ended series of model calls.</p>
 
-      <div class="gai-arch mt-10">
-        <div class="gai-arch__lane">
-          <div class="gai-arch__flow gai-arch__flow--5">
-            <article class="gai-arch__box"><h3>Goal or trigger</h3><p>Authorized request</p></article>
-            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <article class="gai-arch__box gai-arch__box--accent"><h3>Agent planner</h3><p>Select next action</p></article>
-            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <article class="gai-arch__box"><h3>Policy gate</h3><p>Scope + validation</p></article>
-            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <article class="gai-arch__box"><h3>Tool execution</h3><p>Approved API</p></article>
-            <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <article class="gai-arch__box"><h3>Observe result</h3><p>Check outcome</p></article>
-          </div>
+      <div class="gai-arch-panel mt-10">
+        <p class="gai-arch-panel__label">Reference architecture</p>
+
+        <div class="gai-arch-flow" aria-label="Agent execution flow">
+          <article class="gai-arch-step"><h3>Goal or trigger</h3><p>Authorized request</p></article>
+          <span class="gai-arch-flow__arrow" aria-hidden="true">→</span>
+          <article class="gai-arch-step gai-arch-step--accent"><h3>Agent planner</h3><p>Select next action</p></article>
+          <span class="gai-arch-flow__arrow" aria-hidden="true">→</span>
+          <article class="gai-arch-step"><h3>Policy gate</h3><p>Scope + validation</p></article>
+          <span class="gai-arch-flow__arrow" aria-hidden="true">→</span>
+          <article class="gai-arch-step"><h3>Tool execution</h3><p>Approved API</p></article>
+          <span class="gai-arch-flow__arrow" aria-hidden="true">→</span>
+          <article class="gai-arch-step"><h3>Observe result</h3><p>Check outcome</p></article>
         </div>
 
-        <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Decide: continue, stop or escalate</p></div>
-
-        <div class="gai-arch__decisions">
-          <article class="gai-arch__decision">
+        <div class="gai-arch-decisions">
+          <article class="gai-arch-decision">
             <h3>Approval required?</h3>
             <p>Pause before a restricted action. Show the proposed change and its evidence to the appropriate reviewer. Rejection stops or escalates the run.</p>
           </article>
-          <article class="gai-arch__decision">
+          <article class="gai-arch-decision">
             <h3>Goal achieved?</h3>
             <p>Verify the result against business rules. If not complete, continue only within configured time, cost and tool-call limits.</p>
           </article>
-          <article class="gai-arch__decision gai-arch__decision--outcome">
+          <article class="gai-arch-decision gai-arch-decision--outcome">
             <h3>Verified outcome</h3>
             <p>Return the completed result, record authorized actions and make exceptions visible to the business owner.</p>
           </article>
         </div>
 
-        <p class="gai-arch__loop">Bounded feedback loop: continue, stop or escalate</p>
+        <div class="gai-arch-loop" aria-hidden="true">
+          <span class="gai-arch-loop__line"></span>
+          <p>Bounded feedback loop: continue, stop or escalate</p>
+        </div>
       </div>
 
       <div class="mt-8 grid gap-5 md:grid-cols-2">
@@ -522,14 +540,25 @@ const related = [
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industries</p>
       <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI agent development for US industries</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Configure execution policies around sector-specific workflows, data sensitivity and operational responsibilities.</p>
-      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {industries.map((item) => (
-          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
-            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
-            <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
-          </article>
-        ))}
+      <div class="dw-ind" id="agent-ind">
+        <div class="dw-ind-nav">
+          {industries.map((item, index) => (
+            <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <img src={item.icon} alt="" width="22" height="22" />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div class="dw-ind-stage">
+          {industries.map((item, index) => (
+            <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
       </div>
       <div class="mt-8 rounded-3xl border border-[#e3ebf4] bg-white px-6 py-5">
         <h3 class="font-display text-lg font-bold text-[#102033]">Built around the workflow</h3>
@@ -563,35 +592,46 @@ const related = [
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology ecosystem</p>
       <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Technologies behind intelligent AI agents</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">We evaluate models and frameworks for task quality, tool reliability, data handling and total operating cost.</p>
+
       <div class="gai-stack mt-10">
         {stack.map((group) => (
           <div class="gai-stack__row">
             <p class="gai-stack__label">{group.label}</p>
-            <div class="gai-stack__tools">
+            <div class={`gai-tech-grid${group.tools.length >= 5 ? ' gai-tech-grid--five' : ''}`}>
               {group.tools.map((tool) => (
-                <span class="gai-stack__chip">
-                  <img src={tool.icon} alt="" width="28" height="28" />
+                <article class="gai-tech-card">
+                  <img src={tool.icon} alt="" width="40" height="40" />
                   <span>{tool.name}</span>
-                </span>
+                </article>
               ))}
             </div>
           </div>
         ))}
       </div>
+
       <article class="mt-8 rounded-3xl border border-white/10 p-5 md:p-6" style="background:rgba(255,255,255,0.04)">
         <h3 class="font-display text-base font-bold text-dusk">Additional options to evaluate</h3>
-        <p class="mt-3 text-sm leading-relaxed text-dusk/70">{moreTech}</p>
+        <div class="gai-tech-tags mt-4">
+          {moreTech.map((item) => (
+            <span class="gai-tech-tag">{item}</span>
+          ))}
+        </div>
       </article>
-      <h3 class="mt-12 font-display text-2xl font-bold text-dusk">Connect agents to approved enterprise systems</h3>
-      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <p class="mt-6 text-sm text-dusk/55">Candidate technologies, not partner endorsements. Sourced vector brand marks from the prior Simple Icons collection; unavailable marks are shown as text.</p>
+
+      <h2 class="mt-14 font-display text-3xl font-bold text-dusk sm:text-4xl">Connect agents to approved enterprise systems</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {integrations.map((item) => (
           <article class="rounded-2xl border border-white/10 p-5" style="background:rgba(255,255,255,0.04)">
-            <h4 class="font-display text-base font-bold text-dusk">{item.title}</h4>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10" style="background:rgba(255,255,255,0.06)">
+              <img src={item.icon} alt="" width="26" height="26" style="width:26px;height:26px" />
+            </div>
+            <h3 class="mt-4 font-display text-base font-bold text-dusk">{item.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
           </article>
         ))}
       </div>
-      <p class="mt-6 text-sm text-dusk/55">Candidate technologies, not partner endorsements. Actual integrations depend on API availability, permissions and the agreed scope.</p>
+      <p class="mt-6 text-sm text-dusk/55">Actual integrations depend on API availability, permissions and the agreed scope.</p>
     </div>
   </section>
 
@@ -700,38 +740,6 @@ const related = [
         </div>
       </div>
 
-      <div class="mt-8 grid gap-5 lg:grid-cols-2">
-        <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
-          <h3 class="font-display text-lg font-bold text-dusk">Quality criteria</h3>
-          <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
-            <table class="w-full text-left text-sm">
-              <tbody>
-                {quality.map((item) => (
-                  <tr class="border-t border-white/10 first:border-t-0">
-                    <td class="px-4 py-3.5 font-semibold text-dusk/55">{item.metric}</td>
-                    <td class="px-4 py-3.5 font-semibold text-dusk">{item.tells}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </article>
-        <article class="rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
-          <h3 class="font-display text-lg font-bold text-dusk">Operational criteria</h3>
-          <div class="mt-4 overflow-hidden rounded-2xl border border-white/10">
-            <table class="w-full text-left text-sm">
-              <tbody>
-                {operational.map((item) => (
-                  <tr class="border-t border-white/10 first:border-t-0">
-                    <td class="px-4 py-3.5 font-semibold text-dusk/55">{item.metric}</td>
-                    <td class="px-4 py-3.5 font-semibold text-dusk">{item.tells}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </article>
-      </div>
       <p class="mt-6 text-sm text-dusk/55">Agree on acceptance thresholds with the business owner. A failed security or approval test can block release regardless of aggregate task success.</p>
     </div>
   </section>
@@ -1032,6 +1040,44 @@ const related = [
 </footer>
 </div>
 
+<style is:inline>
+  #agent-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #agent-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #agent-ind .dw-ind-tab img { width: 22px; height: 22px; flex: none; object-fit: contain; }
+  #agent-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #agent-ind .dw-ind-tab.is-on, #agent-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #2563eb; }
+  #agent-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #agent-ind .dw-ind-panel.is-on { display: block; }
+  #agent-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #agent-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #agent-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #agent-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #agent-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #agent-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #agent-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #agent-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('agent-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
+
 <style is:global>
   .gai { background: rgb(10, 18, 30); color: #fff; }
   .gai .dw-light { background: #fff; color: #122033; }
@@ -1047,11 +1093,61 @@ const related = [
   .gai .gai-steps p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.5; }
   .gai .gai-steps__sep { color: rgba(255,255,255,0.35); }
   .gai .gai-steps strong { color: #9fd4ff; font-weight: 600; }
-  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.35rem; }
-  .gai .gai-stack__label { margin: 0 0 0.7rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-  .gai .gai-stack__tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .gai .gai-stack__chip { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem 0.55rem 0.65rem; border-radius: 0.85rem; border: 1px solid rgba(255,255,255,0.12); background: #fff; color: #102033; font-size: 0.92rem; font-weight: 600; line-height: 1.1; }
-  .gai .gai-stack__chip img { width: 1.55rem; height: 1.55rem; flex: none; object-fit: contain; }
+  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+  .gai .gai-stack__label { margin: 0 0 0.85rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .gai .gai-tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 7rem;
+    padding: 1.1rem 0.85rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #f4f7fb;
+    color: #102033;
+    text-align: center;
+  }
+  .gai .gai-tech-card img { width: 2.35rem; height: 2.35rem; object-fit: contain; }
+  .gai .gai-tech-card > span { font-size: 0.92rem; font-weight: 700; line-height: 1.2; }
+  .gai .gai-tech-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .gai .gai-tech-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.15rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.82);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  @media (min-width: 640px) {
+    .gai .gai-tech-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  }
+  @media (min-width: 900px) {
+    .gai .gai-tech-grid--five {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.85rem;
+    }
+    .gai .gai-tech-grid--five .gai-tech-card {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 7.25rem;
+      padding: 1rem 0.55rem;
+    }
+    .gai .gai-tech-grid--five .gai-tech-card > span { font-size: 0.84rem; }
+  }
+  @media (min-width: 1024px) {
+    .gai .gai-tech-card { min-height: 7.75rem; }
+    .gai .gai-tech-grid--five .gai-tech-card { min-height: 7.75rem; padding: 1.1rem 0.7rem; }
+    .gai .gai-tech-grid--five .gai-tech-card > span { font-size: 0.9rem; }
+  }
   .gai .gai-trace { list-style: none; margin: 0; padding: 0; }
   .gai .gai-trace__item { display: grid; grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.85rem; position: relative; padding: 0 0 1.15rem; }
   .gai .gai-trace__item:last-child { padding-bottom: 0; }
@@ -1082,37 +1178,142 @@ const related = [
     .gai .gai-choice__arrow { flex: none; align-self: center; }
     .gai .gai-choice__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
   }
-  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
-  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
-  .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
-  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
-  .gai .gai-arch__box--accent { border-color: rgba(22,131,255,0.55); background: #1683ff; }
-  .gai .gai-arch__box--accent h3 { color: #fff; }
-  .gai .gai-arch__box--accent p { color: rgba(255,255,255,0.88); }
-  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
-  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
-  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
-  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
-  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
-  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
-  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
-  .gai .gai-arch__decisions { display: grid; gap: 1rem; }
-  .gai .gai-arch__decision { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 1.25rem; padding: 1.25rem 1.35rem; }
-  .gai .gai-arch__decision h3 { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
-  .gai .gai-arch__decision p { margin: 0.65rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.9rem; line-height: 1.55; }
-  .gai .gai-arch__decision--outcome { border-color: rgba(22,131,255,0.35); background: rgba(22,131,255,0.12); }
-  .gai .gai-arch__loop { margin: 0.25rem 0 0; text-align: center; color: #5eead4; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .gai .gai-arch-panel {
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 1.5rem;
+    background: rgba(7, 17, 31, 0.72);
+    padding: 1.35rem 1.15rem 1.25rem;
+  }
+  .gai .gai-arch-panel__label {
+    margin: 0 0 1.15rem;
+    color: #69b4ff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .gai .gai-arch-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .gai .gai-arch-flow__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5eead4;
+    font-size: 1.1rem;
+    line-height: 1;
+    transform: rotate(90deg);
+  }
+  .gai .gai-arch-step {
+    min-width: 0;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #10243a;
+    border-radius: 1rem;
+    padding: 1rem 1.05rem;
+  }
+  .gai .gai-arch-step--accent {
+    border-color: rgba(22,131,255,0.55);
+    background: #1683ff;
+  }
+  .gai .gai-arch-step h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .gai .gai-arch-step p {
+    margin: 0.35rem 0 0;
+    color: rgba(255,255,255,0.68);
+    font-size: 0.86rem;
+    line-height: 1.4;
+  }
+  .gai .gai-arch-step--accent p { color: rgba(255,255,255,0.9); }
+  .gai .gai-arch-decisions {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.15rem;
+  }
+  .gai .gai-arch-decision {
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    border-radius: 1.15rem;
+    padding: 1.15rem 1.2rem;
+  }
+  .gai .gai-arch-decision--outcome {
+    border-color: rgba(22,131,255,0.35);
+    background: rgba(22,131,255,0.12);
+  }
+  .gai .gai-arch-decision h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.02rem;
+    font-weight: 700;
+  }
+  .gai .gai-arch-decision p {
+    margin: 0.6rem 0 0;
+    color: rgba(255,255,255,0.68);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .gai .gai-arch-loop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+  .gai .gai-arch-loop__line {
+    display: block;
+    width: min(100%, 42rem);
+    height: 0;
+    border-top: 1.5px dashed rgba(94, 234, 212, 0.55);
+    position: relative;
+  }
+  .gai .gai-arch-loop__line::before,
+  .gai .gai-arch-loop__line::after {
+    content: "";
+    position: absolute;
+    top: -0.35rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: #5eead4;
+  }
+  .gai .gai-arch-loop__line::before { left: 0; }
+  .gai .gai-arch-loop__line::after { right: 0; }
+  .gai .gai-arch-loop p {
+    margin: 0;
+    color: #5eead4;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-align: center;
+  }
   @media (min-width: 900px) {
-    .gai .gai-arch__flow { display: grid; grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
-    .gai .gai-arch__flow--3 { grid-template-columns: minmax(0,1fr) 1.5rem minmax(0,1fr) 1.5rem minmax(0,1fr); }
-    .gai .gai-arch__flow--5 { grid-template-columns: minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr); }
-    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
-    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
-    .gai .gai-arch__decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
-    .gai .gai-arch__box { padding: 1rem 0.95rem; }
-    .gai .gai-arch__box h3 { font-size: 0.95rem; }
-    .gai .gai-arch__box p { font-size: 0.82rem; }
+    .gai .gai-arch-panel { padding: 1.5rem 1.5rem 1.35rem; }
+    .gai .gai-arch-flow {
+      flex-direction: row;
+      align-items: stretch;
+      gap: 0.45rem;
+    }
+    .gai .gai-arch-step { flex: 1 1 0; padding: 0.95rem 0.85rem; }
+    .gai .gai-arch-step h3 { font-size: 0.92rem; }
+    .gai .gai-arch-step p { font-size: 0.8rem; }
+    .gai .gai-arch-flow__arrow {
+      flex: none;
+      align-self: center;
+      transform: none;
+      width: 1.1rem;
+    }
+    .gai .gai-arch-decisions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
     .gai .gai-steps li { padding: 1.5rem 1.6rem; gap: 1.25rem; }
   }
 </style>

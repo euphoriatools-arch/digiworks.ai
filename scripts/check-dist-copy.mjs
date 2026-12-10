@@ -5,6 +5,7 @@ import { idpCopy } from '../src/data/copy/intelligent-document-processing.ts';
 import { mlDevelopmentCopy } from '../src/data/copy/machine-learning-development.ts';
 import { aiSecurityCopy } from '../src/data/copy/ai-security.ts';
 import { agentCopy } from '../src/data/copy/ai-agent-development.ts';
+import { copilotCopy } from '../src/data/copy/ai-copilot-development.ts';
 import { homeCopy } from '../src/data/copy/home.ts';
 import { artificialIntelligenceCopy } from '../src/data/copy/artificial-intelligence.ts';
 import { machineLearningCopy } from '../src/data/copy/machine-learning.ts';
@@ -135,6 +136,14 @@ mustContain(
 allFaqsInFile('services/ai-agent-development.html', agentCopy.faqs, 'agent');
 relatedPagesExist(agentCopy, 'agent');
 bodyLinksInFile('services/ai-agent-development.html', agentCopy, 'agent');
+mustContain(
+  'services/ai-copilot-development.html',
+  [copilotCopy.title, copilotCopy.description, copilotCopy.hero, ...copilotCopy.faqs.flatMap((f) => [f.q, f.a]), copilotCopy.h1Gradient],
+  'copilot',
+);
+allFaqsInFile('services/ai-copilot-development.html', copilotCopy.faqs, 'copilot');
+relatedPagesExist(copilotCopy, 'copilot');
+bodyLinksInFile('services/ai-copilot-development.html', copilotCopy, 'copilot');
 
 
 const serviceCopies = [

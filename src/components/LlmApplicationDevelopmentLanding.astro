@@ -62,12 +62,42 @@ const benefits = [
   { icon: '/llm-application-development/icons/llm-chart-icon.svg', title: 'Controlled operating cost', text: 'Track cost per successful task and model switching effort.' },
 ];
 const industries = [
-  { icon: '/llm-application-development/icons/llm-pen-icon.svg', title: 'Marketing & advertising', text: 'Content briefs, campaign analysis and brand-aligned writing tools.' },
-  { icon: '/llm-application-development/icons/llm-app-icon.svg', title: 'E-commerce & retail', text: 'Catalog enrichment, review summaries and product content workflows.' },
-  { icon: '/llm-application-development/icons/llm-lock-icon.svg', title: 'Healthcare & wellness', text: 'Administrative document extraction and drafting with privacy controls and professional oversight.' },
-  { icon: '/llm-application-development/icons/llm-link-icon.svg', title: 'Logistics & supply chain', text: 'Freight document extraction, delivery exception summaries and supplier reports.' },
-  { icon: '/llm-application-development/icons/llm-shield-icon.svg', title: 'Fintech & financial services', text: 'Financial document analysis and compliance evidence organization for authorized reviewers.' },
-  { icon: '/llm-application-development/icons/llm-settings-icon.svg', title: 'Automotive', text: 'Warranty document extraction, technical manual analysis and service report generation.' },
+  {
+    icon: '/llm-application-development/icons/llm-pen-icon.svg',
+    title: 'Marketing & advertising',
+    text: 'Content briefs, campaign analysis and brand-aligned writing tools for editorial review and approval workflows.',
+    points: ['Content briefs from campaign inputs', 'Campaign analysis summaries', 'Brand-aligned writing drafts', 'Editorial review handoffs', 'Tone and claim checks before publication'],
+  },
+  {
+    icon: '/llm-application-development/icons/llm-app-icon.svg',
+    title: 'E-commerce & retail',
+    text: 'Catalog enrichment, review summaries and product content workflows built around authorized product data.',
+    points: ['Catalog enrichment assistance', 'Customer review summarization', 'Product content drafting', 'Merchandising support notes', 'Publication review steps'],
+  },
+  {
+    icon: '/llm-application-development/icons/llm-lock-icon.svg',
+    title: 'Healthcare & wellness',
+    text: 'Administrative document extraction and drafting with privacy controls and professional oversight.',
+    points: ['Administrative document extraction', 'Drafting for professional review', 'Privacy-aware data handling', 'Non-clinical workflow support', 'Oversight and access controls'],
+  },
+  {
+    icon: '/llm-application-development/icons/llm-link-icon.svg',
+    title: 'Logistics & supply chain',
+    text: 'Freight document extraction, delivery exception summaries and supplier reports from authorized operational records.',
+    points: ['Freight document extraction', 'Delivery exception summaries', 'Supplier report drafting', 'Shipment record structuring', 'Operations team confirmation flows'],
+  },
+  {
+    icon: '/llm-application-development/icons/llm-shield-icon.svg',
+    title: 'Fintech & financial services',
+    text: 'Financial document analysis and compliance evidence organization for authorized reviewers.',
+    points: ['Financial document analysis', 'Compliance evidence organization', 'Authorized reviewer workflows', 'Sensitive output boundaries', 'Audit-ready document support'],
+  },
+  {
+    icon: '/llm-application-development/icons/llm-settings-icon.svg',
+    title: 'Automotive',
+    text: 'Warranty document extraction, technical manual analysis and service report generation for dealership and service teams.',
+    points: ['Warranty document extraction', 'Technical manual analysis', 'Service report drafting', 'Dealership workflow support', 'Technician review handoffs'],
+  },
 ];
 const steps = [
   { n: '01', title: 'Product discovery & feasibility', text: 'Define target users, task boundaries, workflow inputs, expected outputs and baseline measures.', out: 'Product requirements and feasibility report' },
@@ -119,7 +149,7 @@ const stack = [
     ],
   },
 ];
-const moreTech = 'Mistral, Llama, Claude, PEFT, LlamaIndex, Semantic Kernel, vLLM, Hugging Face TGI, Pinecone, Qdrant, Weaviate, pgvector, Vue.js, .NET, AWS Bedrock, Microsoft Azure AI, Vertex AI, RAGAS, DeepEval, Promptfoo and Langfuse.';
+const moreTech = ['Mistral', 'Llama', 'Claude', 'PEFT', 'LlamaIndex', 'Semantic Kernel', 'vLLM', 'Hugging Face TGI', 'Pinecone', 'Qdrant', 'Weaviate', 'pgvector', 'Vue.js', '.NET', 'AWS Bedrock', 'Microsoft Azure AI', 'Vertex AI', 'RAGAS', 'DeepEval', 'Promptfoo', 'Langfuse'];
 const security = [
   { icon: '/llm-application-development/icons/llm-lock-icon.svg', title: 'Data privacy & encryption', text: 'Define permitted data flows, retention requirements and encryption controls.' },
   { icon: '/llm-application-development/icons/llm-users-icon.svg', title: 'Tenant isolation & access control', text: 'Authenticate users and enforce organization-level permissions on data retrieval and generated output.' },
@@ -464,16 +494,25 @@ const related = [
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
       <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">LLM application development for US industries</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Adapt language-powered software to industry-specific data, workflows and review requirements.</p>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {industries.map((item) => (
-          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
-              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+      <div class="dw-ind" id="llm-ind">
+        <div class="dw-ind-nav">
+          {industries.map((item, index) => (
+            <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <img src={item.icon} alt="" width="22" height="22" />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div class="dw-ind-stage">
+          {industries.map((item, index) => (
+            <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => <li>{point}</li>)}
+              </ul>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
-          </article>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -502,24 +541,30 @@ const related = [
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology ecosystem</p>
       <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Technologies behind our LLM application development</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Select the tools that fit your application requirements, deployment environment and engineering constraints. The stack is evaluated for each project.</p>
+
       <div class="gai-stack mt-10">
         {stack.map((group) => (
           <div class="gai-stack__row">
             <p class="gai-stack__label">{group.label}</p>
-            <div class="gai-stack__tools">
+            <div class={`gai-tech-grid${group.tools.length >= 5 ? ' gai-tech-grid--five' : ''}`}>
               {group.tools.map((tool) => (
-                <span class="gai-stack__chip">
-                  <img src={tool.icon} alt="" width="28" height="28" />
+                <article class="gai-tech-card">
+                  <img src={tool.icon} alt="" width="40" height="40" />
                   <span>{tool.name}</span>
-                </span>
+                </article>
               ))}
             </div>
           </div>
         ))}
       </div>
-      <article class="mt-8 rounded-3xl border border-white/10 bg-white/[0.04] p-5 md:p-6">
+
+      <article class="mt-8 rounded-3xl border border-white/10 p-5 md:p-6" style="background:rgba(255,255,255,0.04)">
         <h3 class="font-display text-base font-bold text-dusk">Additional candidate technologies</h3>
-        <p class="mt-3 text-sm leading-relaxed text-dusk/70">{moreTech}</p>
+        <div class="gai-tech-tags mt-4">
+          {moreTech.map((item) => (
+            <span class="gai-tech-tag">{item}</span>
+          ))}
+        </div>
       </article>
       <p class="mt-6 text-sm text-dusk/55">Brand marks identify vendors, not product-specific badges. Technology names are options for evaluation, not verified partnerships, certifications or universal support.</p>
     </div>
@@ -804,6 +849,44 @@ const related = [
 </footer>
 </div>
 
+<style is:inline>
+  #llm-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #llm-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #llm-ind .dw-ind-tab img { width: 22px; height: 22px; flex: none; object-fit: contain; }
+  #llm-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #llm-ind .dw-ind-tab.is-on, #llm-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #2563eb; }
+  #llm-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #llm-ind .dw-ind-panel.is-on { display: block; }
+  #llm-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #llm-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #llm-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #llm-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #llm-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #llm-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #llm-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #llm-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('llm-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
+
 <style is:global>
   .gai { background: rgb(10, 18, 30); color: #fff; }
   .gai .dw-light { background: #fff; color: #122033; }
@@ -819,11 +902,61 @@ const related = [
   .gai .gai-steps p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.5; }
   .gai .gai-steps__sep { color: rgba(255,255,255,0.35); }
   .gai .gai-steps strong { color: #9fd4ff; font-weight: 600; }
-  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.35rem; }
-  .gai .gai-stack__label { margin: 0 0 0.7rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
-  .gai .gai-stack__tools { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-  .gai .gai-stack__chip { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 3rem; padding: 0.55rem 1rem 0.55rem 0.65rem; border-radius: 0.85rem; border: 1px solid rgba(255,255,255,0.12); background: #fff; color: #102033; font-size: 0.92rem; font-weight: 600; line-height: 1.1; }
-  .gai .gai-stack__chip img { width: 1.55rem; height: 1.55rem; flex: none; object-fit: contain; }
+  .gai .gai-stack { display: flex; flex-direction: column; gap: 1.5rem; }
+  .gai .gai-stack__label { margin: 0 0 0.85rem; color: #69b4ff; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .gai .gai-tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 7rem;
+    padding: 1.1rem 0.85rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #f4f7fb;
+    color: #102033;
+    text-align: center;
+  }
+  .gai .gai-tech-card img { width: 2.35rem; height: 2.35rem; object-fit: contain; }
+  .gai .gai-tech-card > span { font-size: 0.92rem; font-weight: 700; line-height: 1.2; }
+  .gai .gai-tech-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+  .gai .gai-tech-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.15rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.55rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.82);
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  @media (min-width: 640px) {
+    .gai .gai-tech-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+  }
+  @media (min-width: 900px) {
+    .gai .gai-tech-grid--five {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.85rem;
+    }
+    .gai .gai-tech-grid--five .gai-tech-card {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 7.25rem;
+      padding: 1rem 0.55rem;
+    }
+    .gai .gai-tech-grid--five .gai-tech-card > span { font-size: 0.84rem; }
+  }
+  @media (min-width: 1024px) {
+    .gai .gai-tech-card { min-height: 7.75rem; }
+    .gai .gai-tech-grid--five .gai-tech-card { min-height: 7.75rem; padding: 1.1rem 0.7rem; }
+    .gai .gai-tech-grid--five .gai-tech-card > span { font-size: 0.9rem; }
+  }
   .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
   .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
   .gai .gai-arch__label { margin: 0; color: #5eead4; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }

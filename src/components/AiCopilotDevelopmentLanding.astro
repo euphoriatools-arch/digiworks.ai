@@ -1,0 +1,1036 @@
+---
+import Header from './Header.astro';
+
+const base = '/ai-copilot-development';
+const icon = (name: string) => `${base}/icons/ai-copilot-${name}-icon.svg`;
+const logo = (name: string) => `${base}/logos/${name}-logo.svg`;
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const values = [
+  { icon: icon('app'), title: 'Embedded assistance', text: 'Work within existing interfaces.' },
+  { icon: icon('layers'), title: 'Relevant context', text: 'Use approved task information.' },
+  { icon: icon('check'), title: 'User control', text: 'Review, edit or dismiss suggestions.' },
+  { icon: icon('chart'), title: 'Measurable value', text: 'Evaluate usefulness and adoption.' },
+];
+
+const services = [
+  { icon: icon('app'), title: 'Custom AI Copilot Development', text: 'Build purpose-designed assistants around your users, business rules and software. Define the supported tasks and how suggestions fit into each workflow.' },
+  { icon: icon('users'), title: 'Enterprise AI Copilot Development', text: 'Equip teams with role-specific assistance connected to approved organizational information. Plan access control and departmental requirements from the start.' },
+  { icon: icon('spark'), title: 'AI Copilot Development for SaaS', text: 'Add AI-powered features to your product, from contextual guidance to inline writing. Match the experience to existing navigation and account permissions.' },
+  { icon: icon('pen'), title: 'Copilot UI/UX Design & Engineering', text: 'Design side panels, command bars and inline suggestions that feel native to the host application. Make review, editing and dismissal clear.' },
+  { icon: icon('link'), title: 'AI Copilot Integration Services', text: 'Connect to approved business APIs and identity providers. Use scoped access and controlled write-back rather than unrestricted system permissions.' },
+  { icon: icon('search'), title: 'Knowledge-Grounded Copilot Development', text: 'Retrieve relevant information from maintained sources and show references where appropriate. Provide a safe fallback when supporting evidence is missing.' },
+  { icon: icon('check'), title: 'Copilot Testing & User Evaluation', text: 'Test factual quality, usability, access boundaries and response times. Evaluate representative user tasks before expanding the rollout.' },
+  { icon: icon('rocket'), title: 'Copilot Deployment & Optimization', text: 'Plan deployment, feedback collection, monitoring and ongoing prompt or model updates. Track cost alongside usefulness and quality.' },
+];
+
+const copilotTypes = [
+  { icon: icon('target'), title: 'Sales & CRM Copilots', text: 'Summarize customer history, suggest follow-up questions and prepare email drafts for review.' },
+  { icon: icon('message'), title: 'Customer Support Copilots', text: 'Retrieve policy information, suggest ticket responses and help representatives understand the current case.' },
+  { icon: icon('code'), title: 'Software Development Copilots', text: 'Support code explanation, documentation and proposed changes within approved repositories.' },
+  { icon: icon('file'), title: 'Document & Knowledge Copilots', text: 'Help staff locate relevant documents, summarize passages and identify information that needs verification.' },
+  { icon: icon('chart'), title: 'Analytics & Reporting Copilots', text: 'Turn authorized reports into reviewable narratives and explanations, without inventing missing figures.' },
+  { icon: icon('app'), title: 'SaaS Product Copilots', text: 'Guide customers through complex product features and generate contextual suggestions inside the interface.' },
+];
+
+const uxPatterns = [
+  { n: '01', title: 'Sidebar', label: 'Contextual assistant', image: `${base}/sidebar.webp`, text: "Persistent assistance beside the user's work." },
+  { n: '02', title: 'Inline', label: 'Writing assistance', image: `${base}/inline.webp`, text: 'Suggestions appear at the point of writing.' },
+  { n: '03', title: 'Command bar', label: 'Task-based actions', image: `${base}/command.webp`, text: 'Quick access to contextual commands.' },
+];
+
+const capabilities = [
+  { icon: icon('layers'), title: 'Context-aware assistance', text: 'Use relevant active-screen information.' },
+  { icon: icon('pen'), title: 'Intelligent drafting', text: 'Prepare editable, brand-aware drafts.' },
+  { icon: icon('search'), title: 'Enterprise knowledge search', text: 'Find authorized source material.' },
+  { icon: icon('spark'), title: 'Contextual recommendations', text: 'Suggest useful next steps.' },
+  { icon: icon('file'), title: 'Document summarization', text: 'Condense relevant content for review.' },
+  { icon: icon('check'), title: 'Human review & editing', text: 'Let users accept, revise or dismiss.' },
+  { icon: icon('users'), title: 'Role-specific assistance', text: 'Adapt experience to permitted tasks.' },
+  { icon: icon('link'), title: 'Source references', text: 'Show supporting evidence when available.' },
+  { icon: icon('message'), title: 'Multilingual support', text: 'Evaluate supported languages.' },
+  { icon: icon('settings'), title: 'Application connectivity', text: 'Use approved APIs and connectors.' },
+  { icon: icon('chart'), title: 'Usage & feedback analytics', text: 'Measure quality and adoption.' },
+  { icon: icon('lock'), title: 'Permission-aware access', text: 'Enforce user access boundaries.' },
+];
+
+const useCases = [
+  { icon: icon('target'), title: 'Sales', text: 'Draft follow-ups from approved CRM records.' },
+  { icon: icon('message'), title: 'Customer support', text: 'Suggest source-backed responses for agents.' },
+  { icon: icon('users'), title: 'Employee onboarding', text: 'Guide staff through approved policies.' },
+  { icon: icon('code'), title: 'Software engineering', text: 'Explain code and draft documentation.' },
+  { icon: icon('pen'), title: 'Marketing operations', text: 'Prepare campaign copy for editorial review.' },
+  { icon: icon('chart'), title: 'Financial operations', text: 'Summarize reports and flag items for review.' },
+  { icon: icon('file'), title: 'Document management', text: 'Help staff understand and compare documents.' },
+  { icon: icon('app'), title: 'SaaS customer experience', text: 'Guide users through relevant product features.' },
+];
+
+const outcomes = [
+  { obj: 'Productivity', measure: 'Time per completed task' },
+  { obj: 'Faster knowledge discovery', measure: 'Time to retrieve relevant information' },
+  { obj: 'Output consistency', measure: 'Quality and correction rates' },
+  { obj: 'User experience', measure: 'Adoption and satisfaction' },
+  { obj: 'Less context switching', measure: 'Applications used per task' },
+  { obj: 'Operating efficiency', measure: 'Cost per assisted task' },
+];
+const compare = [
+  { factor: 'Primary purpose', copilot: 'Assist a user', agent: 'Complete defined tasks', chatbot: 'Answer and engage' },
+  { factor: 'User involvement', copilot: 'Continuous collaboration', agent: 'Checkpoints and exceptions', chatbot: 'Conversation-based' },
+  { factor: 'Context', copilot: 'Active application and task', agent: 'Goal and execution state', chatbot: 'Conversation and knowledge' },
+  { factor: 'Actions', copilot: 'User-directed or approved', agent: 'Multi-step execution', chatbot: 'Optional' },
+  { factor: 'Typical interface', copilot: 'Embedded software', agent: 'Workflow or agent console', chatbot: 'Chat interface' },
+  { factor: 'Best suited for', copilot: 'Employee and product productivity', agent: 'Task automation', chatbot: 'Conversational assistance' },
+];
+
+const buildCompare = [
+  { factor: 'Business fit', custom: 'Tailored to defined requirements', off: 'Standard functionality' },
+  { factor: 'Interface', custom: 'Custom embedded experience', off: 'Provider-defined experience' },
+  { factor: 'Data sources', custom: 'Selected business systems', off: 'Supported connectors' },
+  { factor: 'Investment', custom: 'Higher initial build effort in many cases', off: 'Typically lower initial effort' },
+  { factor: 'Maintenance', custom: 'Requires an operating plan', off: 'Partly vendor-managed' },
+];
+
+const industries = [
+  {
+    icon: icon('pen'),
+    title: 'Marketing & Advertising',
+    text: 'Campaign drafting, brand review and content planning inside marketing tools.',
+    points: ['Campaign drafting assistance', 'Brand review support', 'Content planning outlines', 'In-tool workflow help', 'Publication preparation'],
+  },
+  {
+    icon: icon('app'),
+    title: 'E-commerce & Retail',
+    text: 'Catalog enrichment, support suggestions and merchandising assistance.',
+    points: ['Catalog enrichment suggestions', 'Support reply drafting', 'Merchandising assistance', 'Authorized catalog fields', 'Human confirmation steps'],
+  },
+  {
+    icon: icon('shield'),
+    title: 'Healthcare & Wellness',
+    text: 'Administrative documentation and approved information, with privacy and professional oversight.',
+    points: ['Administrative drafting support', 'Approved information retrieval', 'Privacy-aware assistance', 'Professional oversight', 'Staff-controlled outputs'],
+  },
+  {
+    icon: icon('brief'),
+    title: 'Logistics & Supply Chain',
+    text: 'Shipment summaries, exception review and supplier communication drafts.',
+    points: ['Shipment summarization', 'Exception review notes', 'Supplier communication drafts', 'Operator confirmation', 'Authorized record use'],
+  },
+  {
+    icon: icon('lock'),
+    title: 'Fintech & Financial Services',
+    text: 'Report summarization, compliance research assistance and document review.',
+    points: ['Report summarization', 'Compliance research assistance', 'Document review support', 'Analyst confirmation', 'No transaction execution'],
+  },
+  {
+    icon: icon('settings'),
+    title: 'Automotive',
+    text: 'Dealership sales support, technical documentation and service report drafting.',
+    points: ['Dealership sales support', 'Technical documentation retrieval', 'Service report drafting', 'Advisor collaboration', 'Technician confirmation'],
+  },
+];
+
+const steps = [
+  { n: '01', title: 'Workflow discovery & user research', text: 'Identify roles, repeated tasks and business objectives. Capture a baseline and define what the copilot should not do.', out: 'Requirements & use-case assessment' },
+  { n: '02', title: 'Copilot UX & interaction design', text: 'Prototype suggestions, review controls and failure states within the existing interface.', out: 'UI/UX prototype' },
+  { n: '03', title: 'Architecture & context planning', text: 'Evaluate models, approved sources, permissions and connector feasibility.', out: 'Technical architecture & data-access plan' },
+  { n: '04', title: 'Custom copilot engineering', text: 'Build the interface, context handling, prompts, backend and scoped integrations.', out: 'Functional copilot' },
+  { n: '05', title: 'Testing & user acceptance', text: 'Evaluate representative tasks, security, usability and performance with intended users.', out: 'Evaluation & user acceptance report' },
+  { n: '06', title: 'Deployment & adoption enablement', text: 'Release in stages, guide users and establish support ownership.', out: 'Production copilot & rollout plan' },
+  { n: '07', title: 'Monitoring & continuous optimization', text: 'Review feedback, quality, adoption, latency and cost after deployment.', out: 'Optimization & maintenance plan' },
+];
+
+const stack = [
+  { name: 'OpenAI', icon: logo('openai') },
+  { name: 'Anthropic', icon: logo('anthropic') },
+  { name: 'Google Gemini', icon: logo('google-gemini') },
+  { name: 'Meta', icon: logo('meta') },
+  { name: 'Mistral' },
+  { name: 'LangChain', icon: logo('langchain') },
+  { name: 'React', icon: logo('react') },
+  { name: 'Next.js', icon: logo('nextjs') },
+  { name: 'Python', icon: logo('python') },
+  { name: 'FastAPI', icon: logo('fastapi') },
+  { name: 'Node.js', icon: logo('nodejs') },
+  { name: 'PostgreSQL', icon: logo('postgresql') },
+  { name: 'Google Cloud', icon: logo('google-cloud') },
+  { name: 'Docker', icon: logo('docker') },
+  { name: 'Kubernetes', icon: logo('kubernetes') },
+  { name: 'OpenTelemetry', icon: logo('opentelemetry') },
+];
+const stackNotes = [
+  {
+    title: 'Model & application layer',
+    text: 'GPT, Claude, Gemini, Llama and Mistral are candidates. Consider LangGraph, LlamaIndex, retrieval and structured outputs where needed.',
+  },
+  {
+    title: 'Enterprise deployment',
+    text: 'AWS, Azure or Google Cloud; OAuth 2.0, OpenID Connect, approved APIs and monitoring. Microsoft Copilot Studio is an option when licensing and extensibility fit.',
+  },
+];
+
+const integrations = [
+  { title: 'CRM', text: 'Salesforce, HubSpot, Dynamics 365' },
+  { title: 'ERP', text: 'SAP, Oracle, NetSuite' },
+  { title: 'Collaboration', text: 'Microsoft 365, Teams, Slack' },
+  { title: 'Support', text: 'Zendesk, Intercom, Freshdesk' },
+  { title: 'Knowledge', text: 'SharePoint, Google Drive, knowledge bases' },
+  { title: 'Developer tools', text: 'GitHub, VS Code extensions, custom tools' },
+  { title: 'Analytics', text: 'Power BI and authorized dashboards' },
+  { title: 'Custom applications', text: 'Web, mobile and enterprise APIs' },
+];
+
+const security = [
+  { icon: icon('lock'), title: 'Identity & permissions', text: 'Enforce role and tenant boundaries at the application layer.' },
+  { icon: icon('shield'), title: 'Privacy & encryption', text: 'Minimize sensitive inputs; agree retention and provider settings.' },
+  { icon: icon('check'), title: 'User review', text: 'Validate outputs and require approval for consequential changes.' },
+  { icon: icon('settings'), title: 'Operational safeguards', text: 'Mitigate prompt injection, log access safely and limit usage.' },
+];
+
+const metrics = [
+  { metric: 'Accuracy', why: 'Check factual correctness' },
+  { metric: 'Source accuracy', why: 'Verify cited evidence' },
+  { metric: 'Task time', why: 'Compare against baseline' },
+  { metric: 'Adoption', why: 'Measure regular use' },
+  { metric: 'User satisfaction', why: 'Assess ease and usefulness' },
+  { metric: 'P95 latency', why: 'Track response performance' },
+  { metric: 'Cost per task', why: 'Assess operating efficiency' },
+  { metric: 'Permission tests', why: 'Confirm access enforcement' },
+];
+
+const why = [
+  { icon: icon('users'), title: 'Human-centered engineering', text: 'Define the users, context and interaction goals before selecting the model.' },
+  { icon: icon('app'), title: 'Embedded product experiences', text: 'Design assistance to fit the existing software experience.' },
+  { icon: icon('brain'), title: 'Model-flexible architecture', text: 'Evaluate quality, privacy, latency and cost.' },
+  { icon: icon('shield'), title: 'Security & user control', text: 'Plan permission boundaries and review controls.' },
+  { icon: icon('check'), title: 'Evaluation-driven development', text: 'Test with representative tasks before scaling.' },
+  { icon: icon('chart'), title: 'Continuous optimization', text: 'Plan for feedback, model updates and maintainability.' },
+];
+
+const engagements = [
+  { icon: icon('search'), title: 'Copilot Assessment', text: 'Requirements, workflow analysis, integration feasibility and recommended roadmap.' },
+  { icon: icon('code'), title: 'Copilot MVP', text: 'Focused embedded prototype, core features and evaluation with representative users.' },
+  { icon: icon('rocket'), title: 'Production Copilot', text: 'Full engineering, integration, security, staged rollout and monitoring plan.' },
+];
+
+const related = [
+  { icon: icon('spark'), title: 'Generative AI Development', text: 'End-to-end generative AI software engineering.', href: '/services/generative-ai-development' },
+  { icon: icon('settings'), title: 'AI Agent Development', text: 'Goal-directed multi-step task execution.', href: '/services/ai-agent-development' },
+  { icon: icon('message'), title: 'AI Chatbot Development', text: 'Conversational interfaces and support.', href: '/services/ai-chatbot-development' },
+  { icon: icon('code'), title: 'LLM Application Development', text: 'Complete language-powered products.', href: '/services/llm-application-development' },
+  { icon: icon('search'), title: 'RAG Development Services', text: 'Knowledge retrieval and grounded responses.', href: '/services/rag-development-services' },
+  { icon: icon('link'), title: 'Generative AI Integration', text: 'Connect AI to existing applications.', href: '/services/generative-ai-integration' },
+  { icon: icon('brain'), title: 'Generative AI Consulting', text: 'Strategy, readiness and feasibility.', href: '/services/generative-ai-consulting' },
+  { icon: icon('users'), title: 'AI Training & Support', text: 'User enablement and operational training.', href: '/services/ai-training-and-support' },
+];
+
+const faqs = [
+  { q: 'What are AI copilot development services?', a: 'AI copilot development services design, build and deploy assistants that help users perform tasks inside existing applications. Typical work covers interaction design, model selection, authorized data access, integration, evaluation and rollout.' },
+  { q: 'How does a custom AI copilot work?', a: 'It uses relevant task context and permitted data to generate suggestions, drafts or summaries. The application validates the result and lets the user accept, edit or dismiss it. Any system update must pass the appropriate permission and approval checks.' },
+  { q: 'What is the difference between an AI copilot and an AI agent?', a: 'A copilot primarily assists a user during an active workflow. An agent primarily coordinates steps to achieve a defined goal. Both can use models and tools, but a copilot emphasizes user-directed interaction and review.' },
+  { q: 'What is the difference between an AI copilot and an AI chatbot?', a: 'A chatbot typically uses conversation as its primary interface. A copilot can include chat but is designed around the user’s current application and task, with contextual suggestions and inline assistance.' },
+  { q: 'Can you integrate an AI copilot into my existing software?', a: 'Yes, where the host application supports an appropriate extension, API or custom frontend. We assess the interface, identity system, permissions and connector availability before defining the implementation.' },
+  { q: 'Can a custom AI copilot use my company’s private data?', a: 'Yes, subject to authorization and the chosen architecture. Retrieval and API access should enforce the user’s permissions, minimize sensitive inputs and follow agreed data-handling policies. Model-provider retention settings also require review.' },
+  { q: 'What is the difference between a custom AI copilot and Microsoft Copilot?', a: 'A custom copilot is designed for a specific workflow or software product. Microsoft Copilot refers to Microsoft’s products and platform capabilities. A project may use Microsoft extensibility where appropriate, or an independent application architecture.' },
+  { q: 'How much does custom AI copilot development cost?', a: 'Cost depends on supported tasks, user roles, interface design, integrations, security, model consumption and ongoing support. A feasibility assessment helps determine scope and estimate the build and operating costs.' },
+  { q: 'How long does it take to develop an AI copilot?', a: 'A focused prototype is generally simpler than a production deployment across multiple systems. Discovery determines the timeline based on data readiness, integration complexity, evaluation and rollout requirements.' },
+  { q: 'Do you provide ongoing AI copilot maintenance and optimization?', a: 'A production engagement can include monitoring, user feedback analysis, quality testing, model and prompt updates and cost optimization. The ongoing support scope and responsibilities are defined in the project agreement.' },
+];
+---
+
+<div class="gai noise relative min-h-screen overflow-x-clip">
+  <Header />
+  <main id="main">
+    <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+      <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+            <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+            <a class="hover:text-cyan" href="/services/generative-ai-development">Generative AI</a><span>/</span>
+            <span>AI Copilot Development</span>
+          </nav>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Custom AI engineering for US businesses</p>
+          <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-[3.15rem]">AI Copilot Development Services</h1>
+          <p class="mt-4 max-w-xl font-display text-xl font-semibold leading-snug text-[#69b4ff] sm:text-2xl">Make everyday software a smarter place to work.</p>
+          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">Give your people relevant AI assistance where they already work. DigiWorks AI builds custom copilots that bring drafting, knowledge search and contextual recommendations into your applications, with review controls that keep users in charge.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your AI copilot project</a>
+            <a class="text-sm font-semibold text-cyan" href="#services">Explore copilot solutions ↓</a>
+          </div>
+        </div>
+
+        <div>
+          <article class="overflow-hidden rounded-2xl border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.45)]" style="background:#0b1626" aria-label="Illustrative embedded sales copilot">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
+              <p class="text-xs text-white/55 sm:text-sm"><span class="text-white/80">Sales workspace</span> <span class="text-white/35">/</span> Opportunity</p>
+              <span class="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-emerald-300">Copilot enabled</span>
+            </div>
+            <div class="grid sm:grid-cols-2">
+              <div class="border-b border-white/10 p-4 sm:border-b-0 sm:border-r sm:p-5" style="background:#07111f">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#69b4ff]">Customer opportunity</p>
+                <h3 class="mt-2 font-display text-lg font-bold text-white sm:text-xl">Example Manufacturing Co.</h3>
+                <dl class="mt-5 space-y-4 text-sm">
+                  <div class="border-b border-white/10 pb-3">
+                    <dt class="text-white/45">Stage</dt>
+                    <dd class="mt-1 font-semibold text-white">Technical discovery</dd>
+                  </div>
+                  <div class="border-b border-white/10 pb-3">
+                    <dt class="text-white/45">Recent activity</dt>
+                    <dd class="mt-1 leading-relaxed text-white/80">Discussed ERP integration, document workflows and data security.</dd>
+                  </div>
+                  <div>
+                    <dt class="text-white/45">Next task</dt>
+                    <dd class="mt-1 font-semibold text-white">Prepare discovery follow-up</dd>
+                  </div>
+                </dl>
+                <button type="button" class="gai-mock-btn mt-5" tabindex="-1">Meeting notes <span aria-hidden="true">↗</span></button>
+              </div>
+              <div class="p-4 sm:p-5" style="background:#10243a">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#69b4ff]">AI Copilot</p>
+                <h4 class="mt-4 text-sm font-semibold text-white">Suggested next steps</h4>
+                <ul class="mt-2 space-y-1.5 text-sm leading-relaxed text-white/75">
+                  <li>• Confirm ERP requirements</li>
+                  <li>• Identify approved data sources</li>
+                  <li>• Arrange technical scoping call</li>
+                </ul>
+                <h4 class="mt-5 text-sm font-semibold text-white">Follow-up draft</h4>
+                <p class="mt-2 text-sm leading-relaxed text-white/75">Thank you for sharing your integration requirements. We suggest a technical scoping session to review your ERP environment and document workflows.</p>
+                <p class="mt-3 text-xs text-white/45">Source: Discovery meeting notes</p>
+                <div class="mt-4 flex flex-wrap gap-2.5">
+                  <button type="button" class="gai-mock-btn" tabindex="-1">Insert into email <span aria-hidden="true">↗</span></button>
+                  <button type="button" class="gai-mock-btn" tabindex="-1">Edit <span aria-hidden="true">↗</span></button>
+                </div>
+                <div class="mt-3.5 flex items-center gap-2 text-xs text-white/45">
+                  <button type="button" class="gai-mock-link" tabindex="-1">Regenerate</button>
+                  <span aria-hidden="true">·</span>
+                  <button type="button" class="gai-mock-link" tabindex="-1">Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </article>
+          <p class="mt-3 text-center text-[11px] text-white/40">Illustrative embedded sales copilot · not a client product</p>
+        </div>
+      </div>
+
+      <div class="relative mx-auto mt-14 grid max-w-7xl gap-4 rounded-2xl border border-white/10 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-4" style="background:rgba(255,255,255,0.03)">
+        {values.map((item) => (
+          <article class="flex items-start gap-3 p-2 sm:p-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10" style="background:rgba(255,255,255,0.05)">
+              <img src={item.icon} alt="" width="24" height="24" class="h-6 w-6" />
+            </span>
+            <div>
+              <h3 class="font-display text-base font-bold text-dusk">{item.title}</h3>
+              <p class="mt-1 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">AI copilot development</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">What is AI copilot development?</h2>
+          <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">AI copilot development is the process of building AI-assisted software that helps users perform tasks inside a familiar work environment. A copilot combines a language model, relevant application context, approved knowledge sources and an interface for reviewing suggestions.</p>
+          <h3 class="mt-7 font-display text-xl font-bold text-[#102033]">Built for the work your teams actually do</h3>
+          <p class="mt-3 text-[15px] leading-relaxed text-[#526277]">Instead of introducing another isolated chat tool, we design assistance around specific screens, roles and recurring tasks. The right copilot helps a salesperson prepare a follow-up, a support specialist find a policy or a SaaS user complete a complicated form without leaving the application.</p>
+          <ul class="mt-6 space-y-4 text-sm text-[#526277]">
+            <li class="flex items-start gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src={icon('app')} alt="" width="28" height="28" /></span><span class="pt-1.5"><strong class="text-[#102033]">Familiar environment</strong> — Assistance inside the software users already know.</span></li>
+            <li class="flex items-start gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src={icon('layers')} alt="" width="28" height="28" /></span><span class="pt-1.5"><strong class="text-[#102033]">Context, knowledge and review</strong> — Relevant application context, approved sources and reviewable suggestions.</span></li>
+            <li class="flex items-start gap-3"><span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src={icon('users')} alt="" width="28" height="28" /></span><span class="pt-1.5"><strong class="text-[#102033]">Role-specific tasks</strong> — Assistance designed around screens, roles and recurring work.</span></li>
+          </ul>
+          <a class="mt-7 inline-flex text-sm font-semibold text-[#1d4ed8]" href="#inquiry">Talk to our team →</a>
+        </div>
+        <div class="overflow-hidden rounded-3xl">
+          <img class="h-auto w-full object-cover" src={`${base}/team.webp`} width="1920" height="1080" alt="Product design and engineering team planning an embedded AI copilot experience" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="services" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">What we build</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end AI copilot development services</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Choose a focused capability or combine our design, engineering and deployment services into a custom copilot.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((item) => (
+            <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]"><img src={item.icon} alt="" width="36" height="36" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Reference architecture</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Intelligent assistance within everyday workflows</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">A copilot uses the current task and authorized context to generate a reviewable suggestion. The host application remains responsible for enforcing permissions and business rules.</p>
+        <div class="gai-arch mt-10">
+          <div class="gai-arch__lane">
+            <div class="gai-arch__flow gai-arch__flow--5">
+              {[
+                ['User task', 'Active screen or request'],
+                ['Context layer', 'Identity and permissions'],
+                ['AI services', 'Model + approved sources'],
+                ['Validate', 'Output and policy checks'],
+                ['Review', 'Accept, edit or dismiss'],
+              ].map((item, index) => (
+                <>
+                  <article class:list={['gai-arch__box', index === 2 && 'gai-arch__box--accent']}><h3>{item[0]}</h3><p>{item[1]}</p></article>
+                  {index < 4 && <span class="gai-arch__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h12M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>}
+                </>
+              ))}
+            </div>
+          </div>
+          <div class="gai-arch__bridge" aria-hidden="true"><span>↓</span><p>Reviewable suggestions within the host application</p></div>
+          <div class="gai-arch__decisions">
+            <article class="gai-arch__decision"><h3>Context sources</h3><p>Application state & knowledge. Current record, selected text, role, approved documents and scoped APIs.</p></article>
+            <article class="gai-arch__decision"><h3>Output handling</h3><p>Apply only within scope. Insert a draft, revise a suggestion or discard it. Recheck access for any proposed record update.</p></article>
+            <article class="gai-arch__decision gai-arch__decision--outcome"><h3>Feedback loop</h3><p>Evaluate and improve. Collect appropriate feedback, quality signals and operational metrics.</p></article>
+          </div>
+        </div>
+        <p class="mt-6 text-sm text-dusk/55">Reference architecture. Retrieval, tool access and review requirements depend on the application.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Copilot types</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Custom AI copilots built for your teams</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Deploy assistance for specific roles and tasks rather than a generic assistant for every employee.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {copilotTypes.map((item) => (
+            <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+              <img src={item.icon} alt="" width="36" height="36" />
+              <h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Embedded UX patterns</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Bring AI assistance directly into your software</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Select the interaction pattern that fits the task, rather than forcing every user into a chat window.</p>
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          {uxPatterns.map((item) => (
+            <article class="overflow-hidden rounded-3xl border border-[#e3ebf4] bg-white">
+              <img class="aspect-[16/10] w-full object-cover" src={item.image} width="1200" height="750" alt={`${item.title} AI copilot interface pattern`} />
+              <div class="p-6">
+                <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#1d4ed8]">{item.n} / {item.title}</p>
+                <h3 class="mt-3 font-display text-lg font-bold text-[#102033]">{item.label}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-[#7a8799]">Illustrative interface concepts, not existing client products.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Capabilities</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Intelligent copilot features designed around your users</h2>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {capabilities.map((item) => (
+            <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
+              <img src={item.icon} alt="" width="32" height="32" />
+              <h3 class="mt-4 font-display text-base font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Use cases</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">AI copilots that help your people work smarter</h2>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {useCases.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <h2 class="mt-16 font-display text-3xl font-bold text-dusk sm:text-4xl">Why invest in custom AI copilot development?</h2>
+        <div class="mt-8 grid items-stretch gap-6 lg:grid-cols-2">
+          <div class="overflow-hidden rounded-3xl border border-white/10">
+            <img class="h-full min-h-[280px] w-full object-cover" src={`${base}/support.webp`} width="1920" height="1080" alt="Support specialist using an AI-assisted workspace to resolve customer cases faster" />
+          </div>
+          <div class="overflow-hidden rounded-3xl border border-white/10" style="background:rgba(255,255,255,0.04)">
+            <table class="w-full text-left text-sm">
+              <thead style="background:rgba(255,255,255,0.05)" class="text-dusk">
+                <tr>
+                  <th class="px-5 py-4 font-display font-bold">Business objective</th>
+                  <th class="px-5 py-4 font-display font-bold">Measure</th>
+                </tr>
+              </thead>
+              <tbody class="text-dusk/70">
+                {outcomes.map((item) => (
+                  <tr class="border-t border-white/10">
+                    <td class="px-5 py-3.5 font-semibold text-dusk">{item.obj}</td>
+                    <td class="px-5 py-3.5">{item.measure}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Solution comparison</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Choose the right AI solution for your business</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Copilots, agents and chatbots can share technologies. Their primary purpose and interaction model determine which service is the best fit. Compare with <a class="font-semibold text-[#1d4ed8]" href="/services/ai-agent-development">AI Agent Development</a> and <a class="font-semibold text-[#1d4ed8]" href="/services/ai-chatbot-development">AI Chatbot Development</a> when the job is automation or conversation-first.</p>
+        <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+          <table class="min-w-[760px] w-full text-left text-sm">
+            <thead class="bg-[#f4f7fb] text-[#102033]"><tr><th class="px-5 py-4 font-display font-bold">Factor</th><th class="px-5 py-4 font-display font-bold">AI copilot</th><th class="px-5 py-4 font-display font-bold">AI agent</th><th class="px-5 py-4 font-display font-bold">AI chatbot</th></tr></thead>
+            <tbody class="text-[#526277]">{compare.map((item) => (<tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">{item.factor}</td><td class="px-5 py-4">{item.copilot}</td><td class="px-5 py-4">{item.agent}</td><td class="px-5 py-4">{item.chatbot}</td></tr>))}</tbody>
+          </table>
+        </div>
+        <h2 class="mt-16 font-display text-3xl font-bold text-[#102033] sm:text-4xl">When should you build a custom AI copilot?</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Choose an existing product if it meets your needs. Extend a supported platform if that reduces delivery effort. Build when your workflows, product interface or data requirements are specialized.</p>
+        <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+          <table class="min-w-[680px] w-full text-left text-sm">
+            <thead class="bg-[#f4f7fb] text-[#102033]"><tr><th class="px-5 py-4 font-display font-bold">Factor</th><th class="px-5 py-4 font-display font-bold">Custom copilot</th><th class="px-5 py-4 font-display font-bold">Off-the-shelf tool</th></tr></thead>
+            <tbody class="text-[#526277]">{buildCompare.map((item) => (<tr class="border-t border-[#e3ebf4]"><td class="px-5 py-4 font-semibold text-[#102033]">{item.factor}</td><td class="px-5 py-4">{item.custom}</td><td class="px-5 py-4">{item.off}</td></tr>))}</tbody>
+          </table>
+        </div>
+        <h2 class="mt-16 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Give your teams a smarter way to work</h2>
+        <div class="gai-cta-band mt-8">
+          <div class="gai-cta-band__copy">
+            <h3 class="font-display text-xl font-bold text-white sm:text-2xl">Is a custom copilot right for your business?</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/70">Share your software environment and the tasks that take your team the most time. We can discuss whether to buy, extend or build.</p>
+          </div>
+          <a class="gai-cta-band__btn" href="#inquiry">Request a copilot assessment <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industries</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI copilot development for US industries</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Start with role-specific workflows and adapt the experience to each organization’s data and review requirements.</p>
+        <div class="dw-ind" id="copilot-ind">
+        <div class="dw-ind-nav">
+          {industries.map((item, index) => (
+            <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <img src={item.icon} alt="" width="22" height="22" />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div class="dw-ind-stage">
+          {industries.map((item, index) => (
+            <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => <li>{point}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="process">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Development process</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our AI copilot development process</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">From user research to production, each stage has a defined outcome and agreed acceptance criteria.</p>
+        <ol class="gai-steps">{steps.map((item) => (<li><span>{item.n}</span><div><h3>{item.title}</h3><p>{item.text} <span class="gai-steps__sep">/</span> <strong>Deliverable: {item.out}</strong></p></div></li>))}</ol>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="technology">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Technology ecosystem</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Technologies behind our custom AI copilots</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Choose model, interface and deployment technologies based on the product requirements, not on brand count.</p>
+
+        <div class="gai-tech-grid mt-10">
+          {stack.map((tool) => (
+            <article class={`gai-tech-card${!tool.icon ? ' gai-tech-card--text' : ''}`}>
+              {tool.icon ? <img src={tool.icon} alt="" width="40" height="40" /> : null}
+              <span>{tool.name}</span>
+            </article>
+          ))}
+        </div>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-2">
+          {stackNotes.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-5 md:p-6" style="background:rgba(255,255,255,0.04)">
+              <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-dusk/55">Candidate technologies, not confirmed partnerships or certifications. Brand marks from the available Simple Icons collection; product-specific marks not available are shown as text.</p>
+
+        <h2 class="mt-14 font-display text-3xl font-bold text-dusk sm:text-4xl">Embed AI copilots into the software your business already uses</h2>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {integrations.map((item) => (
+            <article class="rounded-2xl border border-white/10 p-5" style="background:rgba(255,255,255,0.04)">
+              <h3 class="font-display text-base font-bold text-dusk">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-dusk/55">Availability depends on platform APIs, licensing, permissions and project scope.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Security and control</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Secure AI copilots that keep users in control</h2>
+        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {security.map((item) => (<article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)"><div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)"><img src={item.icon} alt="" width="28" height="28" /></div><h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3><p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p></article>))}
+        </div>
+        <article class="mt-8 rounded-3xl border border-white/10 p-6 sm:p-8" style="background:rgba(255,255,255,0.04)"><p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Engineering principle</p><h3 class="mt-3 font-display text-2xl font-bold text-dusk">Keep users in control.</h3><p class="mt-4 text-sm leading-relaxed text-dusk/70">Validate outputs and require approval for consequential changes.</p></article>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="evaluation">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Evaluation and adoption</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Measure how your AI copilot helps your business</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">A useful copilot earns repeated use by producing relevant, accurate suggestions. We evaluate acceptance alongside quality and actual task outcomes.</p>
+
+    <section class="section-pad aurora relative" id="evaluation">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Evaluation and adoption</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Measure how your AI copilot helps your business</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">A useful copilot earns repeated use by producing relevant, accurate suggestions. We evaluate acceptance alongside quality and actual task outcomes.</p>
+
+        <div class="gai-eval mt-10">
+          <div class="gai-eval__graph rounded-3xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.03)">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-cyan">Copilot adoption & quality · simulated data</p>
+              <span class="rounded-full border border-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-dusk/55">Not client results</span>
+            </div>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-3">
+              <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+                <p class="font-display text-3xl font-extrabold text-white">72%</p>
+                <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-cyan">Accepted unchanged</p>
+              </article>
+              <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+                <p class="font-display text-3xl font-extrabold text-white">84%</p>
+                <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-cyan">Weekly active users</p>
+              </article>
+              <article class="rounded-2xl border border-white/10 p-4" style="background:#0f2136">
+                <p class="font-display text-3xl font-extrabold text-white">6 min</p>
+                <p class="mt-1 text-[11px] font-semibold uppercase tracking-wider text-cyan">Mean task time</p>
+              </article>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-white/10 p-3 sm:p-4" style="background:#0b1626">
+              <svg viewBox="0 0 560 168" class="h-[150px] w-full sm:h-[180px]" role="img" aria-label="Simulated chart showing active-user adoption and accepted unchanged rates from week one to week five">
+                <defs>
+                  <linearGradient id="copilotAdoptionFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#69b4ff" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#69b4ff" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="48" y1="16" x2="540" y2="16" />
+                  <line x1="48" y1="44" x2="540" y2="44" />
+                  <line x1="48" y1="72" x2="540" y2="72" />
+                  <line x1="48" y1="100" x2="540" y2="100" />
+                  <line x1="48" y1="128" x2="540" y2="128" />
+                </g>
+                <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif">
+                  <text x="40" y="20" text-anchor="end">100%</text>
+                  <text x="40" y="48" text-anchor="end">75%</text>
+                  <text x="40" y="76" text-anchor="end">50%</text>
+                  <text x="40" y="104" text-anchor="end">25%</text>
+                  <text x="40" y="132" text-anchor="end">0%</text>
+                </g>
+                <g fill="rgba(255,255,255,0.45)" font-size="10" font-family="ui-sans-serif, system-ui, sans-serif" text-anchor="middle">
+                  <text x="80" y="152">W1</text>
+                  <text x="180" y="152">W2</text>
+                  <text x="280" y="152">W3</text>
+                  <text x="380" y="152">W4</text>
+                  <text x="480" y="152">W5</text>
+                </g>
+                <path d="M80 84 L180 69 L280 55 L380 43 L480 34" fill="none" stroke="#69b4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M80 84 L180 69 L280 55 L380 43 L480 34 L480 128 L80 128 Z" fill="url(#copilotAdoptionFill)" />
+                <path d="M80 98 L180 86 L280 73 L380 60 L480 48" fill="none" stroke="#5eead4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                <g fill="#69b4ff">
+                  <circle cx="80" cy="84" r="3.2" /><circle cx="180" cy="69" r="3.2" /><circle cx="280" cy="55" r="3.2" /><circle cx="380" cy="43" r="3.2" /><circle cx="480" cy="34" r="3.2" />
+                </g>
+                <g fill="#5eead4">
+                  <circle cx="80" cy="98" r="3.2" /><circle cx="180" cy="86" r="3.2" /><circle cx="280" cy="73" r="3.2" /><circle cx="380" cy="60" r="3.2" /><circle cx="480" cy="48" r="3.2" />
+                </g>
+              </svg>
+              <p class="mt-2 text-xs text-dusk/55"><span class="text-[#69b4ff]">● Active-user adoption</span> · <span class="text-[#5eead4]">● Accepted unchanged</span></p>
+            </div>
+
+            <div class="mt-5">
+              <p class="text-sm font-semibold text-dusk">Suggestion outcomes</p>
+              <div class="mt-3 flex h-3 overflow-hidden rounded-full" aria-hidden="true">
+                <span style="width:72%;background:#1683ff"></span>
+                <span style="width:19%;background:#5eead4"></span>
+                <span style="width:9%;background:rgba(255,255,255,0.25)"></span>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">72% accepted unchanged · 19% edited and applied · 9% dismissed</p>
+              <p class="mt-2 text-xs text-dusk/50">Hypothetical figures, not client results. No performance guarantee.</p>
+            </div>
+          </div>
+
+          <div class="gai-eval__table overflow-hidden rounded-3xl border border-white/10" style="background:rgba(255,255,255,0.04)">
+            <table class="h-full w-full text-left text-sm">
+              <thead style="background:rgba(255,255,255,0.05)" class="text-dusk">
+                <tr>
+                  <th class="px-5 py-4 font-display font-bold">Metric</th>
+                  <th class="px-5 py-4 font-display font-bold">Why it matters</th>
+                </tr>
+              </thead>
+              <tbody class="text-dusk/70">
+                {metrics.map((item) => (
+                  <tr class="border-t border-white/10">
+                    <td class="px-5 py-3.5 font-semibold text-dusk">{item.metric}</td>
+                    <td class="px-5 py-3.5">{item.why}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="in-action">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Application in action</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Transform everyday software into an AI-assisted workspace</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">Explore how a sales copilot can support a representative during technical discovery without taking control of customer communications.</p>
+        <div class="mt-10 overflow-hidden rounded-3xl border border-white/10"><img class="h-auto w-full object-cover" src={`${base}/demo.webp`} width="1920" height="1080" alt="Illustrative custom CRM interface with an embedded sales copilot panel" /></div>
+        <div class="mt-6 grid gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)"><h3 class="font-display text-lg font-bold text-dusk">Contextual assistance</h3><p class="mt-3 text-sm leading-relaxed text-dusk/70">The copilot uses the selected opportunity and authorized meeting notes to suggest next steps.</p></article>
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)"><h3 class="font-display text-lg font-bold text-dusk">Human control</h3><p class="mt-3 text-sm leading-relaxed text-dusk/70">The representative can insert, edit or dismiss the draft. Sending remains a deliberate user action.</p></article>
+          <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)"><h3 class="font-display text-lg font-bold text-dusk">Measurable outcome</h3><p class="mt-3 text-sm leading-relaxed text-dusk/70">Compare draft preparation time, factual accuracy and reviewer corrections with the existing process.</p></article>
+        </div>
+        <p class="mt-5 text-sm text-dusk/55">Illustrative custom CRM interface; not an actual DigiWorks client implementation.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Why DigiWorks AI</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Your custom AI copilot development company</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">DigiWorks AI brings together application engineering and human-centered AI design so your copilot is built around real tasks, not a standalone model demo.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{why.map((item) => (<article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]"><img src={item.icon} alt="" width="36" height="36" /><h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p></article>))}</div>
+        <h2 class="mt-16 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI copilot development for every business stage</h2>
+        <div class="mt-8 grid gap-5 md:grid-cols-3">{engagements.map((item) => (<article class="rounded-3xl border border-[#e3ebf4] bg-white p-6"><img src={item.icon} alt="" width="36" height="36" /><h3 class="mt-4 font-display text-lg font-bold text-[#102033]">{item.title}</h3><p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p></article>))}</div>
+        <p class="mt-6 text-sm text-[#7a8799]">Cost and schedule depend on roles, interface complexity, source systems, model usage, evaluation and support. Scope and commercial terms are agreed before implementation.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="related">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Related services</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Explore related generative AI services</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">{related.map((item) => (<a class="rounded-3xl border border-white/10 p-6 transition hover:border-cyan/40" style="background:rgba(255,255,255,0.04)" href={item.href}><img src={item.icon} alt="" width="36" height="36" /><h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3><p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p></a>))}</div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="faq">
+      <div class="relative mx-auto max-w-3xl">
+        <div class="text-center"><span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQ</span><h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">Frequently asked questions</span></h2><p class="mt-4 text-dusk/75">Answers for businesses evaluating a custom copilot project.</p></div>
+        <div class="mt-12 space-y-4">
+          {faqs.map((item, index) => (<details class="glass group relative overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5"><span class="flex items-baseline gap-4"><span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span><span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span></span><span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span></summary><p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true"><div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div></div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-3xl text-center"><h2 class="font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Build an AI copilot that works the way your business does.</span></h2><p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us about your users, existing software and the everyday tasks you want to improve. We can discuss feasibility, the right interaction model and a practical delivery plan.</p><div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Discuss your AI copilot project <span aria-hidden="true">→</span></a></div></div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+          <div class="relative grid gap-12 lg:grid-cols-2">
+            <div>
+              <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let's build</span>
+              <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Build an AI copilot that works the way your <span class="text-gradient">business does.</span></h2>
+              <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Tell us about your users, existing software and the everyday tasks you want to improve. We can discuss feasibility, the right interaction model and a practical delivery plan.</p>
+              <ul class="mt-6 space-y-2 text-sm text-dusk/70"><li>✓ Copilot feasibility assessment</li><li>✓ User experience and architecture recommendations</li><li>✓ Development scope and next steps</li></ul>
+              <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488</a>
+            </div>
+            <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" /><input class={field} name="email" type="email" required placeholder="Business email" aria-label="Business email" autocomplete="email" /></div>
+              <input class={field} name="company" placeholder="Company name" aria-label="Company name" autocomplete="organization" />
+              <input class={field} name="platform" placeholder="Existing software or platform" aria-label="Existing software or platform" />
+              <input class={field} name="users" placeholder="Target users" aria-label="Target users" />
+              <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="Project requirements" aria-label="Project requirements"></textarea>
+              <button class="btn-primary w-full !py-4 !text-base" type="submit">Get a Quote <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] text-dusk/45">Your information is handled according to our <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-24 overflow-hidden">
+    <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-dusk/10 pt-10">
+        <div class="mb-6 flex items-center justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p><h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3></div><a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">Austin</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p></div></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">London</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row"><p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p><div class="flex gap-5 text-xs"><a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a><a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<style is:inline>
+  #copilot-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #copilot-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #copilot-ind .dw-ind-tab img { width: 22px; height: 22px; flex: none; object-fit: contain; }
+  #copilot-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #copilot-ind .dw-ind-tab.is-on, #copilot-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #2563eb; }
+  #copilot-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #copilot-ind .dw-ind-panel.is-on { display: block; }
+  #copilot-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #copilot-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #copilot-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #copilot-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #copilot-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #copilot-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #copilot-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #copilot-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('copilot-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai .gai-mock-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.35rem;
+    padding: 0.55rem 0.95rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: #1678ed;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 18px rgba(22, 120, 237, 0.28);
+    cursor: default;
+  }
+  .gai .gai-mock-btn span { font-size: 0.9em; opacity: 0.95; }
+  .gai .gai-mock-link {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.48);
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: default;
+  }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai .gai-steps { display: flex; flex-direction: column; gap: 0; margin: 2.5rem 0 0; padding: 0; list-style: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 1.5rem; background: rgba(255,255,255,0.03); overflow: hidden; }
+  .gai .gai-steps li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; padding: 1.35rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .gai .gai-steps li:last-child { border-bottom: 0; }
+  .gai .gai-steps > li > span { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border-radius: 0.7rem; background: #1a3a66; color: #9fd4ff; font-weight: 700; font-size: 0.82rem; border: 1px solid rgba(105,180,255,0.25); }
+  .gai .gai-steps h3 { margin: 0.1rem 0 0; color: #fff; font-size: 1.05rem; font-weight: 700; }
+  .gai .gai-steps p { margin: 0.45rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.92rem; line-height: 1.5; }
+  .gai .gai-steps__sep { color: rgba(255,255,255,0.35); }
+  .gai .gai-steps strong { color: #9fd4ff; font-weight: 600; }
+  .gai .gai-cta-band {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #0b1626;
+  }
+  .gai .gai-cta-band__copy { min-width: 0; flex: 1 1 auto; max-width: 40rem; }
+  .gai .gai-cta-band__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex: none;
+    min-height: 3rem;
+    padding: 0.85rem 1.35rem;
+    border-radius: 0.75rem;
+    background: #1678ed;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(22, 120, 237, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .gai .gai-cta-band__btn:hover { background: #3b8fff; }
+  @media (min-width: 768px) {
+    .gai .gai-cta-band {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: 2rem 2rem;
+    }
+  }
+  .gai .gai-eval { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-eval__graph,
+  .gai .gai-eval__table { min-width: 0; }
+  @media (min-width: 1024px) {
+    .gai .gai-eval { flex-direction: row; align-items: stretch; gap: 1.5rem; }
+    .gai .gai-eval__graph { flex: 1.35 1 0; }
+    .gai .gai-eval__table { flex: 1 1 0; }
+  }
+  .gai .gai-tech-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .gai .gai-tech-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    min-height: 7.25rem;
+    padding: 1.15rem 0.85rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: #f4f7fb;
+    color: #102033;
+    text-align: center;
+  }
+  .gai .gai-tech-card img { width: 2.35rem; height: 2.35rem; object-fit: contain; }
+  .gai .gai-tech-card > span:last-child { font-size: 0.92rem; font-weight: 700; line-height: 1.2; }
+  .gai .gai-tech-card--text { justify-content: center; }
+  .gai .gai-tech-card--text > span { font-size: 1.05rem; }
+  @media (min-width: 640px) {
+    .gai .gai-tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  }
+  @media (min-width: 1024px) {
+    .gai .gai-tech-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+    .gai .gai-tech-card { min-height: 8rem; }
+  }
+  .gai .gai-arch { display: flex; flex-direction: column; gap: 1.25rem; }
+  .gai .gai-arch__lane { display: flex; flex-direction: column; gap: 0.85rem; }
+  .gai .gai-arch__flow { display: flex; flex-direction: column; gap: 0.55rem; }
+  .gai .gai-arch__box { flex: 1 1 0; min-width: 0; border: 1px solid rgba(255,255,255,0.12); background: #10243a; border-radius: 1.1rem; padding: 1.1rem 1.15rem; }
+  .gai .gai-arch__box--accent { border-color: rgba(22,131,255,0.55); background: #1683ff; }
+  .gai .gai-arch__box--accent h3 { color: #fff; }
+  .gai .gai-arch__box--accent p { color: rgba(255,255,255,0.88); }
+  .gai .gai-arch__box h3 { margin: 0; color: #fff; font-size: 1rem; font-weight: 700; }
+  .gai .gai-arch__box p { margin: 0.35rem 0 0; color: rgba(255,255,255,0.65); font-size: 0.88rem; }
+  .gai .gai-arch__arrow { display: flex; align-items: center; justify-content: center; color: #5eead4; }
+  .gai .gai-arch__arrow svg { width: 1.35rem; height: 1.35rem; transform: rotate(90deg); }
+  .gai .gai-arch__bridge { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; color: rgba(148,197,255,0.85); text-align: center; }
+  .gai .gai-arch__bridge span { color: #5eead4; font-size: 1.1rem; }
+  .gai .gai-arch__bridge p { margin: 0; font-size: 0.78rem; font-weight: 600; }
+  .gai .gai-arch__decisions { display: grid; gap: 1rem; }
+  .gai .gai-arch__decision { border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); border-radius: 1.25rem; padding: 1.25rem 1.35rem; }
+  .gai .gai-arch__decision h3 { margin: 0; color: #fff; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; }
+  .gai .gai-arch__decision p { margin: 0.65rem 0 0; color: rgba(255,255,255,0.68); font-size: 0.9rem; line-height: 1.55; }
+  .gai .gai-arch__decision--outcome { border-color: rgba(22,131,255,0.35); background: rgba(22,131,255,0.12); }
+  @media (min-width: 900px) {
+    .gai .gai-arch__flow--5 { display: grid; grid-template-columns: minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr) 1.15rem minmax(0,1fr); align-items: stretch; gap: 0.45rem; }
+    .gai .gai-arch__arrow { align-self: center; justify-self: center; }
+    .gai .gai-arch__arrow svg { transform: none; width: 1.25rem; height: 1.25rem; }
+    .gai .gai-arch__decisions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+    .gai .gai-arch__box { padding: 1rem 0.95rem; }
+    .gai .gai-arch__box h3 { font-size: 0.95rem; }
+    .gai .gai-arch__box p { font-size: 0.82rem; }
+    .gai .gai-steps li { padding: 1.5rem 1.6rem; gap: 1.25rem; }
+  }
+</style>

@@ -1098,6 +1098,16 @@
       "permanent": true
     },
     {
+      "source": "/services/ai-copilot-development",
+      "destination": "/services/ai-copilot-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-copilot-development/",
+      "destination": "/services/ai-copilot-development.html",
+      "permanent": true
+    },
+    {
       "source": "/services/ai-chatbot-development",
       "destination": "/services/ai-chatbot-development.html",
       "permanent": true

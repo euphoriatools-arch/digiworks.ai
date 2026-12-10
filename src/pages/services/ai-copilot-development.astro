@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AiCopilotDevelopmentLanding from '../../components/AiCopilotDevelopmentLanding.astro';
+
+const title = 'AI Copilot Development Services in USA | DigiWorks AI';
+const description = 'Build custom AI copilots with DigiWorks AI to embed contextual assistance into business software, improve employee productivity, and keep users in control.';
+const faqs = [
+  { q: 'What are AI copilot development services?', a: 'AI copilot development services design, build and deploy assistants that help users perform tasks inside existing applications. Typical work covers interaction design, model selection, authorized data access, integration, evaluation and rollout.' },
+  { q: 'How does a custom AI copilot work?', a: 'It uses relevant task context and permitted data to generate suggestions, drafts or summaries. The application validates the result and lets the user accept, edit or dismiss it. Any system update must pass the appropriate permission and approval checks.' },
+  { q: 'What is the difference between an AI copilot and an AI agent?', a: 'A copilot primarily assists a user during an active workflow. An agent primarily coordinates steps to achieve a defined goal. Both can use models and tools, but a copilot emphasizes user-directed interaction and review.' },
+  { q: 'What is the difference between an AI copilot and an AI chatbot?', a: 'A chatbot typically uses conversation as its primary interface. A copilot can include chat but is designed around the user’s current application and task, with contextual suggestions and inline assistance.' },
+  { q: 'Can you integrate an AI copilot into my existing software?', a: 'Yes, where the host application supports an appropriate extension, API or custom frontend. We assess the interface, identity system, permissions and connector availability before defining the implementation.' },
+  { q: 'Can a custom AI copilot use my company’s private data?', a: 'Yes, subject to authorization and the chosen architecture. Retrieval and API access should enforce the user’s permissions, minimize sensitive inputs and follow agreed data-handling policies. Model-provider retention settings also require review.' },
+  { q: 'What is the difference between a custom AI copilot and Microsoft Copilot?', a: 'A custom copilot is designed for a specific workflow or software product. Microsoft Copilot refers to Microsoft’s products and platform capabilities. A project may use Microsoft extensibility where appropriate, or an independent application architecture.' },
+  { q: 'How much does custom AI copilot development cost?', a: 'Cost depends on supported tasks, user roles, interface design, integrations, security, model consumption and ongoing support. A feasibility assessment helps determine scope and estimate the build and operating costs.' },
+  { q: 'How long does it take to develop an AI copilot?', a: 'A focused prototype is generally simpler than a production deployment across multiple systems. Discovery determines the timeline based on data readiness, integration complexity, evaluation and rollout requirements.' },
+  { q: 'Do you provide ongoing AI copilot maintenance and optimization?', a: 'A production engagement can include monitoring, user feedback analysis, quality testing, model and prompt updates and cost optimization. The ongoing support scope and responsibilities are defined in the project agreement.' },
+];
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/ai-copilot-development.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <AiCopilotDevelopmentLanding />
+</BaseLayout>

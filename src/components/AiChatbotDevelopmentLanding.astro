@@ -85,12 +85,42 @@ const outcomes = [
 ];
 
 const industries = [
-  { icon: '/ai-chatbot-development/icons/customer-lead-qualification.svg', title: 'Marketing & advertising', text: 'Qualify campaign inquiries, explain services and guide leads to the right team.' },
-  { icon: '/ai-chatbot-development/icons/ecommerce-chatbot.svg', title: 'E-commerce & retail', text: 'Help shoppers find suitable products, explain delivery and returns, and route order exceptions.' },
-  { icon: '/ai-chatbot-development/icons/secure-data-privacy.svg', title: 'Healthcare & wellness', text: 'Assist with administrative questions and appointment requests using approved non-diagnostic information.' },
-  { icon: '/ai-chatbot-development/icons/chatbot-workflow-orchestration.svg', title: 'Logistics & supply chain', text: 'Explain shipment status from authorized records and guide customers through delivery exceptions.' },
-  { icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg', title: 'Fintech & financial services', text: 'Answer approved product and policy questions while routing regulated advice and sensitive requests to staff.' },
-  { icon: '/ai-chatbot-development/icons/ai-chatbot-robot.svg', title: 'Automotive', text: 'Help dealership visitors find vehicle details, request service appointments and qualify sales inquiries.' },
+  {
+    icon: '/ai-chatbot-development/icons/customer-lead-qualification.svg',
+    title: 'Marketing & advertising',
+    text: 'Qualify campaign inquiries, explain services and guide leads to the right team.',
+    points: ['Lead qualification and routing', 'Approved service explanations', 'Campaign offer answers', 'High-value conversation handoff', 'Sales-ready inquiry capture'],
+  },
+  {
+    icon: '/ai-chatbot-development/icons/ecommerce-chatbot.svg',
+    title: 'E-commerce & retail',
+    text: 'Help shoppers find suitable products, explain delivery and returns, and route order exceptions.',
+    points: ['Product discovery guidance', 'Delivery and returns explanations', 'Order exception routing', 'Catalog-based recommendations', 'Support handoff with context'],
+  },
+  {
+    icon: '/ai-chatbot-development/icons/secure-data-privacy.svg',
+    title: 'Healthcare & wellness',
+    text: 'Assist with administrative questions and appointment requests using approved non-diagnostic information.',
+    points: ['Administrative question support', 'Appointment request collection', 'Non-diagnostic information only', 'Sensitive request escalation', 'Scheduling staff handoff'],
+  },
+  {
+    icon: '/ai-chatbot-development/icons/chatbot-workflow-orchestration.svg',
+    title: 'Logistics & supply chain',
+    text: 'Explain shipment status from authorized records and guide customers through delivery exceptions.',
+    points: ['Authorized shipment status updates', 'Delivery exception guidance', 'Next-step delivery options', 'Operations team escalation', 'Tracking from systems of record'],
+  },
+  {
+    icon: '/ai-chatbot-development/icons/enterprise-knowledge-database.svg',
+    title: 'Fintech & financial services',
+    text: 'Answer approved product and policy questions while routing regulated advice and sensitive requests to staff.',
+    points: ['Approved policy answers', 'Product knowledge responses', 'Regulated advice boundaries', 'Sensitive request escalation', 'Staff handoff for compliance topics'],
+  },
+  {
+    icon: '/ai-chatbot-development/icons/ai-chatbot-robot.svg',
+    title: 'Automotive',
+    text: 'Help dealership visitors find vehicle details, request service appointments and qualify sales inquiries.',
+    points: ['Vehicle detail answers', 'Service appointment requests', 'Sales inquiry qualification', 'Approved inventory facts', 'Dealership team handoff'],
+  },
 ];
 
 const steps = [
@@ -185,12 +215,15 @@ const engagements = [
 ];
 
 const related = [
-  { title: 'Generative AI Development', text: 'End-to-end AI applications.', href: '/services/generative-ai-development' },
-  { title: 'RAG Development Services', text: 'Retrieval and grounded knowledge.', href: '/services/rag-development-services' },
-  { title: 'Generative AI Integration', text: 'AI features in existing systems.', href: '/services/generative-ai-integration' },
-  { title: 'AI Agent Development', text: 'Controlled multi-step actions.', href: '/services/ai-agent-development' },
-  { title: 'Conversational AI Solutions', text: 'Broader chat and voice programs.', href: '/solutions/conversational-ai' },
-  { title: 'NLP Development', text: 'Language processing and extraction.', href: '/services/natural-language-processing' },
+  { icon: '/ai-chatbot-development/icons/ai-language-model.svg', title: 'Generative AI Development', text: 'End-to-end generative AI engineering.', href: '/services/generative-ai-development' },
+  { icon: '/ai-chatbot-development/icons/chatbot-workflow-orchestration.svg', title: 'AI Agent Development', text: 'Goal-directed multi-step task execution.', href: '/services/ai-agent-development' },
+  { icon: '/ai-chatbot-development/icons/website-chatbot-interface.svg', title: 'AI Copilot Development', text: 'Embedded assistance inside everyday software.', href: '/services/ai-copilot-development' },
+  { icon: '/ai-chatbot-development/icons/chatbot-software-development.svg', title: 'LLM Application Development', text: 'Complete language-powered software products.', href: '/services/llm-application-development' },
+  { icon: '/ai-chatbot-development/icons/knowledge-retrieval-search.svg', title: 'RAG Development Services', text: 'Knowledge retrieval and grounding.', href: '/services/rag-development-services' },
+  { icon: '/ai-chatbot-development/icons/chatbot-api-integration.svg', title: 'Generative AI Integration', text: 'AI capabilities in existing applications.', href: '/services/generative-ai-integration' },
+  { icon: '/ai-chatbot-development/icons/chatbot-assessment-checklist.svg', title: 'Generative AI Consulting', text: 'Strategy, readiness and feasibility assessments.', href: '/services/generative-ai-consulting' },
+  { icon: '/ai-chatbot-development/icons/conversational-ai-message.svg', title: 'Conversational AI Solutions', text: 'Broader chat and voice programs.', href: '/solutions/conversational-ai' },
+  { icon: '/ai-chatbot-development/icons/multilingual-communication.svg', title: 'NLP Development', text: 'Language processing and extraction.', href: '/services/natural-language-processing' },
 ];
 ---
 <div class="bot noise relative min-h-screen overflow-x-clip">
@@ -453,16 +486,25 @@ const related = [
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
       <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI chatbot development for US industries</h2>
       <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Conversation requirements vary by sector. Match the chatbot’s knowledge, allowed actions and handoff rules to the risks and operating needs of each environment. Industry examples are proposed applications, not claims of completed projects.</p>
-      <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {industries.map((item) => (
-          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6 shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
-            <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eef4ff]">
-              <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+      <div class="dw-ind" id="bot-ind">
+        <div class="dw-ind-nav">
+          {industries.map((item, index) => (
+            <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <img src={item.icon} alt="" width="22" height="22" />
+              <span>{item.title}</span>
+            </button>
+          ))}
+        </div>
+        <div class="dw-ind-stage">
+          {industries.map((item, index) => (
+            <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+              <p>{item.text}</p>
+              <ul>
+                {item.points.map((point) => <li>{point}</li>)}
+              </ul>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
-          </article>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -748,18 +790,18 @@ const related = [
     </div>
   </section>
 
-  <section class="section-pad dw-light" style="background:#f4f7fb">
-    <div class="mx-auto max-w-7xl">
-      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Explore related capabilities</p>
-      <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Related generative AI services</h2>
-      <p class="mt-4 text-[15px] text-[#526277]">Combine complementary services when your project requires deeper retrieval engineering, AI integration or task execution.</p>
+  <section class="section-pad aurora relative" id="related">
+    <div class="relative mx-auto max-w-7xl">
+      <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Explore related services</p>
+      <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Related generative AI services</h2>
+      <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">Combine complementary services when your project requires deeper retrieval engineering, AI integration or task execution.</p>
       <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {related.map((item) => (
-          <article class="rounded-3xl border border-[#e3ebf4] bg-white p-6">
-            <h3 class="font-display text-lg font-bold text-[#102033]">{item.title}</h3>
-            <p class="mt-3 text-sm text-[#526277]">{item.text}</p>
-            <a class="mt-4 inline-flex text-sm font-semibold text-[#1d4ed8]" href={item.href}>Explore →</a>
-          </article>
+          <a class="rounded-3xl border border-white/10 p-6 transition hover:border-cyan/40" style="background:rgba(255,255,255,0.04)" href={item.href}>
+            <img src={item.icon} alt="" width="36" height="36" class="h-9 w-9" />
+            <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+          </a>
         ))}
       </div>
     </div>
@@ -910,7 +952,43 @@ const related = [
 </footer>
 </div>
 
-
+<style is:inline>
+  #bot-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #bot-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #bot-ind .dw-ind-tab img { width: 22px; height: 22px; flex: none; object-fit: contain; }
+  #bot-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #bot-ind .dw-ind-tab.is-on, #bot-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #2563eb; }
+  #bot-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #bot-ind .dw-ind-panel.is-on { display: block; }
+  #bot-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #bot-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #bot-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #bot-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #bot-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #bot-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #bot-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #bot-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('bot-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
 
 <style is:global>
   .bot { background: rgb(10, 18, 30); color: #fff; }
