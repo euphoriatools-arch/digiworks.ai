@@ -130,16 +130,16 @@ const industries = [
 ];
 
 const steps = [
-  { n: '01', icon: icon('search'), title: 'Workflow discovery & user research', text: 'Identify roles, repeated tasks and business objectives. Capture a baseline and define what the copilot should not do.', out: 'Requirements & use-case assessment' },
-  { n: '02', icon: icon('pen'), title: 'Copilot UX & interaction design', text: 'Prototype suggestions, review controls and failure states within the existing interface.', out: 'UI/UX prototype' },
-  { n: '03', icon: icon('layers'), title: 'Architecture & context planning', text: 'Evaluate models, approved sources, permissions and connector feasibility.', out: 'Technical architecture & data-access plan' },
-  { n: '04', icon: icon('code'), title: 'Custom copilot engineering', text: 'Build the interface, context handling, prompts, backend and scoped integrations.', out: 'Functional copilot' },
-  { n: '05', icon: icon('check'), title: 'Testing & user acceptance', text: 'Evaluate representative tasks, security, usability and performance with intended users.', out: 'Evaluation & user acceptance report' },
-  { n: '06', icon: icon('rocket'), title: 'Deployment & adoption enablement', text: 'Release in stages, guide users and establish support ownership.', out: 'Production copilot & rollout plan' },
-  { n: '07', icon: icon('chart'), title: 'Monitoring & continuous optimization', text: 'Review feedback, quality, adoption, latency and cost after deployment.', out: 'Optimization & maintenance plan' },
+  { n: '01', title: 'Workflow discovery & user research', text: 'Identify roles, repeated tasks and business objectives. Capture a baseline and define what the copilot should not do.', out: 'Requirements & use-case assessment' },
+  { n: '02', title: 'Copilot UX & interaction design', text: 'Prototype suggestions, review controls and failure states within the existing interface.', out: 'UI/UX prototype' },
+  { n: '03', title: 'Architecture & context planning', text: 'Evaluate models, approved sources, permissions and connector feasibility.', out: 'Technical architecture & data-access plan' },
+  { n: '04', title: 'Custom copilot engineering', text: 'Build the interface, context handling, prompts, backend and scoped integrations.', out: 'Functional copilot' },
+  { n: '05', title: 'Testing & user acceptance', text: 'Evaluate representative tasks, security, usability and performance with intended users.', out: 'Evaluation & user acceptance report' },
+  { n: '06', title: 'Deployment & adoption enablement', text: 'Release in stages, guide users and establish support ownership.', out: 'Production copilot & rollout plan' },
+  { n: '07', title: 'Monitoring & continuous optimization', text: 'Review feedback, quality, adoption, latency and cost after deployment.', out: 'Optimization & maintenance plan' },
 ];
-const stepsLeft = steps.filter((_, i) => i % 2 === 0);
-const stepsRight = steps.filter((_, i) => i % 2 === 1);
+const stepsLeft = steps.slice(0, 4);
+const stepsRight = steps.slice(4);
 
 const stack = [
   { name: 'OpenAI', icon: logo('openai') },
@@ -554,30 +554,35 @@ const faqs = [
 
     <section class="section-pad aurora relative" id="process">
       <div class="relative mx-auto max-w-7xl">
-        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Development process</p>
-        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Our AI copilot development process</h2>
+        <h2 class="font-display text-3xl font-bold text-dusk sm:text-4xl">Our AI copilot development process</h2>
         <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-dusk/70">From user research to production, each stage has a defined outcome and agreed acceptance criteria.</p>
 
-        <div class="gai-zz" aria-label="AI copilot development process steps">
-          <div class="gai-zz__col gai-zz__col--left">
+        <div class="gai-process" aria-label="AI copilot development process steps">
+          <div class="gai-process__col">
             {stepsLeft.map((item) => (
-              <article class="gai-zz__card">
-                <div class="gai-zz__icon"><img src={item.icon} alt="" width="22" height="22" /></div>
-                <p class="gai-zz__n">{item.n}</p>
+              <article class="gai-process__step">
+                <p class="gai-process__n">{item.n}</p>
                 <h3>{item.title}</h3>
-                <p class="gai-zz__text">{item.text}</p>
-                <p class="gai-zz__out">Deliverable: {item.out}</p>
+                <p class="gai-process__text">{item.text}</p>
+                <p class="gai-process__out">Deliverable: {item.out}</p>
               </article>
             ))}
           </div>
-          <div class="gai-zz__col gai-zz__col--right">
+          <div class="gai-process__col">
+            <div class="gai-process__media">
+              <img
+                src={`${base}/team.webp`}
+                width="1920"
+                height="1080"
+                alt="Product, design and engineering team reviewing an embedded AI copilot interface"
+              />
+            </div>
             {stepsRight.map((item) => (
-              <article class="gai-zz__card">
-                <div class="gai-zz__icon"><img src={item.icon} alt="" width="22" height="22" /></div>
-                <p class="gai-zz__n">{item.n}</p>
+              <article class="gai-process__step">
+                <p class="gai-process__n">{item.n}</p>
                 <h3>{item.title}</h3>
-                <p class="gai-zz__text">{item.text}</p>
-                <p class="gai-zz__out">Deliverable: {item.out}</p>
+                <p class="gai-process__text">{item.text}</p>
+                <p class="gai-process__out">Deliverable: {item.out}</p>
               </article>
             ))}
           </div>
@@ -961,86 +966,79 @@ const faqs = [
   .gai summary::-webkit-details-marker { display: none; }
   .gai details[open] .gai-plus { transform: rotate(45deg); }
   .gai .gai-plus { transition: transform 0.3s; }
-  .gai .gai-zz {
+  .gai #process .gai-process {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: 1.75rem;
     margin-top: 2.5rem;
+    align-items: start;
   }
-  .gai .gai-zz__col {
+  .gai #process .gai-process__col {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    min-width: 0;
   }
-  .gai .gai-zz__card {
-    border: 1px solid #1a82ff;
-    border-radius: 1.5rem;
-    background: rgba(255, 255, 255, 0.04);
-    padding: 1.35rem 1.25rem 1.4rem;
+  .gai #process .gai-process__media {
+    overflow: hidden;
+    border-radius: 1.15rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.35rem;
   }
-  .gai .gai-zz__icon {
-    display: grid;
-    width: 2.4rem;
-    height: 2.4rem;
-    place-items: center;
-    border-radius: 0.7rem;
-    background: rgba(26, 130, 255, 0.12);
-    border: 1px solid rgba(26, 130, 255, 0.45);
+  .gai #process .gai-process__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
   }
-  .gai .gai-zz__icon img {
-    width: 1.35rem;
-    height: 1.35rem;
-    object-fit: contain;
+  .gai #process .gai-process__step {
+    padding: 1.35rem 0 1.45rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-  .gai .gai-zz__n {
-    margin: 0.85rem 0 0;
-    color: #69b4ff;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+  .gai #process .gai-process__col > .gai-process__step:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
-  .gai .gai-zz__card h3 {
-    margin: 0.85rem 0 0;
+  .gai #process .gai-process__n {
+    margin: 0;
+    color: #1a82ff;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .gai #process .gai-process__step h3 {
+    margin: 0.7rem 0 0;
     color: #fff;
-    font-size: 1.12rem;
+    font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.3;
   }
-  .gai .gai-zz__n + h3 {
-    margin-top: 0.35rem;
-  }
-  .gai .gai-zz__text {
-    margin: 0.65rem 0 0;
+  .gai #process .gai-process__text {
+    margin: 0.55rem 0 0;
     color: rgba(255, 255, 255, 0.68);
-    font-size: 0.92rem;
-    line-height: 1.5;
+    font-size: 0.95rem;
+    line-height: 1.55;
   }
-  .gai .gai-zz__out {
+  .gai #process .gai-process__out {
     margin: 0.7rem 0 0;
-    color: #9fd4ff;
-    font-size: 0.88rem;
+    color: #69b4ff;
+    font-size: 0.92rem;
     font-weight: 600;
     line-height: 1.4;
   }
   @media (min-width: 900px) {
-    .gai .gai-zz {
+    .gai #process .gai-process {
       grid-template-columns: 1fr 1fr;
-      gap: 1.5rem 1.75rem;
-      align-items: start;
+      gap: 2rem 3rem;
     }
-    .gai .gai-zz__col {
-      gap: 1.5rem;
+    .gai #process .gai-process__media {
+      margin-bottom: 0.75rem;
     }
-    .gai .gai-zz__col--right {
-      margin-top: 8.5rem;
+    .gai #process .gai-process__n {
+      font-size: 1.85rem;
     }
-    .gai .gai-zz__card {
-      padding: 1.5rem 1.4rem 1.55rem;
-    }
-    .gai #process .gai-zz__card {
-      min-height: 12.5rem;
+    .gai #process .gai-process__step h3 {
+      font-size: 1.2rem;
     }
   }
   .gai .gai-cta-band {
