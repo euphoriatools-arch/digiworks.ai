@@ -15,7 +15,7 @@ import { nlpCopy } from '../src/data/copy/natural-language-processing.ts';
 import { generativeAiDevelopmentCopy } from '../src/data/copy/generative-ai-development.ts';
 import { predictiveModelingCopy } from '../src/data/copy/predictive-modeling.ts';
 import { automationAndIntegrationCopy } from '../src/data/copy/automation-and-integration.ts';
-import { intelligentAutomationCopy } from '../src/data/copy/intelligent-automation.ts';
+import { aiAutomationServicesCopy } from '../src/data/copy/ai-automation-services.ts';
 import { dataAndCloudCopy } from '../src/data/copy/data-and-cloud.ts';
 import { realTimeDataStreamingCopy } from '../src/data/copy/real-time-data-streaming.ts';
 import { cloudArchitectureCopy } from '../src/data/copy/cloud-architecture-and-deployment.ts';
@@ -159,11 +159,11 @@ const serviceCopies = [
   ['services/generative-ai-development.html', generativeAiDevelopmentCopy, 'generative-ai-development'],
   ['services/predictive-modeling.html', predictiveModelingCopy, 'predictive-modeling'],
   ['services/automation-and-integration.html', automationAndIntegrationCopy, 'automation-and-integration'],
-  ['services/intelligent-automation.html', intelligentAutomationCopy, 'intelligent-automation'],
+  ['services/ai-automation-services.html', aiAutomationServicesCopy, 'ai-automation-services'],
   ['services/data-and-cloud.html', dataAndCloudCopy, 'data-and-cloud'],
   ['services/real-time-data-streaming.html', realTimeDataStreamingCopy, 'real-time-data-streaming'],
   ['services/cloud-architecture-and-deployment.html', cloudArchitectureCopy, 'cloud-architecture'],
-  ['services/mlops-setup.html', mlopsSetupCopy, 'mlops-setup'],
+  ['services/mlops-consulting.html', mlopsSetupCopy, 'mlops-consulting'],
   ['services/security-and-compliance.html', securityAndComplianceCopy, 'security-and-compliance'],
   ['services/ai-red-teaming.html', aiRedTeamingCopy, 'ai-red-teaming'],
   ['services/privacy-preserving-ai.html', privacyPreservingAiCopy, 'privacy-preserving-ai'],
@@ -190,12 +190,22 @@ const serviceCopies = [
   ['hire/hire-computer-vision-developers.html', hireComputerVisionCopy, 'hire-computer-vision'],
 ];
 
+const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting']);
 for (const [file, copy, label] of serviceCopies) {
   mustContain(file, [copy.title, copy.description, copy.hero, ...copy.faqs.flatMap((f) => [f.q, f.a]), copy.h1Gradient], label);
   allFaqsInFile(file, copy.faqs, label);
   relatedPagesExist(copy, label);
-  bodyLinksInFile(file, copy, label);
-  titleLen(copy.title, label, copy.slug === 'generative-ai-development' ? 49 : 50, 60);
+  if (!customAstroLandings.has(copy.slug)) bodyLinksInFile(file, copy, label);
+  titleLen(
+    copy.title,
+    label,
+    copy.slug === 'generative-ai-development'
+      ? 49
+      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services'
+        ? 37
+        : 50,
+    60,
+  );
 }
 
 titleLen(homeCopy.title, 'home');

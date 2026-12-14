@@ -73,7 +73,7 @@ export const hireMlEngineersCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/machine-learning', label: 'Machine Learning' },
     { href: '/services/predictive-modeling', label: 'Predictive Modeling' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
     { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
@@ -88,7 +88,7 @@ export const hireMlEngineersCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'Practice work stays on Machine Learning', href: '/services/machine-learning' },
     { phrase: 'Score builds stay on Predictive Modeling', href: '/services/predictive-modeling' },
-    { phrase: 'Retrain setup stays on MLOps Setup', href: '/services/mlops-setup' },
+    { phrase: 'Retrain setup stays on MLOps Setup', href: '/services/mlops-consulting' },
     { phrase: 'Hire Data Scientists', href: '/hire/hire-data-scientists' },
     { phrase: 'Hire NLP Engineers', href: '/hire/hire-nlp-engineers' },
     { phrase: 'Hire Computer Vision Engineers', href: '/hire/hire-computer-vision-developers' },

@@ -13,7 +13,7 @@ import { nlpCopy } from '../src/data/copy/natural-language-processing.ts';
 import { generativeAiDevelopmentCopy } from '../src/data/copy/generative-ai-development.ts';
 import { predictiveModelingCopy } from '../src/data/copy/predictive-modeling.ts';
 import { automationAndIntegrationCopy } from '../src/data/copy/automation-and-integration.ts';
-import { intelligentAutomationCopy } from '../src/data/copy/intelligent-automation.ts';
+import { aiAutomationServicesCopy } from '../src/data/copy/ai-automation-services.ts';
 import { dataAndCloudCopy } from '../src/data/copy/data-and-cloud.ts';
 import { realTimeDataStreamingCopy } from '../src/data/copy/real-time-data-streaming.ts';
 import { cloudArchitectureCopy } from '../src/data/copy/cloud-architecture-and-deployment.ts';
@@ -59,7 +59,7 @@ const all = [
   ['genai', generativeAiDevelopmentCopy],
   ['pred', predictiveModelingCopy],
   ['automation', automationAndIntegrationCopy],
-  ['intelligent-automation', intelligentAutomationCopy],
+  ['ai-automation-services', aiAutomationServicesCopy],
   ['data-and-cloud', dataAndCloudCopy],
   ['streaming', realTimeDataStreamingCopy],
   ['cloud-arch', cloudArchitectureCopy],

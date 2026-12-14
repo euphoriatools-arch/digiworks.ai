@@ -1098,6 +1098,16 @@
       "permanent": true
     },
     {
+      "source": "/services/ai-automation-services",
+      "destination": "/services/ai-automation-services.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-automation-services/",
+      "destination": "/services/ai-automation-services.html",
+      "permanent": true
+    },
+    {
       "source": "/services/ai-copilot-development",
       "destination": "/services/ai-copilot-development.html",
       "permanent": true
@@ -1288,16 +1298,6 @@
       "permanent": true
     },
     {
-      "source": "/services/intelligent-automation",
-      "destination": "/services/intelligent-automation.html",
-      "permanent": true
-    },
-    {
-      "source": "/services/intelligent-automation/",
-      "destination": "/services/intelligent-automation.html",
-      "permanent": true
-    },
-    {
       "source": "/services/intelligent-document-processing",
       "destination": "/services/intelligent-document-processing.html",
       "permanent": true
@@ -1328,13 +1328,13 @@
       "permanent": true
     },
     {
-      "source": "/services/mlops-setup",
-      "destination": "/services/mlops-setup.html",
+      "source": "/services/mlops-consulting",
+      "destination": "/services/mlops-consulting.html",
       "permanent": true
     },
     {
-      "source": "/services/mlops-setup/",
-      "destination": "/services/mlops-setup.html",
+      "source": "/services/mlops-consulting/",
+      "destination": "/services/mlops-consulting.html",
       "permanent": true
     },
     {

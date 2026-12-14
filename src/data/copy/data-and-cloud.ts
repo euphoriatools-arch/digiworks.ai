@@ -72,7 +72,7 @@ export const dataAndCloudCopy: ServicePageCopy = {
   ],
   relatedServices: [
     { href: '/services/cloud-architecture-and-deployment', label: 'Cloud Architecture' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
     { href: '/services/real-time-data-streaming', label: 'Real-Time Data Streaming' },
   ],
   relatedSolutions: [

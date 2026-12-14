@@ -72,7 +72,7 @@ export const predictiveModelingCopy: ServicePageCopy = {
   ],
   relatedServices: [
     { href: '/services/machine-learning', label: 'Machine Learning' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
     { href: '/services/data-and-cloud', label: 'Data and Cloud' },
   ],
   relatedSolutions: [
@@ -88,6 +88,6 @@ export const predictiveModelingCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'The ML practice sits on Machine Learning', href: '/services/machine-learning' },
     { phrase: 'Product UIs sit on Custom ML Applications', href: '/services/machine-learning-development' },
-    { phrase: 'Org-wide loops sit on MLOps Setup', href: '/services/mlops-setup' },
+    { phrase: 'Org-wide loops sit on MLOps Setup', href: '/services/mlops-consulting' },
   ],
 };

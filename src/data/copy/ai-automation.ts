@@ -71,7 +71,7 @@ export const aiAutomationCopy: ServicePageCopy = {
     },
   ],
   relatedServices: [
-    { href: '/services/intelligent-automation', label: 'Intelligent Automation' },
+    { href: '/services/ai-automation-services', label: 'AI Automation Services' },
     { href: '/services/automation-and-integration', label: 'Automation and Integration' },
     { href: '/services/ai-agent-development', label: 'AI Agent Development' },
   ],
@@ -86,7 +86,7 @@ export const aiAutomationCopy: ServicePageCopy = {
     { href: '/industries/ai-for-retail-and-ecommerce', label: 'AI for Retail & E-commerce' },
   ],
   bodyLinks: [
-    { phrase: 'The process build sits on Intelligent Automation', href: '/services/intelligent-automation' },
+    { phrase: 'The process build sits on Intelligent Automation', href: '/services/ai-automation-services' },
     { phrase: 'Wiring-only jobs stay on Automation and Integration', href: '/services/automation-and-integration' },
     { phrase: 'Multi-agent fleets stay on Autonomous AI Agents, not this outcomes URL', href: '/services/autonomous-ai-agents' },
   ],

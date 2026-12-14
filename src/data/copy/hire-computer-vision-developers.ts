@@ -73,7 +73,7 @@ export const hireComputerVisionCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/machine-learning', label: 'Machine Learning' },
     { href: '/services/autonomous-ai-agents', label: 'Autonomous AI Agents' },
-    { href: '/services/intelligent-automation', label: 'Intelligent Automation' },
+    { href: '/services/ai-automation-services', label: 'AI Automation Services' },
   ],
   relatedSolutions: [
     { href: '/solutions/computer-vision-image-recognition', label: 'Image Intelligence' },
@@ -88,6 +88,6 @@ export const hireComputerVisionCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'Outcomes stay on Computer Vision Image Recognition', href: '/solutions/computer-vision-image-recognition' },
     { phrase: 'Practice work stays on Machine Learning', href: '/services/machine-learning' },
-    { phrase: 'Process builds stay on Intelligent Automation', href: '/services/intelligent-automation' },
+    { phrase: 'Process builds stay on Intelligent Automation', href: '/services/ai-automation-services' },
   ],
 };

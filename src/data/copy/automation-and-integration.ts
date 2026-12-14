@@ -71,7 +71,7 @@ export const automationAndIntegrationCopy: ServicePageCopy = {
     },
   ],
   relatedServices: [
-    { href: '/services/intelligent-automation', label: 'Intelligent Automation' },
+    { href: '/services/ai-automation-services', label: 'AI Automation Services' },
     { href: '/services/ai-agent-development', label: 'AI Agent Development' },
     { href: '/services/real-time-data-streaming', label: 'Real-Time Data Streaming' },
   ],
@@ -87,7 +87,7 @@ export const automationAndIntegrationCopy: ServicePageCopy = {
   ],
   bodyLinks: [
     { phrase: 'Outcome stories stay on AI Automation solutions', href: '/solutions/ai-automation' },
-    { phrase: 'Process-wide RPA stays on Intelligent Automation', href: '/services/intelligent-automation' },
+    { phrase: 'Process-wide RPA stays on Intelligent Automation', href: '/services/ai-automation-services' },
     { phrase: 'Single agents still need APIs on Agent Development', href: '/services/ai-agent-development' },
   ],
 };

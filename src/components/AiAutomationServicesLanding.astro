@@ -1,0 +1,1115 @@
+---
+import Header from './Header.astro';
+import { aiAutomationServicesCopy } from '../data/copy/ai-automation-services';
+
+const base = '/ai-automation-services';
+const icon = (name: string) => `${base}/icons/${name}.svg`;
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const heroChecks = ['Custom workflows', 'Existing system integration', 'Human oversight'];
+
+const values = [
+  { icon: icon('ai-workflow-automation'), title: 'Less manual processing', text: 'Move repetitive data entry, classification and routine handoffs into a dependable workflow so employees have more time for exceptions and customer needs.' },
+  { icon: icon('intelligent-business-process-automation'), title: 'Connected operations', text: 'Bring requests, records and status updates together across the applications your team already uses, instead of asking staff to copy data between them.' },
+  { icon: icon('automation-human-approval'), title: 'Consistent execution', text: 'Make process rules explicit, capture what happened at each step and keep the right people responsible for decisions that need judgment.' },
+];
+
+const takeaways = [
+  { label: 'AI + rules + integrations:', text: 'Automate repeatable processes by combining models, business rules and software connections.' },
+  { label: 'Variable inputs:', text: 'Interpret emails, documents and requests before applying checks and routing the next action.' },
+  { label: 'Use AI where it helps:', text: 'Evaluate simpler rules first; keep approval requirements explicit for consequential steps.' },
+  { label: 'Operable by your team:', text: 'Design workflows operations can run, measure and improve without fragile workarounds.' },
+];
+
+const capabilities = [
+  { icon: icon('ai-automation-consulting'), title: 'AI Automation Consulting', text: 'Map how work moves today, identify expensive handoffs and assess the quality of the data, systems and permissions available. Prioritize opportunities based on value, feasibility and risk before committing to development.', out: 'Prioritized automation roadmap' },
+  { icon: icon('ai-workflow-automation'), title: 'AI Workflow Automation', text: 'Build event-triggered workflows that gather information, classify requests and route work across teams. Design for variable inputs, duplicate events, failed integrations and tasks that need a person to intervene.', out: 'Integrated workflow system' },
+  { icon: icon('intelligent-document-processing'), title: 'Intelligent Document Processing', text: 'Extract and structure information from invoices, forms, emails and other documents. Validate required fields against source data and send uncertain or inconsistent records to a review queue.', out: 'Document processing pipeline' },
+  { icon: icon('ai-decision-support'), title: 'AI-Powered Decision Support', text: 'Use classification, scoring or language models to organize work and recommend the next step. Define acceptance criteria and keep consequential decisions under authorized human control.', out: 'Controlled decision workflow' },
+  { icon: icon('intelligent-business-process-automation'), title: 'Intelligent Business Process Automation', text: 'Connect business applications, model outputs and deterministic rules to coordinate multi-step tasks, such as request intake, record updates and approvals, without replacing working systems unnecessarily.', out: 'End-to-end process automation' },
+  { icon: icon('automation-monitoring-optimization'), title: 'Automation Monitoring & Optimization', text: 'Make failures visible, track processing times and exception rates, and review workflow changes against the original baseline. Set ownership and escalation paths so improvements remain manageable after launch.', out: 'Monitoring and improvement plan' },
+];
+
+const workflows = [
+  { title: 'Sales & CRM', text: 'Enrich prospect records, classify inbound leads and route qualified opportunities to the right representative.', track: 'Track: research time' },
+  { title: 'Customer support', text: 'Classify requests, retrieve relevant context and escalate complex cases instead of forcing a generic answer.', track: 'Track: time to assignment' },
+  { title: 'Finance operations', text: 'Extract invoice fields, compare records and prepare exceptions for review; payment approval stays controlled.', track: 'Track: rework and errors' },
+  { title: 'Back-office operations', text: 'Route onboarding requests, forms, status updates and approvals across internal tools.', track: 'Track: cycle time' },
+];
+
+const industries = [
+  { title: 'Healthcare & wellness', text: 'Administrative intake, appointment routing and non-clinical document coordination.', points: ['Administrative intake', 'Appointment routing', 'Non-clinical document coordination', 'Oversight appropriate to intended use'] },
+  { title: 'Retail & e-commerce', text: 'Order routing, returns triage and customer service handoffs.', points: ['Order routing', 'Returns triage', 'Customer service handoffs', 'Status updates across tools'] },
+  { title: 'Fintech & finance', text: 'Document classification, reconciliation support and review queues.', points: ['Document classification', 'Reconciliation support', 'Review queues', 'Controlled approvals'] },
+  { title: 'Manufacturing', text: 'Work-order intake, exception notifications and operational reporting.', points: ['Work-order intake', 'Exception notifications', 'Operational reporting', 'Clear process ownership'] },
+  { title: 'Logistics & supply chain', text: 'Shipment status synchronization, document extraction and exception routing.', points: ['Shipment status sync', 'Document extraction', 'Exception routing', 'Measurable baselines'] },
+  { title: 'SaaS & technology', text: 'Customer onboarding, support assignment and internal service workflows.', points: ['Customer onboarding', 'Support assignment', 'Internal service workflows', 'Authorized integrations'] },
+];
+
+const stackGroups = [
+  { title: 'AI models', tools: ['OpenAI', 'Claude', 'Gemini', 'Azure AI'] },
+  { title: 'Workflow tools', tools: ['n8n', 'Make', 'Zapier', 'Power Automate'] },
+  { title: 'RPA platforms', tools: ['UiPath', 'Automation Anywhere'] },
+  { title: 'Backend', tools: ['Python', 'Node.js', 'FastAPI'] },
+  { title: 'Business systems', tools: ['Salesforce', 'HubSpot', 'Dynamics 365'] },
+  { title: 'Document AI', tools: ['Textract', 'Azure Document Intelligence', 'Google Document AI'] },
+  { title: 'Cloud & data', tools: ['AWS', 'Azure', 'Google Cloud', 'PostgreSQL'] },
+  { title: 'Observability', tools: ['OpenTelemetry', 'Grafana', 'Prometheus'] },
+];
+
+const steps = [
+  { n: '01', title: 'Discover & assess', text: 'Map the current process, ownership and error costs. Select a representative workflow and record baseline performance.', out: 'Opportunity map' },
+  { n: '02', title: 'Design the workflow', text: 'Define data sources, rules, model tasks, permissions, approval gates and failure handling.', out: 'Technical blueprint' },
+  { n: '03', title: 'Develop & integrate', text: 'Build the components, connect authorized systems and implement validation, retries and logging.', out: 'Working integration' },
+  { n: '04', title: 'Test & deploy', text: 'Test representative and difficult inputs, access limits, duplicate events and recovery. Release in a controlled rollout.', out: 'Validated workflow' },
+  { n: '05', title: 'Monitor & optimize', text: 'Track errors, exceptions and business metrics. Document ownership, support scope and change procedures.', out: 'Operational handoff' },
+];
+
+const security = [
+  { icon: icon('automation-data-protection'), title: 'Data protection & access controls', text: 'Limit data exposure, isolate credentials and define retention and permissions around the systems involved.' },
+  { icon: icon('automation-human-approval'), title: 'Human approvals & escalation', text: 'Require an authorized reviewer for sensitive actions, uncertain results and cases outside agreed business rules.' },
+  { icon: icon('automation-audit-logs'), title: 'Audit trails & recovery', text: 'Record decisions and system responses; use safe retry rules, duplicate prevention and a documented fallback.' },
+];
+
+const compare = [
+  { name: 'Best suited for', ai: 'Variable inputs, classification and mixed workflows', rule: 'Stable conditions and deterministic steps', rpa: 'Legacy interfaces with repetitive screen actions' },
+  { name: 'Decision logic', ai: 'AI interpretation + explicit rules', rule: 'Fixed business rules', rpa: 'Scripted user-interface actions' },
+  { name: 'Handling uncertainty', ai: 'Validation and human escalation', rule: 'Known branches or manual fallback', rpa: 'Exception scripts or manual fallback' },
+  { name: 'Key trade-off', ai: 'Model quality and governance need testing', rule: 'Predictable but less flexible', rpa: 'May be sensitive to interface changes' },
+];
+
+const why = [
+  { n: '01', title: 'Business-first strategy', text: 'Start with the queue, delay or repetitive task that needs improvement, then select an approach.' },
+  { n: '02', title: 'Integration over replacement', text: 'Preserve systems that work and connect them through supported interfaces and authorized access.' },
+  { n: '03', title: 'Measurable acceptance', text: 'Agree on cycle time, error rates or review effort before assessing the impact of the build.' },
+  { n: '04', title: 'Maintainable delivery', text: 'Define process ownership, documentation, monitoring and fallback procedures before handoff.' },
+];
+
+const cases = [
+  { tags: ['Phone AI', 'POS', 'Operations'], kicker: 'AI automation project', title: 'Checkmate', metric: '~2× peak-hour order capacity', image: `${base}/checkmate.webp`, alt: 'Illustration of phone order capture, AI processing and POS routing', text: 'DigiWorks AI’s case study describes AI phone-order capture, direct POS integration and automated order routing, reducing repetitive entry during busy restaurant shifts.', cta: 'Read case study', href: '/case-studies/checkmate' },
+  { tags: ['Enrich', 'Score', 'Pipeline'], kicker: 'AI automation project', title: 'Lead Scout', metric: '~35–40% less research time', image: `${base}/lead-scout.webp`, alt: 'Illustration of prospect discovery, enrichment, scoring and sales routing', text: 'The published project combines prospect discovery, automated enrichment, AI-assisted lead scoring and pipeline management. Sales representatives still control outreach and relationships.', cta: 'Read case study', href: '/case-studies/lead-scout' },
+  { tags: ['Booking', 'Templates', 'Care'], kicker: 'Related workflow digitization', title: 'Person Care', metric: '~25–35% less admin work', image: `${base}/person-care.webp`, alt: 'Illustration of appointments, reusable templates and care-team workflows', text: 'The digital health platform organizes appointments, private communication and reusable coaching templates. Its initial build did not require machine learning.', cta: 'Read case study', href: '/case-studies/person-care' },
+];
+
+const engagements = [
+  { icon: icon('ai-automation-consulting'), title: 'Automation assessment', text: 'For teams exploring opportunities or evaluating a fragmented workflow. Map the current process, risk and integration requirements before committing to a build.', out: 'Scope and roadmap' },
+  { icon: icon('ai-workflow-automation'), title: 'Custom implementation', text: 'For teams with a defined use case. Design, build and test an integrated automation workflow against agreed acceptance criteria.', out: 'Production-ready workflow' },
+  { icon: icon('automation-monitoring-optimization'), title: 'Ongoing optimization', text: 'For organizations with existing automation. Review failures, exception queues, operating costs and opportunities for reliable improvements.', out: 'Prioritized improvement plan' },
+];
+
+const related = [
+  { title: 'AI and ML Development', text: 'Model engineering, applied AI and production ML systems.', href: '/services/ai-ml-development' },
+  { title: 'AI Automation Solutions', text: 'Explore department-level use cases and operational outcomes.', href: '/solutions/ai-automation' },
+  { title: 'Automation & Integration', text: 'Connect business software and build API-based interoperability.', href: '/services/automation-and-integration' },
+];
+
+const faqs = aiAutomationServicesCopy.faqs;
+---
+
+<div class="gai auto noise relative min-h-screen overflow-x-clip">
+  <Header />
+  <main id="main">
+    <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+      <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+            <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+            <a class="hover:text-cyan" href="/services/ai-ml-development">Artificial Intelligence &amp; ML</a><span>/</span>
+            <span>AI Automation Services</span>
+          </nav>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Intelligent business operations for US companies</p>
+          <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-[3.15rem]">AI Automation Services</h1>
+          <p class="mt-4 max-w-xl font-display text-xl font-semibold leading-snug text-[#69b4ff] sm:text-2xl">Give your team fewer repetitive tasks and better control over the work that matters.</p>
+          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">DigiWorks AI designs and builds intelligent workflows that connect your existing systems, process information and route exceptions to the right people.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your automation project <span aria-hidden="true">→</span></a>
+            <a class="text-sm font-semibold text-cyan" href="#capabilities">Explore capabilities ↓</a>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
+            {heroChecks.map((item) => <li class="flex items-center gap-2"><span class="text-[#5eead4]" aria-hidden="true">✓</span>{item}</li>)}
+          </ul>
+        </div>
+        <div>
+          <div class="overflow-hidden rounded-2xl border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.45)]" style="background:#0b1626">
+            <img class="h-auto w-full" src={`${base}/team.webp`} width="1920" height="1080" fetchpriority="high" alt="Business and engineering professionals reviewing an AI automation workflow on a monitor" />
+          </div>
+          <p class="mt-3 text-center text-[11px] text-white/40">AI-powered workflow design · illustrative editorial image</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Business value</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Automate work, not just tasks</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">The best automation removes the friction between systems, people and decisions. Start with the outcome your team needs, not a new tool.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {values.map((item, index) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__top">
+                <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+                <span class="gai-svc-card__n">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto max-w-4xl px-1 sm:px-2">
+        <div class="gai-qa">
+          <span class="gai-qa__badge" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--tl" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--br" aria-hidden="true"></span>
+          <p class="gai-qa__label">Quick Answer</p>
+          <h2 class="gai-qa__title">What are <span>AI automation services</span>?</h2>
+          <p class="gai-qa__lead">AI automation services help organizations automate repeatable business processes by combining artificial intelligence, business rules and software integrations. Unlike a fixed script, an AI-enabled workflow can interpret variable inputs such as emails, documents and customer requests before applying defined checks and routing the next action.</p>
+          <p class="gai-qa__kicker">Key Takeaways</p>
+          <ol class="gai-qa__list">
+            {takeaways.map((item, i) => (
+              <li>
+                <span class="gai-qa__n" aria-hidden="true">{i + 1}</span>
+                <p><strong>{item.label}</strong> {item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="gai-qa__note">Not every step needs AI. We evaluate simpler rules first, use models where interpretation adds value, and keep approval requirements explicit. Explore department outcomes in <a href="/solutions/ai-automation">AI automation solutions</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="capabilities" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">What we build</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our end-to-end AI automation services</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Choose a focused assessment or a complete implementation. We scope each capability around your existing process, integration constraints and business acceptance criteria.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((item, index) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__top">
+                <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+                <span class="gai-svc-card__n">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="gai-svc-card__out">Deliverable: {item.out}</div>
+            </article>
+          ))}
+        </div>
+        <div class="gai-cta-band mt-8">
+          <div class="gai-cta-band__copy">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#69b4ff]">Start small</p>
+            <h3 class="mt-2 font-display text-xl font-bold text-white sm:text-2xl">Not sure what to automate?</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/70">Bring one repetitive workflow, its current volume and the software involved. We can identify the steps worth testing before proposing a larger build.</p>
+          </div>
+          <a class="gai-cta-band__btn" href="#inquiry">Explore your workflow <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">From process to outcome</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Business workflows we can automate</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">Start where your team already has a recurring queue, measurable delays and a clear process owner.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {workflows.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+              <h3 class="font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+              <p class="mt-4 text-sm font-semibold text-[#69b4ff]">{item.track}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-6 text-sm text-dusk/55">These are potential applications. Explore department-level outcomes in our <a class="font-semibold text-cyan" href="/solutions/ai-automation">AI automation solutions</a>.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="architecture">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Workflow architecture</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">How AI workflow automation works</h2>
+          <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">Consider a shared inbox that receives invoices. A workflow captures the attachment, extracts fields and checks the supplier, amount and purchase order against existing records. Valid records can move to a predefined next step. A mismatch becomes a review task, not an unapproved payment.</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Every action is linked to the source event, validation result and responsible system or reviewer. This makes exceptions easier to resolve and helps the team investigate problems without guessing what the model did.</p>
+        </div>
+        <div>
+          <div class="overflow-hidden rounded-3xl border border-[#e3ebf4]" style="background:#0b1626">
+            <img class="h-auto w-full object-cover" src={`${base}/arch.webp`} width="1920" height="1080" loading="lazy" alt="AI workflow routing diagram with validation, authorization, human review and audit logging" />
+          </div>
+          <p class="mt-3 text-sm text-[#7a8799]">The diagram shows a conceptual document-intake workflow, not a live client system.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI automation solutions across industries</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Use the same workflow engineering principles while adapting data, permissions, validation and oversight to the industry.</p>
+        <div class="dw-ind" id="auto-ind">
+          <div class="dw-ind-nav">
+            {industries.map((item, index) => (
+              <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+                <span>{item.title}</span>
+              </button>
+            ))}
+          </div>
+          <div class="dw-ind-stage">
+            {industries.map((item, index) => (
+              <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <ul>
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p class="mt-6 text-sm text-[#7a8799]">Healthcare and financial workflows require safeguards appropriate to their actual data, intended use and applicable obligations.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="technology" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Fit the tool to the job</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our AI automation technology stack</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Select technology based on process volume, data sensitivity, integration needs, reliability and total cost. Low-code tools can be useful; custom services may be better for complex or critical workflows.</p>
+        </div>
+        <div class="gai-stack-grid mt-10" id="auto-stack">
+          {stackGroups.map((group) => (
+            <div class="gai-stack-row">
+              <span class="gai-stack-row__label">{group.title}</span>
+              <ul class="gai-stack-row__tools">
+                {group.tools.map((tool) => (
+                  <li>{tool}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-center text-sm text-[#7a8799]">Technology examples for evaluation, not claims of certifications, vendor partnerships or confirmed expertise with every listed tool.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="process">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">A clear path to production</p>
+          <h2 class="gai-proc-title">Our AI automation development process</h2>
+          <p class="gai-proc-lead">We define deliverables and acceptance criteria at each stage. That gives your team a way to evaluate progress before expanding automation to other workflows.</p>
+        </div>
+        <ol class="gai-proc" aria-label="AI automation development process steps">
+          {steps.map((step) => (
+            <li class="gai-proc-step">
+              <span class="gai-proc-num">{step.n}</span>
+              <span class="gai-proc-line" aria-hidden="true"></span>
+              <div class="gai-proc-copy">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <p class="gai-proc-out">{step.out}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="security">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Responsible automation</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Secure automation with human oversight</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Automation should have a defined boundary. Give each workflow the minimum permissions needed, validate model outputs before acting, and make high-impact or uncertain cases visible to a reviewer. A model response is not, by itself, authorization to update a record or take an irreversible action.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {security.map((item) => (
+            <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white"><img src={item.icon} alt="" width="36" height="36" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Choose the right approach</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">AI automation vs. traditional automation</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Use AI when the input needs interpretation. For predictable steps, conventional software rules or robotic process automation may be more reliable and cost-effective.</p>
+        <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+          <table class="min-w-[720px] w-full text-left text-sm">
+            <thead class="bg-[#f4f7fb] text-[#102033]">
+              <tr>
+                <th class="px-5 py-4 font-display font-bold">Comparison</th>
+                <th class="px-5 py-4 font-display font-bold">AI-enabled automation</th>
+                <th class="px-5 py-4 font-display font-bold">Rule-based automation</th>
+                <th class="px-5 py-4 font-display font-bold">RPA</th>
+              </tr>
+            </thead>
+            <tbody class="text-[#526277]">
+              {compare.map((row) => (
+                <tr class="border-t border-[#e3ebf4]">
+                  <td class="px-5 py-4 align-top font-display text-base font-bold text-[#102033]">{row.name}</td>
+                  <td class="px-5 py-4 leading-relaxed">{row.ai}</td>
+                  <td class="px-5 py-4 leading-relaxed">{row.rule}</td>
+                  <td class="px-5 py-4 leading-relaxed">{row.rpa}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="case-studies">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Selected work</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Real projects. Practical business outcomes.</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">Explore how DigiWorks AI has approached connected workflows, repetitive work and operational visibility in its published portfolio.</p>
+        <div class="mt-10 grid gap-6 lg:grid-cols-3">
+          {cases.map((item) => (
+            <article class="overflow-hidden rounded-3xl border border-white/10" style="background:rgba(255,255,255,0.04)">
+              <img class="aspect-[16/9] w-full object-cover" src={item.image} width="1920" height="1080" loading="lazy" alt={item.alt} />
+              <div class="p-6">
+                <ul class="flex flex-wrap gap-2">
+                  {item.tags.map((tag) => <li class="rounded-full border border-white/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#69b4ff]">{tag}</li>)}
+                </ul>
+                <p class="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-dusk/50">{item.kicker}</p>
+                <h3 class="mt-2 font-display text-xl font-bold text-dusk">{item.title}</h3>
+                <p class="mt-2 text-sm font-semibold text-[#69b4ff]">{item.metric}</p>
+                <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+                <p class="mt-3 text-xs text-dusk/45">Company-reported project outcome; not a guarantee.</p>
+                <a class="mt-5 inline-block text-sm font-semibold text-cyan" href={item.href}>{item.cta} →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-dusk/55">Case-study results are sourced from DigiWorks AI’s published portfolio; they have not been independently audited. <a class="font-semibold text-cyan" href="/case-studies">View all case studies →</a></p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="why">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">A practical engineering partner</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Why choose DigiWorks AI for AI automation?</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Your workflow should be easier to operate after delivery, not more difficult to understand. Our approach keeps business requirements, engineering and operational accountability connected.</p>
+        </div>
+        <div class="mt-10 grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+          <div>
+            <div class="overflow-hidden rounded-3xl border border-[#e3ebf4]">
+              <img class="h-full min-h-[280px] w-full object-cover" src={`${base}/team.webp`} width="1920" height="1080" loading="lazy" alt="Business and engineering professionals reviewing an AI automation workflow on a monitor" />
+            </div>
+            <p class="mt-3 text-sm text-[#7a8799]">AI-generated editorial photo; not a real DigiWorks team.</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {why.map((item) => (
+              <article class="rounded-2xl border border-[#e3ebf4] bg-[#f4f7fb] p-5 sm:p-6">
+                <p class="font-display text-lg font-extrabold text-[#1a82ff]">{item.n}</p>
+                <h3 class="mt-2 font-display text-base font-bold text-[#102033]">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="engagements">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Work with us</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Flexible AI automation engagements</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">Choose the level of support that fits your process maturity and internal engineering capacity. Scope, timeline, deliverables and support terms are agreed during discovery.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {engagements.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+              <p class="mt-4 text-sm font-semibold text-[#69b4ff]">Output: {item.out}</p>
+            </article>
+          ))}
+        </div>
+        <div class="mt-8"><a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your requirements <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb" id="related">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Explore related services</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Build on a connected AI foundation</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Some projects need custom models or software integration before automation can reliably support the process.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {related.map((item) => (
+            <a class="rounded-3xl border border-[#e3ebf4] bg-white p-6 transition hover:border-[#1a82ff]/50" href={item.href}>
+              <h3 class="font-display text-lg font-bold text-[#102033]">{item.title} <span class="text-[#1d4ed8]" aria-hidden="true">→</span></h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </a>
+          ))}
+        </div>
+        <p class="mt-6"><a class="text-sm font-semibold text-[#1d4ed8]" href="/services/ai-ml-development">View all AI and machine learning development services →</a></p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="faq">
+      <div class="relative mx-auto max-w-3xl">
+        <div class="text-center"><span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Questions before you start</span><h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">AI automation services FAQs</span></h2><p class="mt-4 text-dusk/75">Practical answers for business and technical leaders evaluating an automation project.</p></div>
+        <div class="mt-12 space-y-4">
+          {faqs.map((item, index) => (<details class="glass group relative overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5"><span class="flex items-baseline gap-4"><span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span><span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span></span><span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span></summary><p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true"><div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div></div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-3xl text-center">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Make the next workflow easier</p>
+        <h2 class="mt-4 font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Let’s automate what slows you down.</span></h2>
+        <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us where work gets stuck. We’ll explore the right automation approach, the systems involved and the steps worth proving first.</p>
+        <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Start your automation project <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+          <div class="relative grid gap-12 lg:grid-cols-2">
+            <div>
+              <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let’s build</span>
+              <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Tell us about your <span class="text-gradient">workflow.</span></h2>
+              <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share the process you want to improve, the applications you use and the outcome you would like to measure. We can use that information to prepare a focused discovery conversation.</p>
+              <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>+1 737 394 5488 · Austin, Texas</a>
+              <p class="mt-4 text-xs text-dusk/45">Please do not submit confidential records, credentials or sensitive personal information through this form.</p>
+            </div>
+            <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="name" required placeholder="Full name *" aria-label="Full name" autocomplete="name" /><input class={field} name="email" type="email" required placeholder="Work email *" aria-label="Work email" autocomplete="email" /></div>
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="company" placeholder="Company *" aria-label="Company" autocomplete="organization" /><input class={field} name="phone" type="tel" placeholder="Phone (optional)" aria-label="Phone (optional)" autocomplete="tel" /></div>
+              <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="Which workflow do you want to automate? Existing tools, pain points and target outcome" aria-label="Which workflow do you want to automate?"></textarea>
+              <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] text-dusk/45">By submitting, you agree to the <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-24 overflow-hidden">
+    <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">Applied AI engineering, intelligent automation and custom software development for real business challenges.</p>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case studies</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-ml-development"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence &amp; ML</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-automation-services"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation Solutions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-dusk/10 pt-10">
+        <div class="mb-6 flex items-center justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p><h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3></div><a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">Austin</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p></div></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">London</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row"><p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved.</p><div class="flex gap-5 text-xs"><a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a><a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+</div>
+
+
+<style is:inline>
+  #auto-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #auto-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #auto-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #auto-ind .dw-ind-tab.is-on, #auto-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #1a82ff; }
+  #auto-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #auto-ind .dw-ind-panel.is-on { display: block; }
+  #auto-ind .dw-ind-panel h3 { margin: 0 0 0.6rem; color: #102033; font-size: 1.25rem; font-weight: 700; font-family: Unbounded, Sora, sans-serif; }
+  #auto-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #auto-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #auto-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #auto-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #auto-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #auto-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #auto-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #auto-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+  #auto-stack.gai-stack-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+  #auto-stack .gai-stack-row {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.85rem;
+    min-height: 4.25rem; padding: 0.95rem 1.05rem; border-radius: 0.85rem;
+    border: 1px solid #e3ebf4; background: #fff;
+  }
+  #auto-stack .gai-stack-row__label {
+    display: inline-flex; align-items: center; min-height: 2.15rem;
+    padding: 0.4rem 0.8rem; border-radius: 0.45rem; background: #e8f1ff; color: #1d4ed8;
+    font-family: Sora, sans-serif; font-size: 0.82rem; font-weight: 700; line-height: 1.25; white-space: nowrap;
+  }
+  #auto-stack .gai-stack-row__tools {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem 1.15rem;
+    margin: 0; padding: 0; list-style: none;
+  }
+  #auto-stack .gai-stack-row__tools li {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    color: #102033; font-size: 0.92rem; font-weight: 600; line-height: 1.3;
+  }
+  #auto-stack .gai-stack-row__tools li::before {
+    content: ""; width: 0.45rem; height: 0.45rem; border-radius: 999px; background: #1a82ff; flex: none;
+  }
+  @media (min-width: 768px) {
+    #auto-stack.gai-stack-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem 1rem; }
+    #auto-stack .gai-stack-row { flex-direction: row; align-items: center; gap: 1rem; padding: 0.9rem 1.1rem; }
+    #auto-stack .gai-stack-row__label { flex: 0 0 auto; white-space: nowrap; }
+  }
+  #process .gai-proc-title {
+    margin: 1.1rem auto 0; max-width: none; text-align: center; color: #fff;
+    font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+    font-weight: 700; line-height: 1.2; white-space: nowrap;
+  }
+  #process .gai-proc-lead {
+    margin: 1rem auto 0; max-width: 46rem; text-align: center;
+    color: rgba(255, 255, 255, 0.75); font-size: 1rem; line-height: 1.6;
+  }
+  #process .gai-proc {
+    position: relative; display: flex; flex-direction: column; gap: 1.75rem;
+    margin: 2.5rem 0 0; padding: 0; list-style: none;
+  }
+  #process .gai-proc-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+  #process .gai-proc-num {
+    display: grid; width: 2.75rem; height: 2.75rem; place-items: center;
+    border-radius: 999px; background: #1a82ff; color: #fff;
+    font-weight: 700; font-size: 0.9rem; letter-spacing: 0.02em;
+  }
+  #process .gai-proc-line { display: block; width: 100%; height: 3px; margin: 0.7rem 0 0.9rem; background: #1a82ff; }
+  #process .gai-proc-copy h3 { margin: 0; color: #fff; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  #process .gai-proc-copy p { margin: 0.5rem 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; line-height: 1.55; }
+  #process .gai-proc-copy .gai-proc-out { color: #69b4ff; font-weight: 600; }
+  @media (max-width: 899px) {
+    #process .gai-proc-title { white-space: normal; font-size: clamp(1.65rem, 6vw, 2.1rem); }
+  }
+  @media (min-width: 900px) {
+    #process .gai-proc {
+      --proc-gap: 1.75rem; --proc-num: 2.75rem;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--proc-gap); margin-top: 3.25rem;
+    }
+    #process .gai-proc::before {
+      content: ""; position: absolute; top: calc(var(--proc-num) / 2);
+      left: calc(var(--proc-num) / 2);
+      right: calc((100% - 4 * var(--proc-gap)) / 5 - var(--proc-num) / 2);
+      height: 2px; transform: translateY(-50%);
+      background: rgba(105, 180, 255, 0.55); pointer-events: none;
+    }
+    #process .gai-proc-line { display: none; }
+    #process .gai-proc-step { position: relative; min-width: 0; padding: 0; }
+    #process .gai-proc-num {
+      position: relative; z-index: 1; width: var(--proc-num); height: var(--proc-num);
+      border: 2px solid #1a82ff; background: #0a121e; color: #fff;
+      box-shadow: 0 0 0 6px rgb(10, 18, 30);
+    }
+    #process .gai-proc-copy { margin-top: 1.35rem; width: 100%; }
+    #process .gai-proc-copy h3 { font-size: 1.02rem; }
+    #process .gai-proc-copy p { font-size: 0.88rem; line-height: 1.55; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('auto-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai #process .gai-proc-title {
+    margin: 1.1rem auto 0;
+    max-width: none;
+    text-align: center;
+    color: #fff;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .gai #process .gai-proc-lead {
+    margin: 1rem auto 0;
+    max-width: 46rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .gai #process .gai-proc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai #process .gai-proc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .gai #process .gai-proc-num {
+    position: static;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #1a82ff;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+  .gai #process .gai-proc-line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin: 0.7rem 0 0.9rem;
+    background: #1a82ff;
+  }
+  .gai #process .gai-proc-copy h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .gai #process .gai-proc-copy p {
+    margin: 0.5rem 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .gai #process .gai-proc-copy .gai-proc-out {
+    color: #69b4ff;
+    font-weight: 600;
+  }
+  @media (max-width: 899px) {
+    .gai #process .gai-proc-title {
+      white-space: normal;
+      font-size: clamp(1.65rem, 6vw, 2.1rem);
+    }
+  }
+  @media (min-width: 900px) {
+    .gai #process .gai-proc {
+      --proc-gap: 1.75rem;
+      --proc-num: 2.75rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--proc-gap);
+      margin-top: 3.25rem;
+      padding-top: 0;
+    }
+    .gai #process .gai-proc::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--proc-num) / 2);
+      left: calc(var(--proc-num) / 2);
+      right: calc((100% - 4 * var(--proc-gap)) / 5 - var(--proc-num) / 2);
+      height: 2px;
+      transform: translateY(-50%);
+      background: rgba(105, 180, 255, 0.55);
+      pointer-events: none;
+    }
+    .gai #process .gai-proc-line { display: none; }
+    .gai #process .gai-proc-step {
+      position: relative;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0;
+      min-width: 0;
+      padding: 0;
+    }
+    .gai #process .gai-proc-num {
+      position: relative;
+      z-index: 1;
+      width: var(--proc-num);
+      height: var(--proc-num);
+      border-radius: 999px;
+      border: 2px solid #1a82ff;
+      background: #0a121e;
+      color: #fff;
+      font-size: 0.9rem;
+      box-shadow: 0 0 0 6px rgb(10, 18, 30);
+    }
+    .gai #process .gai-proc-copy {
+      margin-top: 1.35rem;
+      padding: 0;
+      width: 100%;
+    }
+    .gai #process .gai-proc-copy h3 { font-size: 1.02rem; }
+    .gai #process .gai-proc-copy p { font-size: 0.88rem; line-height: 1.55; }
+  }
+  .gai .gai-qa {
+    position: relative;
+    margin: 0 auto;
+    padding: 1.75rem 1.4rem 1.85rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(105, 180, 255, 0.18);
+    background: linear-gradient(165deg, #0d1726 0%, #0a121d 55%, #09111c 100%);
+    box-shadow: 0 24px 60px rgba(8, 16, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+  }
+  .gai .gai-qa__badge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 15% 0%, rgba(26, 130, 255, 0.12), transparent 55%);
+  }
+  .gai .gai-qa__corner {
+    position: absolute;
+    width: 1.35rem;
+    height: 1.35rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .gai .gai-qa__corner--tl {
+    top: 0.85rem;
+    left: 0.85rem;
+    border-top: 2px solid #1a82ff;
+    border-left: 2px solid #1a82ff;
+  }
+  .gai .gai-qa__corner--br {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    border-right: 2px solid #1a82ff;
+    border-bottom: 2px solid #1a82ff;
+  }
+  .gai .gai-qa__label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0.38rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: Sora, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .gai .gai-qa__title {
+    position: relative;
+    z-index: 1;
+    margin: 1.15rem 0 0;
+    color: #fff;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: clamp(1.45rem, 3.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .gai .gai-qa__title span { color: #1a82ff; }
+  .gai .gai-qa__lead {
+    position: relative;
+    z-index: 1;
+    margin: 1rem 0 0;
+    max-width: 42rem;
+    color: rgba(226, 234, 244, 0.72);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .gai .gai-qa__kicker {
+    position: relative;
+    z-index: 1;
+    margin: 1.55rem 0 0;
+    color: #1a82ff;
+    font-family: Sora, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .gai .gai-qa__list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai .gai-qa__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .gai .gai-qa__n {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    margin-top: 0.1rem;
+    border-radius: 999px;
+    background: #1a82ff;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .gai .gai-qa__list p {
+    margin: 0;
+    color: rgba(226, 234, 244, 0.78);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .gai .gai-qa__list strong { color: #fff; font-weight: 700; }
+  .gai .gai-qa__note {
+    position: relative;
+    z-index: 1;
+    margin: 1.35rem 0 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(226, 234, 244, 0.62);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .gai .gai-qa__note a {
+    color: #69b4ff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .gai .gai-qa__note a:hover { color: #9dceff; }
+  @media (min-width: 640px) {
+    .gai .gai-qa { padding: 2.15rem 2.25rem 2.2rem; }
+    .gai .gai-qa__corner--tl { top: 1.05rem; left: 1.05rem; }
+    .gai .gai-qa__corner--br { right: 1.05rem; bottom: 1.05rem; }
+  }
+  .gai .gai-cta-band {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #0b1626;
+  }
+  .gai .gai-cta-band__copy { min-width: 0; flex: 1 1 auto; max-width: 44rem; }
+  .gai .gai-cta-band__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex: none;
+    min-height: 3rem;
+    padding: 0.85rem 1.35rem;
+    border-radius: 0.75rem;
+    background: #1678ed;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(22, 120, 237, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .gai .gai-cta-band__btn:hover { background: #3b8fff; }
+  @media (min-width: 768px) {
+    .gai .gai-cta-band { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 2rem; }
+  }
+  .gai .gai-svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.35rem 1.3rem 1.4rem 1.4rem;
+    border-radius: 1rem;
+    border: 1px solid #e3ebf4;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05);
+  }
+  .gai .gai-svc-card::before {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    bottom: 1.15rem;
+    left: 0;
+    width: 3px;
+    border-radius: 0 999px 999px 0;
+    background: #1a82ff;
+  }
+  .gai .gai-svc-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .gai .gai-svc-card__icon {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: #eef4ff;
+  }
+  .gai .gai-svc-card__icon img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+  .gai .gai-svc-card__n {
+    color: #9aa8b8;
+    font-family: Sora, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .gai .gai-svc-card h3 {
+    margin: 1rem 0 0;
+    color: #102033;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .gai .gai-svc-card > p {
+    margin: 0.7rem 0 0;
+    color: #526277;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    flex: 1 1 auto;
+  }
+  .gai .gai-svc-card__out {
+    margin-top: 1.15rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid #e6edf5;
+    color: #1d4ed8;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .gai .gai-stack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .gai .gai-stack-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    min-height: 4.25rem;
+    padding: 0.95rem 1.05rem;
+    border-radius: 0.85rem;
+    border: 1px solid #e3ebf4;
+    background: #fff;
+  }
+  .gai .gai-stack-row__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.15rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.45rem;
+    background: #e8f1ff;
+    color: #1d4ed8;
+    font-family: Sora, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .gai .gai-stack-row__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem 1.15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai .gai-stack-row__tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #102033;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .gai .gai-stack-row__tools li::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #1a82ff;
+    flex: none;
+  }
+  @media (min-width: 768px) {
+    .gai .gai-stack-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem 1rem;
+    }
+    .gai .gai-stack-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.1rem;
+    }
+    .gai .gai-stack-row__label {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+</style>

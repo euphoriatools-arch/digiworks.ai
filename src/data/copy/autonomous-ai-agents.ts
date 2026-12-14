@@ -72,7 +72,7 @@ export const autonomousAiAgentsCopy: ServicePageCopy = {
   ],
   relatedServices: [
     { href: '/services/ai-agent-development', label: 'AI Agent Development' },
-    { href: '/services/intelligent-automation', label: 'Intelligent Automation' },
+    { href: '/services/ai-automation-services', label: 'AI Automation Services' },
     { href: '/services/ai-security', label: 'AI Application Security' },
   ],
   relatedSolutions: [

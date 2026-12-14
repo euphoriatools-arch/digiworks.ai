@@ -73,7 +73,7 @@ export const realTimeDataStreamingCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/data-and-cloud', label: 'Data and Cloud' },
     { href: '/services/cloud-architecture-and-deployment', label: 'Cloud Architecture' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
     { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },

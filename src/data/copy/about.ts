@@ -26,7 +26,7 @@ export const aboutCopy: CopyPage & {
     '150+ production AI deployments across 15+ industries, from Austin HQ and London, with typical first production inside 8–20 weeks for named work.',
   bodyLinks: [
     { phrase: 'production-ready AI solutions', href: '/services/artificial-intelligence' },
-    { phrase: 'intelligent automation', href: '/services/intelligent-automation' },
+    { phrase: 'intelligent automation', href: '/services/ai-automation-services' },
     { phrase: 'machine learning', href: '/services/machine-learning' },
   ],
   faqs: [

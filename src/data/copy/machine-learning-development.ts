@@ -73,7 +73,7 @@ export const mlDevelopmentCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/machine-learning', label: 'Machine Learning' },
     { href: '/services/artificial-intelligence', label: 'Artificial Intelligence Development' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
     { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
@@ -87,7 +87,7 @@ export const mlDevelopmentCopy: ServicePageCopy = {
   ],
   bodyLinks: [
     { phrase: 'Hub strategy stays on Artificial Intelligence', href: '/services/artificial-intelligence' },
-    { phrase: 'Retrain ops sit on MLOps Setup', href: '/services/mlops-setup' },
+    { phrase: 'Retrain ops sit on MLOps Setup', href: '/services/mlops-consulting' },
     { phrase: 'Practice-wide ML belongs on Machine Learning', href: '/services/machine-learning' },
   ],
 };

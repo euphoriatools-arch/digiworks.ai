@@ -72,7 +72,7 @@ export const cloudArchitectureCopy: ServicePageCopy = {
   ],
   relatedServices: [
     { href: '/services/data-and-cloud', label: 'Data and Cloud' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
     { href: '/services/security-and-compliance', label: 'Security and Compliance' },
   ],
   relatedSolutions: [
@@ -87,7 +87,7 @@ export const cloudArchitectureCopy: ServicePageCopy = {
   ],
   bodyLinks: [
     { phrase: 'Day-two runtime stays on Cloud and DevOps', href: '/services/cloud-and-devops' },
-    { phrase: 'Practice standup sits on MLOps Setup', href: '/services/mlops-setup' },
+    { phrase: 'Practice standup sits on MLOps Setup', href: '/services/mlops-consulting' },
     { phrase: 'Platforms stay on Data and Cloud instead', href: '/services/data-and-cloud' },
   ],
 };

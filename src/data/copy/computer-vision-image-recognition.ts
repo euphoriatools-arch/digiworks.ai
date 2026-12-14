@@ -73,7 +73,7 @@ export const computerVisionCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/machine-learning', label: 'Machine Learning' },
     { href: '/services/autonomous-ai-agents', label: 'Autonomous AI Agents' },
-    { href: '/services/intelligent-automation', label: 'Intelligent Automation' },
+    { href: '/services/ai-automation-services', label: 'AI Automation Services' },
   ],
   relatedSolutions: [
     { href: '/solutions/ai-automation', label: 'AI Automation' },
@@ -88,7 +88,7 @@ export const computerVisionCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'Hire Computer Vision Engineers', href: '/hire/hire-computer-vision-developers' },
     { phrase: 'The ML practice sits on Machine Learning', href: '/services/machine-learning' },
-    { phrase: 'Process work stays on Intelligent Automation', href: '/services/intelligent-automation' },
+    { phrase: 'Process work stays on Intelligent Automation', href: '/services/ai-automation-services' },
     { phrase: 'Mobile robots stay on Autonomous AI Agents', href: '/services/autonomous-ai-agents' },
   ],
 };

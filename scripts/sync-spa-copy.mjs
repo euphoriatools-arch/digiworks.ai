@@ -25,7 +25,7 @@ import { nlpCopy } from '../src/data/copy/natural-language-processing.ts';
 import { generativeAiDevelopmentCopy } from '../src/data/copy/generative-ai-development.ts';
 import { predictiveModelingCopy } from '../src/data/copy/predictive-modeling.ts';
 import { automationAndIntegrationCopy } from '../src/data/copy/automation-and-integration.ts';
-import { intelligentAutomationCopy } from '../src/data/copy/intelligent-automation.ts';
+import { aiAutomationServicesCopy } from '../src/data/copy/ai-automation-services.ts';
 import { dataAndCloudCopy } from '../src/data/copy/data-and-cloud.ts';
 import { realTimeDataStreamingCopy } from '../src/data/copy/real-time-data-streaming.ts';
 import { cloudArchitectureCopy } from '../src/data/copy/cloud-architecture-and-deployment.ts';
@@ -538,6 +538,8 @@ function sync() {
   );
 
   let app = buffers[FILES.app];
+  app = app.split('intelligent-automation').join('ai-automation-services');
+  app = app.split('mlops-setup').join('mlops-consulting');
   app = mustReplace(app, ',(0,D.jsx)(ot,{})', '', 'footer newsletter');
   app = mustReplace(
     app,
@@ -641,9 +643,9 @@ function sync() {
     [generativeAiDevelopmentCopy, 'predictive-modeling'],
     [predictiveModelingCopy, 'ai-chatbot-development'],
     [aiChatbotDevelopmentCopy, 'natural-language-processing'],
-    [nlpCopy, 'intelligent-automation'],
-    [intelligentAutomationCopy, 'autonomous-ai-agents'],
-    [autonomousAiAgentsCopy, 'mlops-setup'],
+    [nlpCopy, 'ai-automation-services'],
+    [aiAutomationServicesCopy, 'autonomous-ai-agents'],
+    [autonomousAiAgentsCopy, 'mlops-consulting'],
     [mlopsSetupCopy, 'real-time-data-streaming'],
     [realTimeDataStreamingCopy, 'cloud-architecture-and-deployment'],
     [cloudArchitectureCopy, 'privacy-preserving-ai'],
@@ -752,6 +754,8 @@ function sync() {
   );
 
   let seo = buffers[FILES.seo];
+  seo = seo.split('intelligent-automation').join('ai-automation-services');
+  seo = seo.split('mlops-setup').join('mlops-consulting');
   const seoFn =
     'function _({title:e,description:r=g,keywords:o,path:s=`/`,image:c=i,faqs:l,organization:u=!1,schemaType:d,article:f,breadcrumbs:p=[],noindex:_=!1,pageData:v={}}){';
   seo = mustReplace(seo, seoFn, `${seoFn}return null;`, 'seo helmet noop');
@@ -770,10 +774,10 @@ function sync() {
     ['"ai-chatbot-development":`AI Chatbot Development Company USA`', `"ai-chatbot-development":\`${aiChatbotDevelopmentCopy.title}\``],
     ['"natural-language-processing":`NLP Development Services USA | DigiWorks AI`', `"natural-language-processing":\`${nlpCopy.title}\``],
     ['"autonomous-ai-agents":`Autonomous AI Agents Development USA`', `"autonomous-ai-agents":\`${autonomousAiAgentsCopy.title}\``],
-    ['"intelligent-automation":`Intelligent Automation Services USA`', `"intelligent-automation":\`${intelligentAutomationCopy.title}\``],
+    ['"ai-automation-services":`Intelligent Automation Services USA`', `"ai-automation-services":\`${aiAutomationServicesCopy.title}\``],
     ['"data-and-cloud":`Enterprise Data & Cloud Services USA`', `"data-and-cloud":\`${dataAndCloudCopy.title}\``],
     ['"security-and-compliance":`AI Security & Compliance Services USA`', `"security-and-compliance":\`${securityAndComplianceCopy.title}\``],
-    ['"mlops-setup":`MLOps Setup & Consulting Services USA`', `"mlops-setup":\`${mlopsSetupCopy.title}\``],
+    ['"mlops-consulting":`MLOps Setup & Consulting Services USA`', `"mlops-consulting":\`${mlopsSetupCopy.title}\``],
     ['"real-time-data-streaming":`Real-Time Data Streaming Services USA`', `"real-time-data-streaming":\`${realTimeDataStreamingCopy.title}\``],
     ['"cloud-architecture-and-deployment":`AI Cloud Architecture & Deployment USA`', `"cloud-architecture-and-deployment":\`${cloudArchitectureCopy.title}\``],
     ['"privacy-preserving-ai":`Privacy-Preserving AI Development USA`', `"privacy-preserving-ai":\`${privacyPreservingAiCopy.title}\``],
@@ -791,6 +795,8 @@ function sync() {
   );
 
   let detail = buffers[FILES.detail];
+  detail = detail.split('intelligent-automation').join('ai-automation-services');
+  detail = detail.split('mlops-setup').join('mlops-consulting');
   detail = mustReplace(detail, '(0,k.jsx)(T,{faqs:e.faqs})', '(0,k.jsx)(T,{faqs:e.faqs,title:e.faqTitle})', 'detail faq title');
   detail = mustReplace(detail, '(0,k.jsx)(w,{items:e.edge})', '(0,k.jsx)(w,{items:e.edge,title:e.edgeTitle})', 'detail edge title');
   detail = mustReplace(detail, '(0,k.jsx)(S,{steps:e.process})', '(0,k.jsx)(S,{steps:e.process,title:e.processTitle})', 'detail process title');
@@ -806,11 +812,11 @@ function sync() {
       relatedEntry(artificialIntelligenceCopy),
     ],
     [
-      '"machine-learning":{solutions:[`predictive-analytics`,`computer-vision-image-recognition`,`ai-automation`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-healthcare`],services:[`predictive-modeling`,`mlops-setup`,`data-and-cloud`]}',
+      '"machine-learning":{solutions:[`predictive-analytics`,`computer-vision-image-recognition`,`ai-automation`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-healthcare`],services:[`predictive-modeling`,`mlops-consulting`,`data-and-cloud`]}',
       relatedEntry(machineLearningCopy),
     ],
     [
-      '"automation-and-integration":{solutions:[`ai-automation`,`predictive-analytics`,`conversational-ai`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`],services:[`intelligent-automation`,`autonomous-ai-agents`,`real-time-data-streaming`]}',
+      '"automation-and-integration":{solutions:[`ai-automation`,`predictive-analytics`,`conversational-ai`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`],services:[`ai-automation-services`,`autonomous-ai-agents`,`real-time-data-streaming`]}',
       relatedEntry(automationAndIntegrationCopy),
     ],
     [
@@ -818,7 +824,7 @@ function sync() {
       relatedEntry(generativeAiDevelopmentCopy),
     ],
     [
-      '"predictive-modeling":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`],services:[`machine-learning`,`mlops-setup`,`data-and-cloud`]}',
+      '"predictive-modeling":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`],services:[`machine-learning`,`mlops-consulting`,`data-and-cloud`]}',
       relatedEntry(predictiveModelingCopy),
     ],
     [
@@ -830,15 +836,15 @@ function sync() {
       relatedEntry(nlpCopy),
     ],
     [
-      '"autonomous-ai-agents":{solutions:[`ai-automation`,`conversational-ai`,`generative-ai`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-fintech`,`ai-for-manufacturing`],services:[`ai-agent-development`,`intelligent-automation`,`natural-language-processing`]}',
+      '"autonomous-ai-agents":{solutions:[`ai-automation`,`conversational-ai`,`generative-ai`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-fintech`,`ai-for-manufacturing`],services:[`ai-agent-development`,`ai-automation-services`,`natural-language-processing`]}',
       relatedEntry(autonomousAiAgentsCopy),
     ],
     [
-      '"intelligent-automation":{solutions:[`ai-automation`,`predictive-analytics`,`conversational-ai`],industries:[`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`,`ai-for-retail-and-ecommerce`],services:[`automation-and-integration`,`autonomous-ai-agents`,`real-time-data-streaming`]}',
-      relatedEntry(intelligentAutomationCopy),
+      '"ai-automation-services":{solutions:[`ai-automation`,`predictive-analytics`,`conversational-ai`],industries:[`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`,`ai-for-retail-and-ecommerce`],services:[`automation-and-integration`,`autonomous-ai-agents`,`real-time-data-streaming`]}',
+      relatedEntry(aiAutomationServicesCopy),
     ],
     [
-      '"data-and-cloud":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-healthcare`,`ai-for-manufacturing`],services:[`cloud-architecture-and-deployment`,`mlops-setup`,`real-time-data-streaming`]}',
+      '"data-and-cloud":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-healthcare`,`ai-for-manufacturing`],services:[`cloud-architecture-and-deployment`,`mlops-consulting`,`real-time-data-streaming`]}',
       relatedEntry(dataAndCloudCopy),
     ],
     [
@@ -846,15 +852,15 @@ function sync() {
       relatedEntry(securityAndComplianceCopy),
     ],
     [
-      '"mlops-setup":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-healthcare`],services:[`machine-learning`,`cloud-architecture-and-deployment`,`real-time-data-streaming`]}',
+      '"mlops-consulting":{solutions:[`predictive-analytics`,`ai-automation`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-healthcare`],services:[`machine-learning`,`cloud-architecture-and-deployment`,`real-time-data-streaming`]}',
       relatedEntry(mlopsSetupCopy),
     ],
     [
-      '"real-time-data-streaming":{solutions:[`predictive-analytics`,`ai-automation`,`conversational-ai`],industries:[`ai-for-fintech`,`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`],services:[`data-and-cloud`,`cloud-architecture-and-deployment`,`mlops-setup`]}',
+      '"real-time-data-streaming":{solutions:[`predictive-analytics`,`ai-automation`,`conversational-ai`],industries:[`ai-for-fintech`,`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`],services:[`data-and-cloud`,`cloud-architecture-and-deployment`,`mlops-consulting`]}',
       relatedEntry(realTimeDataStreamingCopy),
     ],
     [
-      '"cloud-architecture-and-deployment":{solutions:[`ai-automation`,`predictive-analytics`,`ai-for-cybersecurity`],industries:[`ai-for-healthcare`,`ai-for-fintech`,`ai-for-manufacturing`],services:[`data-and-cloud`,`mlops-setup`,`security-and-compliance`]}',
+      '"cloud-architecture-and-deployment":{solutions:[`ai-automation`,`predictive-analytics`,`ai-for-cybersecurity`],industries:[`ai-for-healthcare`,`ai-for-fintech`,`ai-for-manufacturing`],services:[`data-and-cloud`,`mlops-consulting`,`security-and-compliance`]}',
       relatedEntry(cloudArchitectureCopy),
     ],
     [
@@ -874,11 +880,11 @@ function sync() {
       relatedEntry(mobileAppDevelopmentCopy),
     ],
     [
-      '"ai-automation":{services:[`intelligent-automation`,`automation-and-integration`,`ai-agent-development`],solutions:[`conversational-ai`,`generative-ai`,`predictive-analytics`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`]}',
+      '"ai-automation":{services:[`ai-automation-services`,`automation-and-integration`,`ai-agent-development`],solutions:[`conversational-ai`,`generative-ai`,`predictive-analytics`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`]}',
       relatedEntry(aiAutomationCopy),
     ],
     [
-      '"predictive-analytics":{services:[`predictive-modeling`,`machine-learning`,`mlops-setup`],solutions:[`ai-automation`,`generative-ai`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-retail-and-ecommerce`,`ai-for-healthcare`]}',
+      '"predictive-analytics":{services:[`predictive-modeling`,`machine-learning`,`mlops-consulting`],solutions:[`ai-automation`,`generative-ai`,`ai-for-cybersecurity`],industries:[`ai-for-fintech`,`ai-for-retail-and-ecommerce`,`ai-for-healthcare`]}',
       relatedEntry(predictiveAnalyticsCopy),
     ],
     [
@@ -886,7 +892,7 @@ function sync() {
       relatedEntry(conversationalAiCopy),
     ],
     [
-      '"computer-vision-image-recognition":{services:[`machine-learning`,`autonomous-ai-agents`,`intelligent-automation`],solutions:[`ai-automation`,`generative-ai`,`predictive-analytics`],industries:[`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`,`ai-for-logistics-and-supply-chain`]}',
+      '"computer-vision-image-recognition":{services:[`machine-learning`,`autonomous-ai-agents`,`ai-automation-services`],solutions:[`ai-automation`,`generative-ai`,`predictive-analytics`],industries:[`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`,`ai-for-logistics-and-supply-chain`]}',
       relatedEntry(computerVisionCopy),
     ],
     [
@@ -910,7 +916,7 @@ function sync() {
       relatedEntryIndustry(aiForRetailCopy),
     ],
     [
-      '"ai-for-manufacturing":{services:[`predictive-modeling`,`intelligent-automation`,`real-time-data-streaming`],solutions:[`predictive-analytics`,`computer-vision-image-recognition`,`ai-automation`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-fintech`,`ai-for-real-estate`]}',
+      '"ai-for-manufacturing":{services:[`predictive-modeling`,`ai-automation-services`,`real-time-data-streaming`],solutions:[`predictive-analytics`,`computer-vision-image-recognition`,`ai-automation`],industries:[`ai-for-logistics-and-supply-chain`,`ai-for-fintech`,`ai-for-real-estate`]}',
       relatedEntryIndustry(aiForManufacturingCopy),
     ],
     [
@@ -930,7 +936,7 @@ function sync() {
       relatedEntryIndustry(hireAiEngineersCopy),
     ],
     [
-      '"hire-ml-engineers":{services:[`machine-learning`,`predictive-modeling`,`mlops-setup`],solutions:[`predictive-analytics`,`ai-automation`,`generative-ai`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`]}',
+      '"hire-ml-engineers":{services:[`machine-learning`,`predictive-modeling`,`mlops-consulting`],solutions:[`predictive-analytics`,`ai-automation`,`generative-ai`],industries:[`ai-for-fintech`,`ai-for-manufacturing`,`ai-for-logistics-and-supply-chain`]}',
       relatedEntryIndustry(hireMlEngineersCopy),
     ],
     [
@@ -942,7 +948,7 @@ function sync() {
       relatedEntryIndustry(hireNlpEngineersCopy),
     ],
     [
-      '"hire-computer-vision-developers":{services:[`machine-learning`,`autonomous-ai-agents`,`intelligent-automation`],solutions:[`computer-vision-image-recognition`,`ai-automation`,`predictive-analytics`],industries:[`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`,`ai-for-logistics-and-supply-chain`]}',
+      '"hire-computer-vision-developers":{services:[`machine-learning`,`autonomous-ai-agents`,`ai-automation-services`],solutions:[`computer-vision-image-recognition`,`ai-automation`,`predictive-analytics`],industries:[`ai-for-manufacturing`,`ai-for-retail-and-ecommerce`,`ai-for-logistics-and-supply-chain`]}',
       relatedEntryIndustry(hireComputerVisionCopy),
     ],
     [

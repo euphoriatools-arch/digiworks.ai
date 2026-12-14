@@ -1,0 +1,1051 @@
+---
+import Header from './Header.astro';
+import { mlopsSetupCopy } from '../data/copy/mlops-setup';
+
+const base = '/mlops-consulting';
+const icon = (name: string) => `${base}/icons/mlops-${name}.svg`;
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const heroChecks = ['Repeatable pipelines', 'Controlled releases', 'Model visibility'];
+
+const values = [
+  { icon: icon('model-deployment'), title: 'Reliable releases', text: 'Give engineering teams a repeatable path from a candidate model to a controlled release. Document acceptance checks, version history and a recovery plan so deployments depend less on individual knowledge.' },
+  { icon: icon('model-monitoring'), title: 'Model visibility', text: 'Know what is happening after launch. Monitor data changes, missing features, prediction quality when outcomes arrive, latency and errors; route exceptions to an accountable owner.' },
+  { icon: icon('governance-security'), title: 'Operational control', text: 'Understand how a model was built, who can approve an update and what it costs to run. Establish a practical operating model that fits your team rather than another platform to maintain.' },
+];
+
+const takeaways = [
+  { label: 'Readiness assessment:', text: 'Review model inventory, data dependencies, release practices and operational risks.' },
+  { label: 'Pipeline automation:', text: 'Automated training and validation pipelines that replace fragile scripts and manual handoffs.' },
+  { label: 'Registries & releases:', text: 'Model registries with release controls for controlled promotion across environments.' },
+  { label: 'Monitoring & retraining:', text: 'Drift monitoring and reviewed retraining so updates stay measurable and accountable.' },
+];
+
+const capabilities = [
+  { icon: icon('assessment'), title: 'MLOps assessment & strategy', text: 'Review model inventory, data dependencies, release practices and operational risks. Establish a baseline for delivery speed, reliability and cost, then prioritize the changes your team can realistically maintain.', out: 'Maturity assessment and phased roadmap' },
+  { icon: icon('pipeline-automation'), title: 'ML pipeline automation', text: 'Replace fragile scripts and manual handoffs with reproducible data preparation, training, evaluation and artifact packaging. Add CI/CD tests and continuous training where the use case warrants it.', out: 'Repeatable, tested ML pipeline' },
+  { icon: icon('model-deployment'), title: 'Model deployment & serving', text: 'Integrate registries and serving infrastructure with controlled promotion across environments. Define compatibility checks, staged rollouts, rollback and batch or online inference requirements.', out: 'Model release and recovery workflow' },
+  { icon: icon('model-monitoring'), title: 'Model monitoring & observability', text: 'Track data quality, feature drift, service latency, errors and model quality when labels are available. Define alert thresholds, severity and escalation routes so signals turn into useful investigation.', out: 'Monitoring plan, dashboard and alert routing' },
+  { icon: icon('model-retraining'), title: 'Model retraining & versioning', text: 'Record experiments, model artifacts, code, dependency versions and approved data references. Set retraining triggers, compare candidate models against a baseline and require evidence before promotion.', out: 'Versioned retraining and promotion process' },
+  { icon: icon('governance-security'), title: 'MLOps governance & security', text: 'Design role-based access, environment boundaries, artifact lineage, audit records and release approvals. Match controls to the intended use, privacy needs and operational risk of each model.', out: 'Governance controls and ownership matrix' },
+];
+
+const challenges = [
+  { n: '01', title: 'Manual or fragile releases', text: 'If deploying a new model takes a collection of undocumented steps, automate the repeatable work and make approval criteria explicit. Measure release lead time and failed deployments.' },
+  { n: '02', title: 'Model drift and delayed feedback', text: 'A change in inputs does not automatically prove that predictions have become worse. Compare distributions, investigate delayed labels and choose whether to retrain based on evidence.' },
+  { n: '03', title: 'Poor reproducibility', text: 'When teams cannot recreate an earlier model, record its code, dependencies, artifacts and appropriate data references. Give investigators a traceable route to the version in production.' },
+  { n: '04', title: 'Unpredictable operating costs', text: 'If training jobs and serving workloads create unpredictable bills, measure utilization, inference demand and retraining frequency before changing the platform. Track cost per relevant workload.' },
+];
+
+const industries = [
+  {
+    title: 'Fintech & financial services',
+    text: 'Monitor fraud and risk models for distribution shifts, review threshold changes and retain traceable approval records.',
+    points: ['Fraud and risk model monitoring', 'Distribution-shift review', 'Threshold change review', 'Traceable approval records'],
+  },
+  {
+    title: 'Healthcare & wellness',
+    text: 'Manage operational forecasting models with privacy-aware data access, intended-use validation and oversight appropriate to the risk.',
+    points: ['Operational forecasting models', 'Privacy-aware data access', 'Intended-use validation', 'Oversight appropriate to the risk'],
+  },
+  {
+    title: 'Retail & e-commerce',
+    text: 'Maintain demand forecasts and recommendations as seasons, catalogs and customer behavior change.',
+    points: ['Demand forecasts', 'Recommendations', 'Seasonal change', 'Catalog and customer behavior change'],
+  },
+  {
+    title: 'Manufacturing',
+    text: 'Track predictive maintenance and inspection models against changes in equipment, materials or operating conditions.',
+    points: ['Predictive maintenance models', 'Inspection models', 'Equipment and material changes', 'Operating-condition changes'],
+  },
+  {
+    title: 'Logistics & supply chain',
+    text: 'Monitor ETA and demand models, investigate changing routes or supplier patterns and evaluate candidate updates.',
+    points: ['ETA and demand model monitoring', 'Route change investigation', 'Supplier pattern investigation', 'Candidate update evaluation'],
+  },
+  {
+    title: 'SaaS & technology',
+    text: 'Standardize serving releases and monitoring across products while keeping model responsibilities and cloud spend visible.',
+    points: ['Standardized serving releases', 'Monitoring across products', 'Visible model responsibilities', 'Visible cloud spend'],
+  },
+];
+
+const stackGroups = [
+  { title: 'Experiment tracking & registry', tools: ['MLflow', 'Weights & Biases'] },
+  { title: 'Pipeline orchestration', tools: ['Kubeflow', 'Apache Airflow', 'Prefect'] },
+  { title: 'Cloud ML platforms', tools: ['Amazon SageMaker AI', 'Azure Machine Learning', 'Google Vertex AI'] },
+  { title: 'Containers & orchestration', tools: ['Docker', 'Kubernetes'] },
+  { title: 'CI/CD automation', tools: ['GitHub Actions', 'GitLab CI/CD', 'Jenkins'] },
+  { title: 'Model monitoring', tools: ['Evidently', 'Arize AI', 'Prometheus', 'Grafana'] },
+  { title: 'Infrastructure & serving', tools: ['Terraform', 'KServe', 'BentoML'] },
+];
+
+const steps = [
+  { n: '01', title: 'Discovery & readiness', text: 'Inventory models, environments, data and failure modes. Identify the practice owner and business acceptance criteria.', out: 'Readiness assessment' },
+  { n: '02', title: 'Architecture & roadmap', text: 'Map training, promotion and monitoring. Agree platform choices, access, responsibilities and milestones.', out: 'Architecture and delivery plan' },
+  { n: '03', title: 'Implementation & integration', text: 'Build the scoped pipeline, registry, tests and alert integrations. Document interfaces and configuration.', out: 'Integrated ML workflows' },
+  { n: '04', title: 'Validation & deployment', text: 'Rehearse releases in staging, verify alerts and test recovery before approved production rollout.', out: 'Validated release workflow' },
+  { n: '05', title: 'Handoff & optimization', text: 'Train owners, document runbooks and review support arrangements and future improvement priorities.', out: 'Operational handoff' },
+];
+
+const security = [
+  { icon: icon('governance-security'), title: 'Security & access', text: 'Use least-privilege access, environment boundaries and secure secret handling. Confirm the organization’s privacy and data residency requirements during scoping.' },
+  { icon: icon('assessment'), title: 'Model governance', text: 'Record model versions, validation outcomes and approval decisions. Define who can promote a model and who investigates alerts.' },
+  { icon: icon('model-monitoring'), title: 'Reliability & recovery', text: 'Test failure behavior, monitoring thresholds and recovery steps. Set service objectives and maintenance ownership based on the agreed workload.' },
+];
+
+const compare = [
+  { name: 'MLOps', text: 'Manages predictive ML models, data-dependent training, model validation, versioning, deployment and monitoring.', fit: 'Best fit for repeatable model operations.', hi: true },
+  { name: 'DevOps', text: 'Focuses on application delivery, infrastructure, software tests and runtime reliability. ML-specific data and model checks extend these practices.' },
+  { name: 'LLMOps', text: 'Focuses on large language model applications, including prompt and model versions, retrieval quality, evaluation, latency and safety checks.' },
+];
+
+const why = [
+  { title: 'Practical roadmaps', text: 'Prioritize the model and workflow where the risk or delivery bottleneck is greatest.' },
+  { title: 'Flexible tools', text: 'Compare the existing stack with alternatives before proposing new infrastructure.' },
+  { title: 'Measurable criteria', text: 'Define release checks and monitoring signals that your team can actually measure.' },
+  { title: 'Clear ownership', text: 'Agree on who reviews alerts, maintains pipelines and authorizes updates after handoff.' },
+];
+
+const cases = [
+  { tags: ['Phone AI', 'POS', 'Operations'], kicker: 'Food service / AI integration', title: 'Checkmate', image: `${base}/checkmate.webp`, alt: 'Illustrative workflow graphic for AI-enabled phone ordering connected to POS operations', text: 'AI-enabled phone ordering connects to existing POS workflows and a centralized operational view. A related MLOps question for similar systems is how to evaluate release quality and reliability under peak demand.', cta: 'Read the Checkmate case study', href: '/case-studies/checkmate' },
+  { tags: ['Enrich', 'Score', 'Prioritize'], kicker: 'B2B SaaS / AI-assisted scoring', title: 'Lead Scout', image: `${base}/lead-scout.webp`, alt: 'Illustrative workflow graphic for lead enrichment, scoring and prioritization', text: 'Lead discovery, enrichment, scoring and prioritization are combined in one sales workflow. For comparable scoring systems, MLOps can help define version tracking, quality monitoring and controlled changes.', cta: 'Read the Lead Scout case study', href: '/case-studies/lead-scout' },
+];
+
+const engagements = [
+  { icon: icon('assessment'), title: 'Assessment & roadmap', text: 'For teams that need clarity before committing to implementation. Receive an inventory of gaps, priorities, architecture recommendations and a staged roadmap.' },
+  { icon: icon('pipeline-automation'), title: 'Implementation project', text: 'For teams ready to implement a defined set of pipelines, deployment controls and monitoring workflows. Agree on delivery milestones and acceptance criteria before work begins.' },
+  { icon: icon('model-monitoring'), title: 'Ongoing support', text: 'For teams that need operational help after launch. Define monitoring review, incident escalation, updates, coverage and ownership explicitly in the support scope.' },
+];
+
+const related = [
+  { title: 'Machine learning consulting', text: 'Evaluate model feasibility, use cases and architecture before development.', href: '/services/machine-learning' },
+  { title: 'Machine learning development', text: 'Build and validate custom predictive models for a defined business workflow.', href: '/services/machine-learning-development' },
+  { title: 'Predictive analytics services', text: 'Turn validated predictions into forecasting and decision support.', href: '/solutions/predictive-analytics' },
+];
+
+const faqs = mlopsSetupCopy.faqs;
+---
+
+<div class="gai mlops noise relative min-h-screen overflow-x-clip">
+  <Header />
+  <main id="main">
+    <section class="relative overflow-hidden px-5 pb-20 pt-36 sm:px-8 md:pt-44">
+      <div class="pointer-events-none absolute -left-24 top-24 h-80 w-80 rounded-full bg-electric/15 blur-[120px]" aria-hidden="true"></div>
+      <div class="relative mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-10">
+        <div>
+          <nav class="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="Breadcrumb">
+            <a class="hover:text-cyan" href="/">Home</a><span>/</span>
+            <a class="hover:text-cyan" href="/services/ai-ml-development">Artificial Intelligence &amp; ML</a><span>/</span>
+            <span>MLOps Consulting</span>
+          </nav>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Production-ready machine learning for US businesses</p>
+          <h1 class="mt-4 font-display text-4xl font-extrabold leading-[1.05] text-white sm:text-5xl lg:text-[3.15rem]">MLOps Consulting Services</h1>
+          <p class="mt-4 max-w-xl font-display text-xl font-semibold leading-snug text-[#69b4ff] sm:text-2xl">A model that works in a notebook is only the beginning.</p>
+          <p class="mt-5 max-w-xl text-[15px] leading-relaxed text-white/70">DigiWorks AI helps US businesses turn machine learning into a dependable production capability, with repeatable pipelines, controlled releases, model monitoring and a clear plan for keeping models useful as data changes.</p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your MLOps project <span aria-hidden="true">→</span></a>
+            <a class="text-sm font-semibold text-cyan" href="#capabilities">Explore our services ↓</a>
+          </div>
+          <ul class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
+            {heroChecks.map((item) => <li class="flex items-center gap-2"><span class="text-[#5eead4]" aria-hidden="true">✓</span>{item}</li>)}
+          </ul>
+        </div>
+
+        <div>
+          <div class="overflow-hidden rounded-2xl border border-white/12 shadow-[0_24px_80px_rgba(0,0,0,0.45)]" style="background:#0b1626">
+            <img class="h-auto w-full" src={`${base}/dashboard.webp`} width="1920" height="1080" fetchpriority="high" alt="Illustrative model operations dashboard showing model version, drift trend and release checks" />
+          </div>
+          <p class="mt-3 text-center text-[11px] text-white/40">Concept dashboard · synthetic sample data, not a client result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">From experiments to operations</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Make machine learning reliable in production</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">When a model becomes part of a live workflow, the business needs more than accuracy in a test set. Build the operational foundations that make model updates easier to release, investigate and maintain.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {values.map((item, index) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__top">
+                <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+                <span class="gai-svc-card__n">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="gai-cta-band mt-8">
+          <div class="gai-cta-band__copy">
+            <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#69b4ff]">When to invest</p>
+            <h3 class="mt-2 font-display text-xl font-bold text-white sm:text-2xl">Is your ML workflow ready for MLOps?</h3>
+            <p class="mt-3 text-[15px] leading-relaxed text-white/70">Consider an assessment if releases rely on manual steps, model quality is difficult to verify, multiple teams manage models differently, or production incidents lack an owner.</p>
+          </div>
+          <a class="gai-cta-band__btn" href="#inquiry">Discuss readiness <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light">
+      <div class="mx-auto max-w-4xl px-1 sm:px-2">
+        <div class="gai-qa">
+          <span class="gai-qa__badge" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--tl" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--br" aria-hidden="true"></span>
+          <p class="gai-qa__label">Quick Answer</p>
+          <h2 class="gai-qa__title">What are <span>MLOps consulting services</span>?</h2>
+          <p class="gai-qa__lead">MLOps consulting services help businesses design and improve the systems, workflows and responsibilities needed to deploy, monitor and maintain machine learning models in production. An engagement typically covers an ML readiness assessment, automated training and validation pipelines, model registries, release controls, drift monitoring and reviewed retraining.</p>
+          <p class="gai-qa__kicker">Key Takeaways</p>
+          <ol class="gai-qa__list">
+            {takeaways.map((item, i) => (
+              <li>
+                <span class="gai-qa__n" aria-hidden="true">{i + 1}</span>
+                <p><strong>{item.label}</strong> {item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="gai-qa__note">Machine learning operations brings data science, engineering and operations together. If you are still deciding what to build, start with <a href="/services/machine-learning">machine learning consulting</a> before investing in operational automation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="capabilities" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Our MLOps capabilities</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">End-to-end MLOps consulting services</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Whether you are preparing your first model for launch or managing a growing portfolio of production models, start with the work that will remove your most consequential operational bottlenecks. Each service has a tangible output.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {capabilities.map((item, index) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__top">
+                <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+                <span class="gai-svc-card__n">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="gai-svc-card__out">Deliverable: {item.out}</div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Operational pain points</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Solve your production machine learning challenges</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">You do not need to replace every tool to improve ML operations. Identify where releases, data changes or ownership break down, then fix the bottleneck that has the biggest impact.</p>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {challenges.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+              <p class="font-display text-2xl font-extrabold text-[#1a82ff]">{item.n}</p>
+              <h3 class="mt-4 font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="lifecycle">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">MLOps in practice</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">How the MLOps lifecycle works</h2>
+          <p class="mt-5 text-[15px] leading-relaxed text-[#526277]">A production model should follow a controlled path from data validation to training, evaluation, registration, approval and deployment. Treat the candidate as a new release, not an automatic replacement for the current model.</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">After deployment, monitor operational signals and prediction outcomes where available. An alert initiates investigation; a reviewed retraining run produces a candidate that must pass the agreed checks before promotion. Keep the prior approved version available for recovery when appropriate.</p>
+          <p class="mt-5 rounded-2xl border border-[#e3ebf4] bg-[#f4f7fb] px-5 py-4 text-sm leading-relaxed text-[#526277]"><strong class="text-[#102033]">Example acceptance criteria:</strong> a candidate meets the agreed quality threshold, inference latency is within target and rollback is tested.</p>
+        </div>
+        <div>
+          <div class="overflow-hidden rounded-3xl border border-[#e3ebf4]" style="background:#0b1626">
+            <img class="h-auto w-full object-cover" src={`${base}/arch.webp`} width="1920" height="1080" loading="lazy" alt="Diagram of data validation, model training, approval, deployment, monitoring and reviewed retraining" />
+          </div>
+          <p class="mt-3 text-sm text-[#7a8799]">Illustrative workflow; implementation depends on data, risk and platform.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Industry applications</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">MLOps solutions across industries</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Operational controls vary by model risk, data availability and business needs. The following are potential applications, not claims of completed projects.</p>
+        <div class="dw-ind" id="mlops-ind">
+          <div class="dw-ind-nav">
+            {industries.map((item, index) => (
+              <button type="button" class:list={['dw-ind-tab', index === 0 && 'is-on']} data-ind={String(index)} aria-pressed={index === 0 ? 'true' : 'false'}>
+                <span>{item.title}</span>
+              </button>
+            ))}
+          </div>
+          <div class="dw-ind-stage">
+            {industries.map((item, index) => (
+              <div class:list={['dw-ind-panel', index === 0 && 'is-on']} data-ind={String(index)}>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <ul>
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="technology" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Technology that fits your environment</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Our MLOps technology stack</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#526277]">Start with the stack your team can support. We evaluate managed and open-source MLOps infrastructure against workload scale, data access, latency, governance, integration and ongoing operating cost. These technologies are options to assess, not claims of partnerships.</p>
+        </div>
+        <div class="gai-stack-rows mt-10">
+          {stackGroups.map((group) => (
+            <div class="gai-stack-row">
+              <span class="gai-stack-row__label">{group.title}</span>
+              <ul class="gai-stack-row__tools">
+                {group.tools.map((tool) => <li>{tool}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-center text-sm text-[#7a8799]">Illustrative technologies to evaluate; availability, expertise and integration scope are confirmed during discovery. No vendor partnerships or certifications are implied.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="process">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Clear deliverables</p>
+          <h2 class="gai-proc-title">Our MLOps consulting process</h2>
+          <p class="gai-proc-lead">From an initial assessment to a validated handoff, the work is organized around decisions your technical and business teams can review. Agree on scope, acceptance criteria and owners before implementation.</p>
+        </div>
+        <ol class="gai-proc" aria-label="MLOps consulting process steps">
+          {steps.map((step) => (
+            <li class="gai-proc-step">
+              <span class="gai-proc-num">{step.n}</span>
+              <span class="gai-proc-line" aria-hidden="true"></span>
+              <div class="gai-proc-copy">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <p class="gai-proc-out">{step.out}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="security">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Risk &amp; reliability</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Secure, reliable and governed ML operations</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">Reliable operations are as much about decisions as tools. Build safeguards around data access, release quality and recovery, proportionate to the risk of the model and its intended use.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {security.map((item) => (
+            <article class="rounded-3xl border border-[#e3ebf4] bg-[#f4f7fb] p-6">
+              <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-white"><img src={item.icon} alt="" width="36" height="36" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-[#102033]">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Choose the right discipline</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">MLOps vs. DevOps vs. LLMOps</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">These practices overlap, but their operational requirements are not identical.</p>
+        <div class="mt-8 overflow-x-auto rounded-3xl border border-[#e3ebf4] bg-white">
+          <table class="min-w-[640px] w-full text-left text-sm">
+            <thead class="bg-[#f4f7fb] text-[#102033]"><tr><th class="px-5 py-4 font-display font-bold">Discipline</th><th class="px-5 py-4 font-display font-bold">Focus</th></tr></thead>
+            <tbody class="text-[#526277]">
+              {compare.map((item) => (
+                <tr class:list={['border-t border-[#e3ebf4]', item.hi && 'bg-[#eef4ff]']}>
+                  <td class="px-5 py-4 align-top font-display text-base font-bold text-[#102033]">{item.name}</td>
+                  <td class="px-5 py-4 leading-relaxed">{item.text}{item.fit ? <> <strong class="text-[#1d4ed8]">{item.fit}</strong></> : null}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="why">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">A practical delivery approach</p>
+          <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Why choose DigiWorks AI for MLOps consulting?</h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-dusk/70">We approach MLOps as an engineering and ownership problem, not simply a tool installation. Start with what your team has, make operational decisions explicit and build toward a maintainable release process.</p>
+        </div>
+        <div class="mt-10 grid items-stretch gap-8 lg:grid-cols-2 lg:gap-10">
+          <div>
+            <div class="overflow-hidden rounded-3xl border border-white/10">
+              <img class="h-full min-h-[280px] w-full object-cover" src={`${base}/team.webp`} width="1920" height="1080" loading="lazy" alt="Engineers discussing production model monitoring" />
+            </div>
+            <p class="mt-3 text-sm text-dusk/55">AI-generated editorial image; not DigiWorks personnel or a client site.</p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {why.map((item) => (
+              <article class="rounded-2xl border border-white/10 p-5 sm:p-6" style="background:rgba(255,255,255,0.04)">
+                <h3 class="font-display text-base font-bold text-dusk">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="case-studies">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Related AI product work</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Explore AI projects with real operational requirements</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-[#526277]">These published DigiWorks AI projects show how AI features connect to business workflows. They are related product-engineering case studies, not evidence of a dedicated MLOps deployment.</p>
+        <div class="mt-10 grid gap-6 lg:grid-cols-2">
+          {cases.map((item) => (
+            <article class="overflow-hidden rounded-3xl border border-[#e3ebf4] bg-white shadow-[0_12px_32px_rgba(16,32,51,0.05)]">
+              <img class="aspect-[16/9] w-full object-cover" src={item.image} width="1920" height="1080" loading="lazy" alt={item.alt} />
+              <div class="p-6">
+                <ul class="flex flex-wrap gap-2">
+                  {item.tags.map((tag) => <li class="rounded-full bg-[#eef4ff] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#1d4ed8]">{tag}</li>)}
+                </ul>
+                <p class="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7a8799]">{item.kicker}</p>
+                <h3 class="mt-2 font-display text-xl font-bold text-[#102033]">{item.title}</h3>
+                <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+                <a class="mt-5 inline-block text-sm font-semibold text-[#1d4ed8]" href={item.href}>{item.cta} →</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p class="mt-5 text-sm text-[#7a8799]">Workflow graphics are illustrative; they are not client screenshots. <a class="font-semibold text-[#1d4ed8]" href="/case-studies">View all case studies →</a></p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="engagements">
+      <div class="relative mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Scope the engagement</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-dusk sm:text-4xl">Flexible MLOps consulting engagements</h2>
+        <p class="mt-4 max-w-4xl text-[15px] leading-relaxed text-dusk/70">Not every team needs a full platform implementation. Choose a focused assessment, a scoped build or a support engagement based on your current maturity and capacity.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {engagements.map((item) => (
+            <article class="rounded-3xl border border-white/10 p-6" style="background:rgba(255,255,255,0.04)">
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10" style="background:rgba(255,255,255,0.06)"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3 class="mt-5 font-display text-lg font-bold text-dusk">{item.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-dusk/70">{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="mt-8"><a class="btn-primary !px-8 !py-3.5" href="#inquiry">Discuss your engagement <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" style="background:#f4f7fb" id="related">
+      <div class="mx-auto max-w-7xl">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#1d4ed8]">Continue exploring</p>
+        <h2 class="mt-4 font-display text-3xl font-bold text-[#102033] sm:text-4xl">Explore our related AI &amp; ML services</h2>
+        <p class="mt-4 max-w-3xl text-[15px] leading-relaxed text-[#526277]">Connect MLOps to the upstream and downstream capabilities your project needs.</p>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {related.map((item) => (
+            <a class="rounded-3xl border border-[#e3ebf4] bg-white p-6 transition hover:border-[#1a82ff]/50" href={item.href}>
+              <h3 class="font-display text-lg font-bold text-[#102033]">{item.title} <span class="text-[#1d4ed8]" aria-hidden="true">→</span></h3>
+              <p class="mt-3 text-sm leading-relaxed text-[#526277]">{item.text}</p>
+            </a>
+          ))}
+        </div>
+        <p class="mt-6"><a class="text-sm font-semibold text-[#1d4ed8]" href="/services/ai-ml-development">View all AI and machine learning development services →</a></p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="faq">
+      <div class="relative mx-auto max-w-3xl">
+        <div class="text-center"><span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Frequently asked questions</span><h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">MLOps consulting FAQs</span></h2><p class="mt-4 text-dusk/75">Answers to common questions about production ML operations, implementation and support.</p></div>
+        <div class="mt-12 space-y-4">
+          {faqs.map((item, index) => (<details class="glass group relative overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5"><span class="flex items-baseline gap-4"><span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span><span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span></span><span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span></summary><p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true"><div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div></div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-3xl text-center">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">From model experiments to managed operations</p>
+        <h2 class="mt-4 font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Make your ML models production-ready.</span></h2>
+        <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us how your models are trained, deployed and monitored today. We can discuss the gaps, the right implementation scope and a practical first milestone.</p>
+        <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Get an MLOps consultation <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+          <div class="relative grid gap-12 lg:grid-cols-2">
+            <div>
+              <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let’s build</span>
+              <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Let’s build reliable <span class="text-gradient">ML operations.</span></h2>
+              <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Bring your current ML workflow, deployment environment and the challenge slowing you down. We will discuss where MLOps could help, what the work may involve and what information is needed for a scoped proposal.</p>
+              <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>Contact DigiWorks AI: +1 737 394 5488</a>
+            </div>
+            <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" /><input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" /></div>
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="company" placeholder="Company" aria-label="Company" autocomplete="organization" /><input class={field} name="phone" type="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)" autocomplete="tel" /></div>
+              <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="Tell us about your MLOps project" aria-label="Tell us about your MLOps project"></textarea>
+              <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] text-dusk/45">By submitting, you agree to the <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-24 overflow-hidden">
+    <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-dusk/10 pt-10">
+        <div class="mb-6 flex items-center justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p><h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3></div><a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">Austin</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p></div></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">London</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row"><p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p><div class="flex gap-5 text-xs"><a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a><a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<style is:inline>
+  #mlops-ind.dw-ind { display: grid; grid-template-columns: 1fr; margin-top: 2.5rem; overflow: hidden; border: 1px solid #e6edf5; border-radius: 1.25rem; background: #fff; }
+  #mlops-ind .dw-ind-tab { display: flex; width: 100%; align-items: center; gap: 0.85rem; padding: 1.05rem 1.2rem; color: #122033; font-weight: 600; text-align: left; cursor: pointer; background: transparent; border: 0; border-left: 3px solid transparent; }
+  #mlops-ind .dw-ind-tab:hover { background: #f6f8fb; }
+  #mlops-ind .dw-ind-tab.is-on, #mlops-ind .dw-ind-tab.is-on:hover { background: #e8f1ff; color: #1d4ed8; border-left-color: #1a82ff; }
+  #mlops-ind .dw-ind-panel { display: none; padding: 1.2rem 1.3rem 1.45rem; }
+  #mlops-ind .dw-ind-panel.is-on { display: block; }
+  #mlops-ind .dw-ind-panel h3 { margin: 0 0 0.6rem; color: #102033; font-size: 1.25rem; font-weight: 700; font-family: Unbounded, Sora, sans-serif; }
+  #mlops-ind .dw-ind-panel p { margin: 0; color: #3c4c5e; font-size: 1rem; line-height: 1.65; }
+  #mlops-ind .dw-ind-panel ul { margin: 1rem 0 0; padding-left: 1.2rem; color: #3c4c5e; list-style: disc; }
+  #mlops-ind .dw-ind-panel li { display: list-item; list-style: disc; }
+  #mlops-ind .dw-ind-panel li::marker { color: #3c4c5e; }
+  #mlops-ind .dw-ind-panel li + li { margin-top: 0.4rem; }
+  @media (min-width: 900px) {
+    #mlops-ind.dw-ind { grid-template-columns: minmax(260px, 340px) 1fr; }
+    #mlops-ind .dw-ind-stage { border-left: 1px solid #e6edf5; display: grid; align-items: center; }
+    #mlops-ind .dw-ind-panel { grid-area: 1 / 1; padding: 1.8rem 2.4rem; }
+  }
+</style>
+<script is:inline>
+  (function () {
+    const root = document.getElementById('mlops-ind');
+    if (!root) return;
+    root.querySelectorAll('.dw-ind-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        root.querySelectorAll('.dw-ind-tab').forEach((item) => {
+          const on = item === tab;
+          item.classList.toggle('is-on', on);
+          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        root.querySelectorAll('.dw-ind-panel').forEach((panel) => {
+          panel.classList.toggle('is-on', panel.dataset.ind === tab.dataset.ind);
+        });
+      });
+    });
+  })();
+</script>
+
+<style is:global>
+  .gai { background: rgb(10, 18, 30); color: #fff; }
+  .gai .dw-light { background: #fff; color: #122033; }
+  .gai summary { list-style: none; }
+  .gai summary::-webkit-details-marker { display: none; }
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+  .gai #process .gai-proc-title {
+    margin: 1.1rem auto 0;
+    max-width: none;
+    text-align: center;
+    color: #fff;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .gai #process .gai-proc-lead {
+    margin: 1rem auto 0;
+    max-width: 46rem;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .gai #process .gai-proc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai #process .gai-proc-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .gai #process .gai-proc-num {
+    position: static;
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    border-radius: 999px;
+    background: #1a82ff;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+  }
+  .gai #process .gai-proc-line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    margin: 0.7rem 0 0.9rem;
+    background: #1a82ff;
+  }
+  .gai #process .gai-proc-copy h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .gai #process .gai-proc-copy p {
+    margin: 0.5rem 0 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .gai #process .gai-proc-copy .gai-proc-out {
+    color: #69b4ff;
+    font-weight: 600;
+  }
+  @media (max-width: 899px) {
+    .gai #process .gai-proc-title {
+      white-space: normal;
+      font-size: clamp(1.65rem, 6vw, 2.1rem);
+    }
+  }
+  @media (min-width: 900px) {
+    .gai #process .gai-proc {
+      --proc-gap: 1.75rem;
+      --proc-num: 2.75rem;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--proc-gap);
+      margin-top: 3.25rem;
+      padding-top: 0;
+    }
+    .gai #process .gai-proc::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--proc-num) / 2);
+      left: calc(var(--proc-num) / 2);
+      right: calc((100% - 4 * var(--proc-gap)) / 5 - var(--proc-num) / 2);
+      height: 2px;
+      transform: translateY(-50%);
+      background: rgba(105, 180, 255, 0.55);
+      pointer-events: none;
+    }
+    .gai #process .gai-proc-line { display: none; }
+    .gai #process .gai-proc-step {
+      position: relative;
+      align-items: flex-start;
+      text-align: left;
+      gap: 0;
+      min-width: 0;
+      padding: 0;
+    }
+    .gai #process .gai-proc-num {
+      position: relative;
+      z-index: 1;
+      width: var(--proc-num);
+      height: var(--proc-num);
+      border-radius: 999px;
+      border: 2px solid #1a82ff;
+      background: #0a121e;
+      color: #fff;
+      font-size: 0.9rem;
+      box-shadow: 0 0 0 6px rgb(10, 18, 30);
+    }
+    .gai #process .gai-proc-copy {
+      margin-top: 1.35rem;
+      padding: 0;
+      width: 100%;
+    }
+    .gai #process .gai-proc-copy h3 { font-size: 1.02rem; }
+    .gai #process .gai-proc-copy p { font-size: 0.88rem; line-height: 1.55; }
+  }
+  .gai .gai-qa {
+    position: relative;
+    margin: 0 auto;
+    padding: 1.75rem 1.4rem 1.85rem;
+    border-radius: 1.35rem;
+    border: 1px solid rgba(105, 180, 255, 0.18);
+    background: linear-gradient(165deg, #0d1726 0%, #0a121d 55%, #09111c 100%);
+    box-shadow: 0 24px 60px rgba(8, 16, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    overflow: hidden;
+  }
+  .gai .gai-qa__badge {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 70% 50% at 15% 0%, rgba(26, 130, 255, 0.12), transparent 55%);
+  }
+  .gai .gai-qa__corner {
+    position: absolute;
+    width: 1.35rem;
+    height: 1.35rem;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .gai .gai-qa__corner--tl {
+    top: 0.85rem;
+    left: 0.85rem;
+    border-top: 2px solid #1a82ff;
+    border-left: 2px solid #1a82ff;
+  }
+  .gai .gai-qa__corner--br {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    border-right: 2px solid #1a82ff;
+    border-bottom: 2px solid #1a82ff;
+  }
+  .gai .gai-qa__label {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 0.38rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: Sora, sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .gai .gai-qa__title {
+    position: relative;
+    z-index: 1;
+    margin: 1.15rem 0 0;
+    color: #fff;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: clamp(1.45rem, 3.2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+  .gai .gai-qa__title span { color: #1a82ff; }
+  .gai .gai-qa__lead {
+    position: relative;
+    z-index: 1;
+    margin: 1rem 0 0;
+    max-width: 42rem;
+    color: rgba(226, 234, 244, 0.72);
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+  .gai .gai-qa__kicker {
+    position: relative;
+    z-index: 1;
+    margin: 1.55rem 0 0;
+    color: #1a82ff;
+    font-family: Sora, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .gai .gai-qa__list {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai .gai-qa__list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+  .gai .gai-qa__n {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    margin-top: 0.1rem;
+    border-radius: 999px;
+    background: #1a82ff;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .gai .gai-qa__list p {
+    margin: 0;
+    color: rgba(226, 234, 244, 0.78);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .gai .gai-qa__list strong { color: #fff; font-weight: 700; }
+  .gai .gai-qa__note {
+    position: relative;
+    z-index: 1;
+    margin: 1.35rem 0 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: rgba(226, 234, 244, 0.62);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .gai .gai-qa__note a {
+    color: #69b4ff;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .gai .gai-qa__note a:hover { color: #9dceff; }
+  @media (min-width: 640px) {
+    .gai .gai-qa { padding: 2.15rem 2.25rem 2.2rem; }
+    .gai .gai-qa__corner--tl { top: 1.05rem; left: 1.05rem; }
+    .gai .gai-qa__corner--br { right: 1.05rem; bottom: 1.05rem; }
+  }
+  .gai .gai-cta-band {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.75rem 1.5rem;
+    border-radius: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: #0b1626;
+  }
+  .gai .gai-cta-band__copy { min-width: 0; flex: 1 1 auto; max-width: 44rem; }
+  .gai .gai-cta-band__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    flex: none;
+    min-height: 3rem;
+    padding: 0.85rem 1.35rem;
+    border-radius: 0.75rem;
+    background: #1678ed;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-decoration: none;
+    box-shadow: 0 10px 24px rgba(22, 120, 237, 0.28);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .gai .gai-cta-band__btn:hover { background: #3b8fff; }
+  @media (min-width: 768px) {
+    .gai .gai-cta-band { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; padding: 2rem 2rem; }
+  }
+  .gai .gai-svc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.35rem 1.3rem 1.4rem 1.4rem;
+    border-radius: 1rem;
+    border: 1px solid #e3ebf4;
+    background: #fff;
+    box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05);
+  }
+  .gai .gai-svc-card::before {
+    content: "";
+    position: absolute;
+    top: 1.15rem;
+    bottom: 1.15rem;
+    left: 0;
+    width: 3px;
+    border-radius: 0 999px 999px 0;
+    background: #1a82ff;
+  }
+  .gai .gai-svc-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .gai .gai-svc-card__icon {
+    display: flex;
+    width: 3rem;
+    height: 3rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: #eef4ff;
+  }
+  .gai .gai-svc-card__icon img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+  .gai .gai-svc-card__n {
+    color: #9aa8b8;
+    font-family: Sora, sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  .gai .gai-svc-card h3 {
+    margin: 1rem 0 0;
+    color: #102033;
+    font-family: Unbounded, Sora, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .gai .gai-svc-card > p {
+    margin: 0.7rem 0 0;
+    color: #526277;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    flex: 1 1 auto;
+  }
+  .gai .gai-svc-card__out {
+    margin-top: 1.15rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid #e6edf5;
+    color: #1d4ed8;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .gai .gai-stack-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .gai .gai-stack-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border-radius: 0.85rem;
+    border: 1px solid #e3ebf4;
+    background: #fff;
+  }
+  .gai .gai-stack-row__label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.45rem;
+    background: #1a82ff;
+    color: #fff;
+    font-family: Sora, sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .gai .gai-stack-row__tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gai .gai-stack-row__tools li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #102033;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .gai .gai-stack-row__tools li::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 0.12rem;
+    background: #69b4ff;
+    flex: none;
+  }
+  @media (min-width: 768px) {
+    .gai .gai-stack-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 0.85rem 1.1rem;
+    }
+    .gai .gai-stack-row__label {
+      flex: 0 0 15.5rem;
+      justify-content: center;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+</style>

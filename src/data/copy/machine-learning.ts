@@ -73,7 +73,7 @@ export const machineLearningCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/machine-learning-development', label: 'Machine Learning Development' },
     { href: '/services/predictive-modeling', label: 'Predictive Modeling' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
     { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
@@ -88,6 +88,6 @@ export const machineLearningCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'Hire ML Engineers', href: '/hire/hire-ml-engineers' },
     { phrase: 'Forecasts as a model sit on Predictive Modeling', href: '/services/predictive-modeling' },
-    { phrase: 'Org-wide retrain sits on MLOps Setup', href: '/services/mlops-setup' },
+    { phrase: 'Org-wide retrain sits on MLOps Setup', href: '/services/mlops-consulting' },
   ],
 };

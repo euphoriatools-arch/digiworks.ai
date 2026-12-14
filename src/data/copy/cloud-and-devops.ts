@@ -72,7 +72,7 @@ export const cloudAndDevopsCopy: ServicePageCopy = {
   ],
   relatedServices: [
     { href: '/services/cloud-architecture-and-deployment', label: 'Cloud Architecture' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
     { href: '/services/data-and-cloud', label: 'Data and Cloud' },
   ],
   relatedSolutions: [
@@ -88,7 +88,7 @@ export const cloudAndDevopsCopy: ServicePageCopy = {
   bodyLinks: [
     { phrase: 'Store apps stay on Mobile App Development', href: '/services/mobile-app-development' },
     { phrase: 'not a lakehouse', href: '/services/data-and-cloud' },
-    { phrase: 'MLOps Setup is the practice-standup URL', href: '/services/mlops-setup' },
+    { phrase: 'MLOps Setup is the practice-standup URL', href: '/services/mlops-consulting' },
     { phrase: 'Greenfield accounts belong on Cloud Architecture', href: '/services/cloud-architecture-and-deployment' },
   ],
 };

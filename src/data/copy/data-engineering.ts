@@ -73,7 +73,7 @@ export const dataEngineeringCopy: ServicePageCopy = {
   relatedServices: [
     { href: '/services/data-and-cloud', label: 'Data and Cloud' },
     { href: '/services/real-time-data-streaming', label: 'Real-Time Data Streaming' },
-    { href: '/services/mlops-setup', label: 'MLOps Setup' },
+    { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
     { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
@@ -89,6 +89,6 @@ export const dataEngineeringCopy: ServicePageCopy = {
     { phrase: 'Hire Data Scientists', href: '/hire/hire-data-scientists' },
     { phrase: 'on Data and Cloud stores', href: '/services/data-and-cloud' },
     { phrase: 'Streaming-only work is Real-Time Data Streaming', href: '/services/real-time-data-streaming' },
-    { phrase: 'MLOps Setup is retrain ops', href: '/services/mlops-setup' },
+    { phrase: 'MLOps Setup is retrain ops', href: '/services/mlops-consulting' },
   ],
 };
