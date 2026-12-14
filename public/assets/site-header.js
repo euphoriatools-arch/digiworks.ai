@@ -47,12 +47,13 @@
     side.appendChild(button);
     var pane = document.createElement('div');
     pane.hidden = index !== 0;
-    var title = link(group.items[0][1], group.label, 'mb-3 inline-block text-lg font-bold text-cyan hover:text-electric');
+    var title = link(group.items[0][1], group.label, 'mb-3 inline-block text-lg font-bold text-dusk hover:text-cyan');
     var grid = document.createElement('div');
     grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:0.15rem 0.75rem';
     group.items.forEach(function (item, itemIndex) {
-      if (itemIndex === 0) return;
-      grid.appendChild(link(item[1], item[0], 'block rounded-lg px-3 py-2.5 text-sm text-dusk/75 hover:bg-coral/[0.07] hover:text-dusk'));
+      grid.appendChild(link(item[1], item[0], itemIndex === 0
+        ? 'block rounded-lg px-3 py-2.5 text-sm font-semibold text-cyan hover:bg-electric/10'
+        : 'block rounded-lg px-3 py-2.5 text-sm text-dusk/75 hover:bg-coral/[0.07] hover:text-dusk'));
     });
     pane.appendChild(title);
     pane.appendChild(grid);
