@@ -1,0 +1,705 @@
+---
+import Header from './Header.astro';
+import { healthcareAiConsultingCopy as copy } from '../data/copy/healthcare-ai-consulting';
+
+const base = '/healthcare-ai-consulting';
+const icon = (name: string) => `${base}/icons/${name}.svg`;
+const img = (name: string) => `${base}/images/${name}.webp`;
+
+const heroChecks = ['Workflow-first strategy', 'Risk-aware design', 'Measured validation'];
+
+const capabilities = [
+  { icon: icon('healthcare-ai-strategy-consulting'), title: 'Assess', text: 'Find the workflows where AI can make a meaningful difference, with a realistic view of data, cost and risk.' },
+  { icon: icon('custom-healthcare-ai-development'), title: 'Develop', text: 'Create task-specific tools that fit the needs of staff, patients and your existing software.' },
+  { icon: icon('healthcare-workflow-assessment'), title: 'Integrate', text: 'Connect approved information sources and applications without adding unnecessary manual steps.' },
+  { icon: icon('healthcare-ai-governance-risk-management'), title: 'Govern', text: 'Set clear rules for access, review, release and accountability before AI enters a live workflow.' },
+];
+
+const serviceIcons = [
+  'healthcare-ai-strategy-consulting',
+  'healthcare-ai-data-readiness',
+  'healthcare-workflow-assessment',
+  'healthcare-ai-vendor-evaluation',
+  'custom-healthcare-ai-development',
+  'ehr-healthcare-ai-integration',
+  'healthcare-ai-governance-risk-management',
+  'healthcare-ai-implementation-optimization',
+];
+const serviceOutputs = [
+  'prioritized AI roadmap',
+  'readiness and data assessment',
+  'workflow and opportunity map',
+  'build-versus-buy recommendation',
+  'tested prototype or AI solution',
+  'integration architecture',
+  'governance and risk plan',
+  'rollout and monitoring plan',
+];
+const services = copy.offerings.map((item, i) => ({ icon: icon(serviceIcons[i]), title: item.title, text: item.desc, out: serviceOutputs[i] }));
+
+const solutions = [
+  { icon: icon('healthcare-ai-strategy-consulting'), title: 'AI patient intake', text: 'Extract and organize submitted forms into a staff review queue; flag missing information rather than guessing.' },
+  { icon: icon('intelligent-appointment-scheduling'), title: 'Intelligent scheduling', text: 'Classify appointment requests, assist with slot matching and route exceptions to scheduling staff.' },
+  { icon: icon('healthcare-ai-strategy-consulting'), title: 'Clinical documentation assistance', text: 'Generate draft summaries from authorized inputs for clinician review and correction before record entry.' },
+  { icon: icon('healthcare-ai-data-readiness'), title: 'Medical document processing', text: 'Classify referrals and forms, extract fields and highlight uncertain values for human verification.' },
+  { icon: icon('healthcare-ai-vendor-evaluation'), title: 'Revenue cycle assistance', text: 'Support coding review, claim preparation and billing work queues; retain qualified verification.' },
+  { icon: icon('healthcare-ai-implementation-optimization'), title: 'Healthcare predictive analytics', text: 'Forecast appointment demand and staffing needs using historical data, with uncertainty and baseline comparisons.' },
+  { icon: icon('patient-risk-remote-monitoring'), title: 'Patient risk assessment', text: 'Explore validated risk signals for qualified clinical review; assess intended use and regulatory implications first.' },
+  { icon: icon('healthcare-workflow-assessment'), title: 'Care coordination', text: 'Organize referral tasks, follow-up reminders and care-team handoffs without making autonomous clinical decisions.' },
+  { icon: icon('custom-healthcare-ai-development'), title: 'Healthcare knowledge assistants', text: 'Retrieve answers from approved policy and operational documents with source references and escalation.' },
+  { icon: icon('healthcare-human-oversight'), title: 'Patient communication assistants', text: 'Handle administrative questions and route medical concerns to appropriate staff; avoid autonomous diagnosis.' },
+  { icon: icon('medical-imaging-clinic'), title: 'Medical imaging AI', text: 'Evaluate image analysis feasibility and evidence requirements before any clinical implementation.' },
+  { icon: icon('patient-risk-remote-monitoring'), title: 'Remote monitoring analytics', text: 'Explore signals from authorized device data; test alerts and escalation protocols before use.' },
+];
+
+const audiences = [
+  { icon: icon('hospital-health-systems'), title: 'Hospitals & health systems', text: 'Evaluate operational capacity, documentation support and care-team workflows across departments.' },
+  { icon: icon('medical-imaging-clinic'), title: 'Medical practices & clinics', text: 'Focus on appointment requests, patient intake and back-office tasks that interrupt staff time.' },
+  { icon: icon('custom-healthcare-ai-development'), title: 'Digital health & healthtech', text: 'Add intelligent features to software products, with an architecture that fits the product roadmap.' },
+  { icon: icon('telehealth-providers'), title: 'Telehealth providers', text: 'Support virtual care coordination, documentation and administrative communication.' },
+  { icon: icon('healthcare-ai-governance-risk-management'), title: 'Healthcare payers', text: 'Explore document classification, claims review assistance and operational reporting with appropriate oversight.' },
+  { icon: icon('healthcare-human-oversight'), title: 'Wellness & behavioral health', text: 'Improve program administration, scheduling and authorized engagement workflows.' },
+];
+
+const responsibleIcons = [
+  'healthcare-ai-governance-risk-management',
+  'healthcare-human-oversight',
+  'healthcare-clinical-validation',
+  'ehr-healthcare-ai-integration',
+  'healthcare-ai-data-readiness',
+  'healthcare-ai-implementation-optimization',
+];
+const responsible = copy.edge.map((item, i) => ({ icon: icon(responsibleIcons[i]), title: item.title, text: item.desc }));
+
+const logos: Record<string, string> = {
+  Python: `${base}/technology-logos/python-logo.svg`,
+  'Hugging Face': `${base}/technology-logos/hugging-face-logo.svg`,
+};
+
+const stackGroups = [
+  { title: 'Interoperability', tools: ['HL7 FHIR', 'HL7 v2', 'SMART on FHIR'] },
+  { title: 'Medical imaging', tools: ['DICOM', 'MONAI'] },
+  { title: 'AI & ML', tools: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Hugging Face', 'spaCy'] },
+  { title: 'Cloud & healthcare data', tools: ['AWS HealthLake', 'Azure Health Data Services', 'Google Cloud Healthcare API'] },
+  { title: 'Engineering & data', tools: ['Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'Apache Spark'] },
+  { title: 'Operations & security', tools: ['MLflow', 'Docker', 'Kubernetes', 'OAuth 2.0', 'OpenID Connect'] },
+];
+
+const outputs = [
+  'Opportunity assessment',
+  'Readiness and risk report',
+  'Architecture and roadmap',
+  'Evaluated prototype',
+  'Validation and release criteria',
+  'Monitoring and handoff plan',
+];
+const steps = copy.process.map((step, i) => ({ n: String(i + 1).padStart(2, '0'), title: step.title, text: step.desc, out: outputs[i] }));
+
+const compare = [
+  { title: 'Custom healthcare AI', text: 'Best for complex workflows, product differentiation or unusual integration requirements. More engineering may be needed upfront, with flexibility over architecture, user experience and validation.', consider: 'development, infrastructure, ongoing maintenance and validation.', primary: true },
+  { title: 'Ready-made AI solutions', text: 'Best for established tasks where vendor functionality fits your process. Deployment can be faster, but interfaces, data policies and configuration options depend on the product and agreement.', consider: 'licensing, integration, vendor review and operational costs.' },
+];
+
+const reasons = [
+  { icon: icon('healthcare-workflow-assessment'), title: 'Workflow-first thinking', text: 'We start with the task, users and existing baseline before recommending an AI model.' },
+  { icon: icon('ehr-healthcare-ai-integration'), title: 'Integration-aware design', text: 'Plan approved system connections, data boundaries and fallback paths early.' },
+  { icon: icon('healthcare-ai-governance-risk-management'), title: 'Risk-aware engineering', text: 'Define intended use, review steps and validation needs with the people accountable for the workflow.' },
+  { icon: icon('healthcare-clinical-validation'), title: 'Clear delivery milestones', text: 'Make scope, deliverables and acceptance criteria visible so your team can make informed decisions.' },
+];
+
+const engagements = [
+  { icon: icon('healthcare-ai-strategy-consulting'), title: 'Consulting & assessment', text: 'For teams exploring opportunities, comparing vendors or identifying readiness gaps before funding a build.', out: 'strategic roadmap' },
+  { icon: icon('healthcare-ai-proof-of-concept'), title: 'Pilot & proof of concept', text: 'For teams testing a specific administrative or product workflow with agreed evaluation criteria.', out: 'evaluated prototype' },
+  { icon: icon('custom-healthcare-ai-development'), title: 'Full AI implementation', text: 'For teams ready to develop, integrate and validate an approved use case with a phased rollout plan.', out: 'integrated solution' },
+];
+
+const related = [
+  { title: 'Machine Learning Services', text: 'Model feasibility, training and integration.', href: '/services/machine-learning' },
+  { title: 'AI Automation Services', text: 'Connected administrative workflows and exceptions.', href: '/services/ai-automation-services' },
+  { title: 'Predictive Analytics Services', text: 'Forecasting, capacity and operational planning.', href: '/solutions/predictive-analytics' },
+  { title: 'MLOps Consulting', text: 'Model monitoring, release and lifecycle controls.', href: '/services/mlops-consulting' },
+];
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const takeaways = [
+  { label: 'Identify & implement:', text: 'Help hospitals, medical practices and healthtech companies evaluate and implement AI in healthcare workflows.' },
+  { label: 'Strategy through governance:', text: 'Combine business strategy, data readiness, technical architecture, integration planning and responsible AI governance.' },
+  { label: 'Flexible engagement:', text: 'Stop at a roadmap or continue through custom development, testing and deployment.' },
+  { label: 'Support, don’t replace:', text: 'Support staff with reliable tools for a defined need; compare AI with simpler automation or existing products first.' },
+];
+
+const faqs = copy.faqs;
+---
+
+<div class="gai hcx noise relative min-h-screen overflow-x-clip" id="hc-page">
+  <Header />
+  <main id="main">
+    <section class="hc-hero">
+      <div class="hc-hero__glow" aria-hidden="true"></div>
+      <div class="hc-wrap hc-hero__grid">
+        <div>
+          <nav class="hc-crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            <a href="/services/ai-ml-development">Artificial Intelligence &amp; ML</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Healthcare AI Consulting</span>
+          </nav>
+          <p class="hc-kicker">AI for better healthcare operations</p>
+          <h1 class="hc-hero__h1">{copy.h1Lead} <span>{copy.h1Gradient}</span></h1>
+          <p class="hc-hero__lead">Give your care teams more room to focus on people. {copy.hero}</p>
+          <div class="hc-hero__ctas">
+            <a class="hc-btn" href="#inquiry">Discuss your healthcare AI project <span aria-hidden="true">→</span></a>
+            <a class="hc-btn hc-btn--ghost" href="#services">Explore services <span aria-hidden="true">→</span></a>
+          </div>
+          <ul class="hc-hero__checks">
+            {heroChecks.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+          </ul>
+        </div>
+        <figure class="hc-hero__media">
+          <div class="hc-hero__frame">
+            <img src={img('healthcare-ai-consulting-team')} width="1920" height="1080" fetchpriority="high" alt="A clinician and a technology consultant reviewing a synthetic healthcare operations dashboard on a monitor" />
+          </div>
+          <figcaption>Concept image · Synthetic dashboard, not patient records or client results.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="capabilities">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Four connected capabilities</p>
+        <h2 class="hc-h2">Transform healthcare with purposeful AI</h2>
+        <p class="hc-lead">Start with a clear operational problem. Choose technology only when it offers a practical advantage over the current process.</p>
+        <div class="hc-grid hc-g4">
+          {capabilities.map((item) => (
+            <article class="hc-card">
+              <div class="hc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="what-is-healthcare-ai-consulting">
+      <div class="mx-auto max-w-4xl px-1 sm:px-2">
+        <div class="gai-qa">
+          <span class="gai-qa__badge" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--tl" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--br" aria-hidden="true"></span>
+          <p class="gai-qa__label">Quick Answer</p>
+          <h2 class="gai-qa__title">What is <span>healthcare AI consulting</span>?</h2>
+          <p class="gai-qa__lead">Healthcare AI consulting helps hospitals, medical practices and healthtech companies identify, evaluate and implement artificial intelligence in healthcare workflows. It combines business strategy, data readiness, technical architecture, integration planning and responsible AI governance.</p>
+          <p class="gai-qa__kicker">Key Takeaways</p>
+          <ol class="gai-qa__list">
+            {takeaways.map((item, i) => (
+              <li>
+                <span class="gai-qa__n" aria-hidden="true">{i + 1}</span>
+                <p><strong>{item.label}</strong> {item.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p class="gai-qa__note">A consulting engagement can stop at a roadmap or continue through custom development, testing and deployment. The goal is not to replace clinical judgment, but to support staff with reliable tools that address a defined need. We begin by comparing AI with simpler automation or existing products so your investment has a clear purpose.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="services">
+      <div class="hc-wrap">
+        <p class="hc-kicker">From advisory to engineering</p>
+        <h2 class="hc-h2">{copy.offeringsTitle}</h2>
+        <p class="hc-lead">{copy.offeringsSub}</p>
+        <div class="hc-grid hc-g2">
+          {services.map((item) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="gai-svc-card__out">Deliverable: {item.out}</div>
+            </article>
+          ))}
+        </div>
+        <div class="hc-actions"><a class="hc-btn" href="#inquiry">Assess your healthcare AI readiness <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="solutions">
+      <div class="hc-wrap relative">
+        <p class="hc-kicker">Practical applications</p>
+        <h2 class="hc-h2">Healthcare AI solutions we can build</h2>
+        <p class="hc-lead">These are potential solutions, not claims of completed projects. Administrative use cases are often a practical starting point; clinical applications need use-specific validation and regulatory assessment.</p>
+        <div class="hc-grid hc-g3">
+          {solutions.map((item) => (
+            <article class="hc-dcard">
+              <div class="hc-dcard__icon"><img src={item.icon} alt="" width="26" height="26" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="interoperability">
+      <div class="hc-wrap hc-arch">
+        <div>
+          <p class="hc-kicker">Healthcare interoperability</p>
+          <h2 class="hc-h2">How healthcare AI fits your existing systems</h2>
+          <p class="hc-arch__intro">AI should fit into the tools your team already uses, with approved access and controlled outputs.</p>
+          <p>We start by identifying which systems own the required information, what data can be shared and which users may see the results. FHIR offers standardized resources for exchanging health information; HL7 interfaces and vendor APIs can also be evaluated based on system access and supported capabilities.</p>
+          <p>For example, an intake assistant can organize authorized form data into a review queue. A staff member verifies uncertain fields before any approved information is written to a record. Failed requests are logged and routed for resolution.</p>
+          <p>Read more about <a href="https://www.hl7.org/fhir/overview.html" target="_blank" rel="noopener noreferrer">HL7 FHIR interoperability</a>.</p>
+        </div>
+        <figure class="hc-arch__media">
+          <img src={img('healthcare-ai-integration-architecture')} width="1920" height="1080" loading="lazy" alt="Responsible data flow concept: EHR/EMR, practice applications and approved data pass through authorized integration, privacy and security controls, healthcare AI processing, and output validation with human review before an approved workflow output or a correct, reject or escalate path" />
+          <figcaption>Illustrative architecture. Actual integration depends on permissions, system access and intended use.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light dw-gray" id="who-we-help">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Organizations we support</p>
+        <h2 class="hc-h2">Who we help</h2>
+        <p class="hc-lead">Healthcare AI consulting for organizations with different workflows, technical resources and risk profiles.</p>
+        <div class="hc-grid hc-g3">
+          {audiences.map((item) => (
+            <article class="hc-card">
+              <div class="hc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="responsible-ai">
+      <div class="hc-wrap relative">
+        <p class="hc-kicker">Responsible by design</p>
+        <h2 class="hc-h2">{copy.edgeTitle}</h2>
+        <p class="hc-lead">Healthcare AI should be evaluated within the context of patient privacy, operational reliability and the consequences of incorrect outputs.</p>
+        <div class="hc-grid hc-g3">
+          {responsible.map((item) => (
+            <article class="hc-dcard">
+              <div class="hc-dcard__icon"><img src={item.icon} alt="" width="26" height="26" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="hc-notice">
+          <h3>Plan requirements before deployment</h3>
+          <p>HIPAA obligations depend on the parties and data involved. Where a cloud provider handles ePHI on behalf of a regulated entity, an appropriate BAA and applicable safeguards are generally required. A BAA alone does not establish compliance. Regulatory classification, clinical validation and deployment approval must be determined with the responsible organization and qualified advisers.</p>
+          <p class="hc-notice__refs">Reference guidance: <a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html" target="_blank" rel="noopener noreferrer">HHS HIPAA &amp; cloud computing</a> · <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software" target="_blank" rel="noopener noreferrer">FDA clinical decision support guidance</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light dw-gray" id="technology">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Technology that fits the task</p>
+        <h2 class="hc-h2">Healthcare AI technology stack</h2>
+        <p class="hc-lead">We evaluate tools against interoperability, data restrictions, security, latency and operating cost. These are candidate technologies, subject to project scope and approved access.</p>
+        <div class="gai-stack-rows" id="hc-stack">
+          {stackGroups.map((group) => (
+            <div class="gai-stack-row">
+              <span class="gai-stack-row__label">{group.title}</span>
+              <ul class="gai-stack-row__tools">
+                {group.tools.map((tool) => (
+                  <li class:list={[logos[tool] && 'has-logo']}>
+                    {logos[tool] && <img src={logos[tool]} alt="" width="16" height="16" />}
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p class="hc-note">Technology names do not imply partnerships, certifications or universal EHR connectivity.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="process">
+      <div class="hc-wrap relative">
+        <div class="hc-center">
+          <p class="hc-kicker">A clear path from idea to implementation</p>
+          <h2 class="gai-proc-title">{copy.processTitle}</h2>
+          <p class="gai-proc-lead">Every stage has a reviewable outcome. Start with discovery and continue only when evidence supports the next investment.</p>
+        </div>
+        <ol class="gai-proc" aria-label="Healthcare AI consulting process steps">
+          {steps.map((step) => (
+            <li class="gai-proc-step">
+              <span class="gai-proc-num">{step.n}</span>
+              <span class="gai-proc-line" aria-hidden="true"></span>
+              <div class="gai-proc-copy">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <p class="gai-proc-out">{step.out}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="compare">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Build or buy?</p>
+        <h2 class="hc-h2">Custom healthcare AI vs. off-the-shelf solutions</h2>
+        <p class="hc-lead">The right choice depends on how unique the workflow is, how much integration it needs and what evidence is required.</p>
+        <div class="hc-grid hc-g2">
+          {compare.map((item) => (
+            <article class:list={['hc-cmp', item.primary && 'hc-cmp--primary']}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="hc-cmp__foot">Consider: {item.consider}</div>
+            </article>
+          ))}
+        </div>
+        <p class="hc-after">We can help compare both options before committing to a custom build.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light dw-gray" id="case-study">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Relevant portfolio experience</p>
+        <h2 class="hc-h2">Digital health engineering in practice</h2>
+        <div class="hc-case">
+          <figure class="hc-case__media">
+            <img src={img('person-care-digital-health-workflow')} width="1920" height="1080" loading="lazy" alt="Illustrative digital health workflow concept showing a care workspace with appointments, programs, messages and practitioners, plus upcoming workflow tasks" />
+          </figure>
+          <div class="hc-case__body">
+            <p class="hc-kicker">Person Care · Digital health platform</p>
+            <h3>Connecting care and administrative workflows</h3>
+            <p>Person Care is a related digital health engineering project involving appointment management, practitioner workflows and reusable coaching programs. It illustrates the importance of designing around staff needs and connected software rather than adding technology for its own sake.</p>
+            <p>Its initial implementation did not require machine learning. It is presented as digital health product experience, not evidence of a clinical AI deployment or validated patient outcomes.</p>
+            <a href="/case-studies/person-care">Explore the Person Care case study <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="why">
+      <div class="hc-wrap">
+        <p class="hc-kicker">A practical engineering partner</p>
+        <h2 class="hc-h2">Why choose DigiWorks AI?</h2>
+        <p class="hc-lead">Healthcare teams need a partner that connects strategy with software engineering and treats evidence as part of the delivery process.</p>
+        <div class="hc-grid hc-g4">
+          {reasons.map((item) => (
+            <article class="hc-card">
+              <div class="hc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="engagements">
+      <div class="hc-wrap relative">
+        <p class="hc-kicker">Engagements that fit your needs</p>
+        <h2 class="hc-h2">Healthcare AI engagement models</h2>
+        <p class="hc-lead">Begin with the level of commitment that suits your organization and its available evidence.</p>
+        <div class="hc-grid hc-g3">
+          {engagements.map((item) => (
+            <article class="hc-dcard">
+              <div class="hc-dcard__icon"><img src={item.icon} alt="" width="26" height="26" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <div class="hc-dcard__foot">Outcome: {item.out}</div>
+            </article>
+          ))}
+        </div>
+        <div class="hc-actions"><a class="hc-btn" href="#inquiry">Choose your starting point <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="related">
+      <div class="hc-wrap">
+        <p class="hc-kicker">Connected AI capabilities</p>
+        <h2 class="hc-h2">Explore related AI services</h2>
+        <div class="hc-grid hc-g4">
+          {related.map((item) => (
+            <a class="hc-rel" href={item.href}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span>Explore service <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+        <p class="hc-after">See additional industry applications in <a href="/industries/ai-for-healthcare">AI solutions for healthcare providers</a> or explore our full <a href="/services/ai-ml-development">AI and machine learning development services</a>.</p>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="faq">
+      <div class="relative mx-auto max-w-3xl">
+        <div class="text-center"><span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Frequently asked questions</span><h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">{copy.faqTitle}</span></h2><p class="mt-4 text-dusk/75">Practical answers for healthcare leaders evaluating an AI consulting and implementation partner.</p></div>
+        <div class="mt-12 space-y-4">
+          {faqs.map((item, index) => (<details class="glass group relative overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5"><span class="flex items-baseline gap-4"><span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span><span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span></span><span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span></summary><p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true"><div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div></div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-3xl text-center">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Start with a real healthcare challenge</p>
+        <h2 class="mt-4 font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Build AI around your healthcare workflows.</span></h2>
+        <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us where your team spends time, which systems you use and what you want to improve. We can discuss a realistic next step, from an initial AI readiness assessment to a scoped implementation.</p>
+        <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Discuss your healthcare AI project <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+          <div class="relative grid gap-12 lg:grid-cols-2">
+            <div>
+              <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let’s build</span>
+              <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Discuss your <span class="text-gradient">healthcare AI project.</span></h2>
+              <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Share a brief, non-confidential description of your goals. We can use that to prepare a focused discovery conversation.</p>
+              <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>Contact DigiWorks AI: +1 737 394 5488</a>
+              <p class="mt-4 text-xs text-dusk/45">Business inquiries only. Do not submit patient records or protected health information.</p>
+            </div>
+            <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="name" required placeholder="Full name" aria-label="Full name" autocomplete="name" /><input class={field} name="email" type="email" required placeholder="Work email" aria-label="Work email" autocomplete="email" /></div>
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="company" placeholder="Organization" aria-label="Organization" autocomplete="organization" /><input class={field} name="phone" type="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)" autocomplete="tel" /></div>
+              <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What workflow would you like to improve?" aria-label="What workflow would you like to improve?"></textarea>
+              <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] text-dusk/45">By submitting, you agree to the <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>. Please do not include patient information.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-24 overflow-hidden">
+    <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/computer-vision-image-recognition"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-dusk/10 pt-10">
+        <div class="mb-6 flex items-center justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p><h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3></div><a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">Austin</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p></div></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">London</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row"><p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p><div class="flex gap-5 text-xs"><a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a><a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<style is:inline>
+  #hc-page { background: #0a121e; color: #fff; }
+  #hc-page img { max-width: 100%; }
+  #hc-page .hc-wrap { width: 100%; max-width: 80rem; margin: 0 auto; }
+  #hc-page .dw-light { background: #fff; color: #122033; }
+  #hc-page .dw-light.dw-gray { background: #f4f7fb; }
+  #hc-page .hc-kicker { margin: 0; color: #1d4ed8; font-family: Sora, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+  #hc-page .aurora .hc-kicker, #hc-page .hc-hero .hc-kicker, #hc-page .hc-cta .hc-kicker { color: #5eead4; }
+  #hc-page .hc-h2 { margin: 0.9rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  #hc-page .aurora .hc-h2 { color: #fff; }
+  #hc-page .hc-lead { margin: 1rem 0 0; max-width: 48rem; color: #526277; font-size: 0.97rem; line-height: 1.65; }
+  #hc-page .aurora .hc-lead { color: rgba(255, 255, 255, 0.72); }
+  #hc-page .hc-center { text-align: center; }
+  #hc-page .hc-center .hc-lead { margin-left: auto; margin-right: auto; }
+  #hc-page .hc-note { margin: 1.25rem 0 0; color: #7a8799; font-size: 0.82rem; line-height: 1.5; }
+  #hc-page .hc-after { margin: 1.5rem 0 0; color: #526277; font-size: 0.95rem; line-height: 1.6; }
+  #hc-page .hc-after a { color: #1d4ed8; font-weight: 700; }
+  #hc-page .hc-actions { margin-top: 2rem; }
+
+  #hc-page .hc-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 3rem; padding: 0.8rem 1.4rem; border: 1px solid #1a82ff; border-radius: 0.6rem; background: #1a82ff; color: #fff; font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(26, 130, 255, 0.25); transition: background 0.2s ease, border-color 0.2s ease; }
+  #hc-page .hc-btn:hover { background: #3b8fff; border-color: #3b8fff; }
+  #hc-page .hc-btn--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.28); box-shadow: none; }
+  #hc-page .hc-btn--ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.5); }
+
+  #hc-page .hc-hero { position: relative; overflow: hidden; padding: 8.5rem 1.25rem 4.5rem; background: radial-gradient(ellipse 80% 70% at 75% 20%, rgba(26, 130, 255, 0.16), transparent 60%), linear-gradient(180deg, #0b1626 0%, #0a121e 100%); }
+  #hc-page .hc-hero__glow { position: absolute; left: -6rem; top: 6rem; width: 20rem; height: 20rem; border-radius: 999px; background: rgba(26, 130, 255, 0.14); filter: blur(120px); pointer-events: none; }
+  #hc-page .hc-hero__grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
+  #hc-page .hc-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; }
+  #hc-page .hc-crumbs a { color: inherit; text-decoration: none; }
+  #hc-page .hc-crumbs a:hover { color: #69b4ff; }
+  #hc-page .hc-hero__h1 { margin: 1rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
+  #hc-page .hc-hero__h1 span { display: block; color: #4f9dff; }
+  #hc-page .hc-hero__lead { margin: 1.4rem 0 0; max-width: 36rem; color: rgba(255, 255, 255, 0.74); font-size: 1.02rem; line-height: 1.65; }
+  #hc-page .hc-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+  #hc-page .hc-hero__checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; }
+  #hc-page .hc-hero__checks li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  #hc-page .hc-hero__checks span { color: #5eead4; }
+  #hc-page .hc-hero__media { margin: 0; }
+  #hc-page .hc-hero__frame { overflow: hidden; border: 1px solid rgba(105, 180, 255, 0.28); border-radius: 1rem; background: #0b1626; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+  #hc-page .hc-hero__frame img { display: block; width: 100%; height: auto; }
+  #hc-page .hc-hero__media figcaption { margin-top: 0.85rem; color: rgba(255, 255, 255, 0.55); font-size: 0.82rem; }
+
+  #hc-page .hc-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 2.25rem; }
+
+  #hc-page .hc-card { display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.35rem 1.4rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05); }
+  #hc-page .hc-card__icon { display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 0.7rem; background: #eef4ff; }
+  #hc-page .hc-card__icon img { width: 1.55rem; height: 1.55rem; object-fit: contain; }
+  #hc-page .hc-card h3 { margin: 1rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #hc-page .hc-card p { margin: 0.6rem 0 0; color: #526277; font-size: 0.9rem; line-height: 1.55; }
+
+  .gai .gai-qa { position: relative; margin: 0 auto; padding: 1.75rem 1.4rem 1.85rem; border-radius: 1.35rem; border: 1px solid rgba(105, 180, 255, 0.18); background: linear-gradient(165deg, #0d1726 0%, #0a121d 55%, #09111c 100%); box-shadow: 0 24px 60px rgba(8, 16, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04); overflow: hidden; }
+  .gai .gai-qa__badge { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 15% 0%, rgba(26, 130, 255, 0.12), transparent 55%); }
+  .gai .gai-qa__corner { position: absolute; width: 1.35rem; height: 1.35rem; pointer-events: none; z-index: 1; }
+  .gai .gai-qa__corner--tl { top: 0.85rem; left: 0.85rem; border-top: 2px solid #1a82ff; border-left: 2px solid #1a82ff; }
+  .gai .gai-qa__corner--br { right: 0.85rem; bottom: 0.85rem; border-right: 2px solid #1a82ff; border-bottom: 2px solid #1a82ff; }
+  .gai .gai-qa__label { position: relative; z-index: 1; display: inline-flex; align-items: center; margin: 0; padding: 0.38rem 0.72rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.88); font-family: Sora, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .gai .gai-qa__title { position: relative; z-index: 1; margin: 1.15rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.45rem, 3.2vw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+  .gai .gai-qa__title span { color: #1a82ff; }
+  .gai .gai-qa__lead { position: relative; z-index: 1; margin: 1rem 0 0; max-width: 42rem; color: rgba(226, 234, 244, 0.72); font-size: 0.98rem; line-height: 1.65; }
+  .gai .gai-qa__kicker { position: relative; z-index: 1; margin: 1.55rem 0 0; color: #1a82ff; font-family: Sora, sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-qa__list { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.95rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .gai .gai-qa__list li { display: flex; align-items: flex-start; gap: 0.8rem; }
+  .gai .gai-qa__n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; margin-top: 0.1rem; border-radius: 999px; background: #1a82ff; color: #fff; font-size: 0.75rem; font-weight: 800; line-height: 1; }
+  .gai .gai-qa__list p { margin: 0; color: rgba(226, 234, 244, 0.78); font-size: 0.95rem; line-height: 1.55; }
+  .gai .gai-qa__list strong { color: #fff; font-weight: 700; }
+  .gai .gai-qa__note { position: relative; z-index: 1; margin: 1.35rem 0 0; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.08); color: rgba(226, 234, 244, 0.62); font-size: 0.9rem; line-height: 1.6; }
+  .gai .gai-qa__note a { color: #69b4ff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  .gai .gai-qa__note a:hover { color: #9dceff; }
+  @media (min-width: 640px) {
+    .gai .gai-qa { padding: 2.15rem 2.25rem 2.2rem; }
+    .gai .gai-qa__corner--tl { top: 1.05rem; left: 1.05rem; }
+    .gai .gai-qa__corner--br { right: 1.05rem; bottom: 1.05rem; }
+  }
+
+  #hc-page .gai-svc-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.3rem 1.3rem 1.45rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05); scroll-margin-top: 7rem; }
+  #hc-page .gai-svc-card::before { content: ""; position: absolute; top: 1.15rem; bottom: 1.15rem; left: 0; width: 3px; border-radius: 0 999px 999px 0; background: #1a82ff; }
+  #hc-page .gai-svc-card__icon { display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 0.7rem; background: #eef4ff; }
+  #hc-page .gai-svc-card__icon img { width: 1.55rem; height: 1.55rem; object-fit: contain; }
+  #hc-page .gai-svc-card h3 { margin: 1rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  #hc-page .gai-svc-card > p { flex: 1 1 auto; margin: 0.65rem 0 0; color: #526277; font-size: 0.92rem; line-height: 1.6; }
+  #hc-page .gai-svc-card__out { margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid #e6edf5; color: #1d4ed8; font-size: 0.84rem; font-weight: 700; line-height: 1.4; }
+
+  #hc-page .hc-dcard { display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.35rem 1.3rem; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 0.9rem; background: rgba(19, 35, 59, 0.85); }
+  #hc-page .hc-dcard__icon { display: flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; border-radius: 0.65rem; background: rgba(26, 130, 255, 0.16); }
+  #hc-page .hc-dcard__icon img { width: 1.45rem; height: 1.45rem; filter: brightness(1.45) saturate(0.9); }
+  #hc-page .hc-dcard h3 { margin: 1rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #hc-page .hc-dcard p { flex: 1 1 auto; margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.55; }
+  #hc-page .hc-dcard__foot { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: #9cc8ff; font-size: 0.84rem; font-weight: 700; }
+
+  #hc-page .hc-notice { margin-top: 1.5rem; padding: 1.4rem 1.5rem; border: 1px solid rgba(105, 180, 255, 0.28); border-radius: 0.9rem; background: rgba(19, 35, 59, 0.92); }
+  #hc-page .hc-notice h3 { margin: 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; }
+  #hc-page .hc-notice p { margin: 0.7rem 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.92rem; line-height: 1.65; }
+  #hc-page .hc-notice .hc-notice__refs { color: rgba(255, 255, 255, 0.6); font-size: 0.82rem; }
+  #hc-page .hc-notice a { color: #69b4ff; text-decoration: underline; text-underline-offset: 2px; }
+
+  #hc-page .hc-arch { display: grid; gap: 2.5rem; align-items: center; }
+  #hc-page .hc-arch p:not(.hc-kicker) { margin: 1rem 0 0; color: #526277; font-size: 0.97rem; line-height: 1.65; }
+  #hc-page .hc-arch p.hc-arch__intro { color: #3c4c5e; font-size: 1.05rem; }
+  #hc-page .hc-arch a { color: #1d4ed8; font-weight: 700; }
+  #hc-page .hc-arch__media { margin: 0; padding: 0.85rem; border: 1px solid #dbe6f3; border-radius: 1rem; background: #eef4fb; }
+  #hc-page .hc-arch__media img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+  #hc-page .hc-arch__media figcaption { padding: 0.75rem 0.25rem 0.1rem; color: #6b7a8d; font-size: 0.8rem; line-height: 1.5; }
+
+  #hc-stack.gai-stack-rows { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 2.25rem; }
+  #hc-stack .gai-stack-row { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; padding: 0.75rem 0.85rem; border: 1px solid #e3ebf4; border-radius: 0.75rem; background: #fff; }
+  #hc-stack .gai-stack-row__label { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.4rem 0.85rem; border-radius: 0.45rem; background: #e8f1ff; color: #1d4ed8; font-family: Sora, sans-serif; font-size: 0.8rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+  #hc-stack .gai-stack-row__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  #hc-stack .gai-stack-row__tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border: 1px solid #e3ebf4; border-radius: 0.4rem; background: #fff; color: #102033; font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
+  #hc-stack .gai-stack-row__tools li img { width: 1rem; height: 1rem; object-fit: contain; }
+  @media (min-width: 768px) {
+    #hc-stack .gai-stack-row { flex-direction: row; align-items: center; gap: 1rem; padding: 0.55rem 0.6rem; }
+    #hc-stack .gai-stack-row__label { flex: 0 0 13rem; }
+  }
+
+  #hc-page #process .gai-proc-title { margin: 0.9rem auto 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 700; line-height: 1.2; }
+  #hc-page #process .gai-proc-lead { margin: 1rem auto 0; max-width: 46rem; color: rgba(255, 255, 255, 0.75); font-size: 1rem; line-height: 1.6; }
+  #hc-page #process .gai-proc { position: relative; display: flex; flex-direction: column; gap: 1.75rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+  #hc-page #process .gai-proc-step { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+  #hc-page #process .gai-proc-num { display: grid; width: 2.75rem; height: 2.75rem; place-items: center; border-radius: 999px; background: #1a82ff; color: #fff; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; }
+  #hc-page #process .gai-proc-line { display: block; width: 100%; height: 3px; margin: 0.7rem 0 0.9rem; background: #1a82ff; }
+  #hc-page #process .gai-proc-copy h3 { margin: 0; color: #fff; font-size: 1.1rem; font-weight: 700; line-height: 1.3; }
+  #hc-page #process .gai-proc-copy p { margin: 0.5rem 0 0; color: rgba(255, 255, 255, 0.78); font-size: 0.92rem; line-height: 1.55; }
+  #hc-page #process .gai-proc-copy .gai-proc-out { margin-top: 0.75rem; color: #69b4ff; font-weight: 600; }
+  @media (min-width: 1000px) {
+    #hc-page #process .gai-proc { --proc-gap: 1.4rem; --proc-num: 2.75rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--proc-gap); margin-top: 3.25rem; }
+    #hc-page #process .gai-proc::before { content: ""; position: absolute; top: calc(var(--proc-num) / 2); left: calc(var(--proc-num) / 2); right: calc((100% - 5 * var(--proc-gap)) / 6 - var(--proc-num) / 2); height: 2px; transform: translateY(-50%); background: rgba(105, 180, 255, 0.55); pointer-events: none; }
+    #hc-page #process .gai-proc-line { display: none; }
+    #hc-page #process .gai-proc-step { position: relative; min-width: 0; }
+    #hc-page #process .gai-proc-num { position: relative; z-index: 1; width: var(--proc-num); height: var(--proc-num); border: 2px solid #1a82ff; background: #0a121e; box-shadow: 0 0 0 6px rgb(10, 18, 30); }
+    #hc-page #process .gai-proc-copy { display: flex; flex: 1 1 auto; flex-direction: column; width: 100%; margin-top: 1.35rem; }
+    #hc-page #process .gai-proc-copy .gai-proc-out { margin-top: auto; padding-top: 0.75rem; }
+    #hc-page #process .gai-proc-copy h3 { font-size: 0.98rem; }
+    #hc-page #process .gai-proc-copy p { font-size: 0.86rem; }
+  }
+
+  #hc-page .hc-cmp { display: flex; flex-direction: column; padding: 1.4rem 1.4rem 1.5rem; border: 1px solid #e3ebf4; border-top: 3px solid #9aa8b8; border-radius: 0.9rem; background: #fff; }
+  #hc-page .hc-cmp--primary { border-top-color: #1a82ff; }
+  #hc-page .hc-cmp h3 { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.1rem; font-weight: 700; }
+  #hc-page .hc-cmp p { flex: 1 1 auto; margin: 0.7rem 0 0; color: #526277; font-size: 0.93rem; line-height: 1.6; }
+  #hc-page .hc-cmp__foot { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid #e6edf5; color: #1d4ed8; font-size: 0.84rem; font-weight: 700; line-height: 1.45; }
+
+  #hc-page .hc-case { display: grid; gap: 2rem; align-items: center; margin-top: 2.25rem; }
+  #hc-page .hc-case__media { margin: 0; padding: 0.85rem; border: 1px solid #dbe6f3; border-radius: 1rem; background: #eef4fb; }
+  #hc-page .hc-case__media img { display: block; width: 100%; height: auto; border-radius: 0.6rem; }
+  #hc-page .hc-case__body h3 { margin: 0.6rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 700; line-height: 1.3; }
+  #hc-page .hc-case__body p:not(.hc-kicker) { margin: 0.9rem 0 0; color: #526277; font-size: 0.95rem; line-height: 1.65; }
+  #hc-page .hc-case__body a { display: inline-block; margin-top: 1.1rem; color: #1d4ed8; font-size: 0.9rem; font-weight: 700; text-decoration: none; }
+
+  #hc-page .hc-rel { display: flex; flex-direction: column; padding: 1.3rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  #hc-page .hc-rel:hover { border-color: rgba(26, 130, 255, 0.5); box-shadow: 0 12px 32px rgba(16, 32, 51, 0.08); }
+  #hc-page .hc-rel h3 { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #hc-page .hc-rel p { flex: 1 1 auto; margin: 0.55rem 0 0; color: #526277; font-size: 0.9rem; line-height: 1.55; }
+  #hc-page .hc-rel > span { margin-top: 0.9rem; color: #1d4ed8; font-size: 0.86rem; font-weight: 700; }
+
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+
+  @media (min-width: 640px) {
+    #hc-page .hc-hero { padding-left: 2rem; padding-right: 2rem; }
+  }
+  @media (min-width: 768px) {
+    #hc-page .hc-g2, #hc-page .hc-g3, #hc-page .hc-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #hc-page .hc-hero { padding-top: 10rem; padding-bottom: 5.5rem; }
+  }
+  @media (min-width: 1024px) {
+    #hc-page .hc-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #hc-page .hc-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #hc-page .hc-hero__grid { grid-template-columns: 1.05fr 1fr; gap: 3rem; }
+    #hc-page .hc-arch { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    #hc-page .hc-case { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+</style>

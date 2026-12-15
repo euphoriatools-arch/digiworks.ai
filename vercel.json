@@ -1328,6 +1328,16 @@
       "permanent": true
     },
     {
+      "source": "/services/healthcare-ai-consulting",
+      "destination": "/services/healthcare-ai-consulting.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/healthcare-ai-consulting/",
+      "destination": "/services/healthcare-ai-consulting.html",
+      "permanent": true
+    },
+    {
       "source": "/services/mlops-consulting",
       "destination": "/services/mlops-consulting.html",
       "permanent": true

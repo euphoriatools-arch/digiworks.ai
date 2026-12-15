@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HealthcareAiConsultingLanding from '../../components/HealthcareAiConsultingLanding.astro';
+import { healthcareAiConsultingCopy } from '../../data/copy/healthcare-ai-consulting';
+
+const title = healthcareAiConsultingCopy.title;
+const description = healthcareAiConsultingCopy.description;
+const faqs = healthcareAiConsultingCopy.faqs;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/healthcare-ai-consulting.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <HealthcareAiConsultingLanding />
+</BaseLayout>

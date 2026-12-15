@@ -9,6 +9,7 @@ import { copilotCopy } from '../src/data/copy/ai-copilot-development.ts';
 import { homeCopy } from '../src/data/copy/home.ts';
 import { artificialIntelligenceCopy } from '../src/data/copy/artificial-intelligence.ts';
 import { machineLearningCopy } from '../src/data/copy/machine-learning.ts';
+import { healthcareAiConsultingCopy } from '../src/data/copy/healthcare-ai-consulting.ts';
 import { autonomousAiAgentsCopy } from '../src/data/copy/autonomous-ai-agents.ts';
 import { aiChatbotDevelopmentCopy } from '../src/data/copy/ai-chatbot-development.ts';
 import { nlpCopy } from '../src/data/copy/natural-language-processing.ts';
@@ -164,6 +165,7 @@ const serviceCopies = [
   ['services/real-time-data-streaming.html', realTimeDataStreamingCopy, 'real-time-data-streaming'],
   ['services/cloud-architecture-and-deployment.html', cloudArchitectureCopy, 'cloud-architecture'],
   ['services/mlops-consulting.html', mlopsSetupCopy, 'mlops-consulting'],
+  ['services/healthcare-ai-consulting.html', healthcareAiConsultingCopy, 'healthcare-ai-consulting'],
   ['services/security-and-compliance.html', securityAndComplianceCopy, 'security-and-compliance'],
   ['services/ai-red-teaming.html', aiRedTeamingCopy, 'ai-red-teaming'],
   ['services/privacy-preserving-ai.html', privacyPreservingAiCopy, 'privacy-preserving-ai'],
@@ -190,7 +192,7 @@ const serviceCopies = [
   ['hire/hire-computer-vision-developers.html', hireComputerVisionCopy, 'hire-computer-vision'],
 ];
 
-const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting']);
+const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting', 'machine-learning', 'healthcare-ai-consulting']);
 for (const [file, copy, label] of serviceCopies) {
   mustContain(file, [copy.title, copy.description, copy.hero, ...copy.faqs.flatMap((f) => [f.q, f.a]), copy.h1Gradient], label);
   allFaqsInFile(file, copy.faqs, label);
@@ -201,7 +203,7 @@ for (const [file, copy, label] of serviceCopies) {
     label,
     copy.slug === 'generative-ai-development'
       ? 49
-      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services'
+      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services' || copy.slug === 'healthcare-ai-consulting'
         ? 37
         : 50,
     60,
