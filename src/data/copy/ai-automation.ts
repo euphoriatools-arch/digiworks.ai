@@ -78,7 +78,7 @@ export const aiAutomationCopy: ServicePageCopy = {
   relatedSolutions: [
     { href: '/solutions/conversational-ai', label: 'Conversational AI' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
   ],
   relatedIndustries: [
     { href: '/industries/ai-for-logistics-and-supply-chain', label: 'AI for Logistics & Supply Chain' },

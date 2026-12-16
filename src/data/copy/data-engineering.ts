@@ -76,7 +76,7 @@ export const dataEngineeringCopy: ServicePageCopy = {
     { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
   ],

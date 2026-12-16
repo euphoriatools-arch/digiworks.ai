@@ -77,7 +77,7 @@ export const cloudArchitectureCopy: ServicePageCopy = {
   ],
   relatedSolutions: [
     { href: '/solutions/ai-automation', label: 'AI Automation' },
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/ai-for-cybersecurity', label: 'AI in Cybersecurity' },
   ],
   relatedIndustries: [

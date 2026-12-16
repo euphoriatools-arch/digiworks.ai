@@ -1479,12 +1479,27 @@
     },
     {
       "source": "/solutions/predictive-analytics",
-      "destination": "/solutions/predictive-analytics.html",
+      "destination": "/services/predictive-analytics.html",
       "permanent": true
     },
     {
       "source": "/solutions/predictive-analytics/",
-      "destination": "/solutions/predictive-analytics.html",
+      "destination": "/services/predictive-analytics.html",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/predictive-analytics.html",
+      "destination": "/services/predictive-analytics.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/predictive-analytics",
+      "destination": "/services/predictive-analytics.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/predictive-analytics/",
+      "destination": "/services/predictive-analytics.html",
       "permanent": true
     },
     {

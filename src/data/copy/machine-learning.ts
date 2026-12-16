@@ -91,7 +91,7 @@ export const machineLearningCopy: ServicePageCopy = {
   ],
   relatedSolutions: [
     { href: '/solutions/computer-vision-image-recognition', label: 'Computer Vision Development' },
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics Services' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics Services' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
   ],
   relatedIndustries: [

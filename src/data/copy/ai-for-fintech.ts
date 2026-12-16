@@ -77,7 +77,7 @@ export const aiForFintechCopy: ServicePageCopy = {
     { href: '/services/security-and-compliance', label: 'Security and Compliance' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/ai-for-cybersecurity', label: 'AI in Cybersecurity' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
   ],
@@ -88,7 +88,7 @@ export const aiForFintechCopy: ServicePageCopy = {
   ],
   bodyLinks: [
     { phrase: 'Score work sits on Predictive Modeling', href: '/services/predictive-modeling' },
-    { phrase: 'Analytics stay on Predictive Analytics', href: '/solutions/predictive-analytics' },
+    { phrase: 'Analytics stay on Predictive Analytics', href: '/services/predictive-analytics' },
     { phrase: 'A paid hit on a live path stays on AI Red Teaming, not this desk URL', href: '/services/ai-red-teaming' },
   ],
 };

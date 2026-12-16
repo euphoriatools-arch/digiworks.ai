@@ -367,8 +367,8 @@ function patchServicesMegaMenu(app) {
   return mustReplace(
     app,
     '{label:`Solutions`,cols:2,items:H.map(e=>({to:`/solutions/${e.slug}`,label:e.name}))}',
-    '{label:`Solutions`,cols:2,items:H.map(e=>({to:e.slug===`generative-ai`?`/services/generative-ai-development`:`/solutions/${e.slug}`,label:e.name}))}',
-    'solutions generative ai link',
+    '{label:`Solutions`,cols:2,items:H.map(e=>({to:e.slug===`generative-ai`?`/services/generative-ai-development`:e.slug===`predictive-analytics`?`/services/predictive-analytics`:`/solutions/${e.slug}`,label:e.name}))}',
+    'solutions generative ai and predictive analytics links',
   );
 }
 

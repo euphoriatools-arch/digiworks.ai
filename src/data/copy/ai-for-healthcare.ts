@@ -77,7 +77,7 @@ export const aiForHealthcareCopy: ServicePageCopy = {
     { href: '/services/privacy-preserving-ai', label: 'Privacy-Preserving AI' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/conversational-ai', label: 'Conversational AI' },
     { href: '/solutions/ai-for-cybersecurity', label: 'AI in Cybersecurity' },
   ],

@@ -172,7 +172,7 @@ const serviceCopies = [
   ['services/ai-training-and-support.html', aiTrainingAndSupportCopy, 'ai-training-and-support'],
   ['services/mobile-app-development.html', mobileAppDevelopmentCopy, 'mobile-app-development'],
   ['solutions/ai-automation.html', aiAutomationCopy, 'ai-automation'],
-  ['solutions/predictive-analytics.html', predictiveAnalyticsCopy, 'predictive-analytics'],
+  ['services/predictive-analytics.html', predictiveAnalyticsCopy, 'predictive-analytics'],
   ['solutions/conversational-ai.html', conversationalAiCopy, 'conversational-ai'],
   ['solutions/computer-vision-image-recognition.html', computerVisionCopy, 'computer-vision'],
   ['solutions/generative-ai.html', generativeAiCopy, 'generative-ai-solutions'],
@@ -192,7 +192,7 @@ const serviceCopies = [
   ['hire/hire-computer-vision-developers.html', hireComputerVisionCopy, 'hire-computer-vision'],
 ];
 
-const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting', 'machine-learning', 'healthcare-ai-consulting']);
+const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting', 'machine-learning', 'healthcare-ai-consulting', 'predictive-analytics']);
 for (const [file, copy, label] of serviceCopies) {
   mustContain(file, [copy.title, copy.description, copy.hero, ...copy.faqs.flatMap((f) => [f.q, f.a]), copy.h1Gradient], label);
   allFaqsInFile(file, copy.faqs, label);
@@ -203,7 +203,7 @@ for (const [file, copy, label] of serviceCopies) {
     label,
     copy.slug === 'generative-ai-development'
       ? 49
-      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services' || copy.slug === 'healthcare-ai-consulting'
+      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services' || copy.slug === 'healthcare-ai-consulting' || copy.slug === 'predictive-analytics'
         ? 37
         : 50,
     60,

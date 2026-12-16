@@ -77,7 +77,7 @@ export const aiForManufacturingCopy: ServicePageCopy = {
     { href: '/services/real-time-data-streaming', label: 'Real-Time Data Streaming' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/computer-vision-image-recognition', label: 'Image Intelligence' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
   ],

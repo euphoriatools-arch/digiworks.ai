@@ -77,7 +77,7 @@ export const aiForRealEstateCopy: ServicePageCopy = {
     { href: '/services/machine-learning', label: 'Machine Learning' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/conversational-ai', label: 'Conversational AI' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
   ],

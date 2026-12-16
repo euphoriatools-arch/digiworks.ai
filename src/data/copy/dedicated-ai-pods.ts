@@ -77,7 +77,7 @@ export const dedicatedAiPodsCopy: ServicePageCopy = {
   ],
   relatedSolutions: [
     { href: '/solutions/ai-automation', label: 'AI Automation' },
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
   ],
   relatedIndustries: [

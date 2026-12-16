@@ -81,7 +81,7 @@ export const mlopsSetupCopy: ServicePageCopy = {
     { href: '/services/ai-ml-development', label: 'AI & ML Development Services' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
     { href: '/solutions/ai-for-cybersecurity', label: 'AI in Cybersecurity' },
   ],

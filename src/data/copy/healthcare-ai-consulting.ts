@@ -157,7 +157,7 @@ export const healthcareAiConsultingCopy: ServicePageCopy = {
     { href: '/services/mlops-consulting', label: 'MLOps Consulting' },
     { href: '/services/ai-ml-development', label: 'AI & ML Development Services' },
   ],
-  relatedSolutions: [{ href: '/solutions/predictive-analytics', label: 'Predictive Analytics Services' }],
+  relatedSolutions: [{ href: '/services/predictive-analytics', label: 'Predictive Analytics Services' }],
   relatedIndustries: [{ href: '/industries/ai-for-healthcare', label: 'AI solutions for healthcare providers' }],
   bodyLinks: [
     { phrase: 'AI solutions for healthcare providers', href: '/industries/ai-for-healthcare' },

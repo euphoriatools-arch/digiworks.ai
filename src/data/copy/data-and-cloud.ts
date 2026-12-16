@@ -76,7 +76,7 @@ export const dataAndCloudCopy: ServicePageCopy = {
     { href: '/services/real-time-data-streaming', label: 'Real-Time Data Streaming' },
   ],
   relatedSolutions: [
-    { href: '/solutions/predictive-analytics', label: 'Predictive Analytics' },
+    { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
     { href: '/solutions/ai-for-cybersecurity', label: 'AI in Cybersecurity' },
   ],
