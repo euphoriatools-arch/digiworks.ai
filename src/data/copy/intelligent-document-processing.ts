@@ -78,7 +78,7 @@ export const idpCopy: ServicePageCopy = {
   relatedSolutions: [
     { href: '/solutions/ai-automation', label: 'AI Automation' },
     { href: '/solutions/generative-ai', label: 'Generative AI' },
-    { href: '/solutions/computer-vision-image-recognition', label: 'Image Intelligence' },
+    { href: '/services/computer-vision-development', label: 'Image Intelligence' },
   ],
   relatedIndustries: [
     { href: '/industries/ai-for-healthcare', label: 'AI for Healthcare' },

@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ComputerVisionLanding from '../../components/ComputerVisionLanding.astro';
+import { computerVisionDevelopmentCopy } from '../../data/copy/computer-vision-development';
+
+const title = computerVisionDevelopmentCopy.title;
+const description = computerVisionDevelopmentCopy.description;
+const faqs = computerVisionDevelopmentCopy.faqs;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/services/computer-vision-development.html"
+  robots="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  modulePreloads={[]}
+  stylesheets={['https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap']}
+  skipAppCss={false}
+  entryScript={null}
+  schemaKind="service"
+  faqs={faqs}
+>
+  <ComputerVisionLanding />
+</BaseLayout>

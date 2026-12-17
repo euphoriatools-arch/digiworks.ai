@@ -78,7 +78,7 @@ export const aiForManufacturingCopy: ServicePageCopy = {
   ],
   relatedSolutions: [
     { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
-    { href: '/solutions/computer-vision-image-recognition', label: 'Image Intelligence' },
+    { href: '/services/computer-vision-development', label: 'Image Intelligence' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
   ],
   relatedIndustries: [
@@ -88,7 +88,7 @@ export const aiForManufacturingCopy: ServicePageCopy = {
   ],
   bodyLinks: [
     { phrase: 'Score work sits on Predictive Modeling', href: '/services/predictive-modeling' },
-    { phrase: 'Vision outcomes stay on Computer Vision', href: '/solutions/computer-vision-image-recognition' },
+    { phrase: 'Vision outcomes stay on Computer Vision', href: '/services/computer-vision-development' },
     { phrase: 'Process builds stay on Intelligent Automation', href: '/services/ai-automation-services' },
   ],
 };

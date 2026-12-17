@@ -29,7 +29,7 @@ const pages = [
   { path: '/solutions/ai-automation.html', name: 'ai-automation', h1Max: [2, 3] },
   { path: '/solutions/predictive-analytics.html', name: 'predictive-analytics', h1Max: [2, 4] },
   { path: '/solutions/conversational-ai.html', name: 'conversational-ai', h1Max: [2, 3] },
-  { path: '/solutions/computer-vision-image-recognition.html', name: 'computer-vision-image-recognition', h1Max: [2, 4] },
+  { path: '/services/computer-vision-development.html', name: 'computer-vision-development', h1Max: [2, 4] },
   { path: '/solutions/generative-ai.html', name: 'generative-ai-solutions', h1Max: [2, 3] },
   { path: '/solutions/ai-for-cybersecurity.html', name: 'ai-for-cybersecurity', h1Max: [2, 3] },
   { path: '/industries/ai-for-healthcare.html', name: 'ai-for-healthcare', h1Max: [2, 3] },

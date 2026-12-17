@@ -1,0 +1,884 @@
+---
+import Header from './Header.astro';
+import { computerVisionDevelopmentCopy as copy } from '../data/copy/computer-vision-development';
+
+const base = '/computer-vision';
+const icon = (name: string) => `${base}/icons/${name}.svg`;
+const img = (name: string) => `${base}/images/${name}.webp`;
+
+const heroChecks = ['Consulting', 'Model development', 'Integration'];
+
+const businessValue = [
+  { icon: icon('camera-image-capture'), title: 'See', text: 'Capture the part, label, or event at the moment your team needs to check it.' },
+  { icon: icon('visual-understanding'), title: 'Understand', text: 'Identify the item, read its code, or locate a mark that needs a closer look.' },
+  { icon: icon('automated-action'), title: 'Act', text: 'Route the image to an inspector or update an order with a verified count.' },
+  { icon: icon('continuous-improvement'), title: 'Improve', text: 'Use corrections to find recurring mistakes and test changes on fresh images.' },
+];
+
+const workItems = ['Camera selection', 'Data preparation', 'Model training', 'Testing', 'Integration'];
+
+const serviceIcons = [
+  'computer-vision-consulting',
+  'image-video-data-engineering',
+  'custom-vision-models',
+  'object-detection-tracking',
+  'image-segmentation',
+  'real-time-video-analytics',
+  'optical-character-recognition',
+  'visual-defect-inspection',
+  'edge-ai-deployment',
+  'computer-vision-integration',
+];
+const services = copy.offerings.map((item, i) => ({ icon: icon(serviceIcons[i]), title: item.title, text: item.desc }));
+
+const solutions = [
+  { icon: icon('manufacturing-inspection'), title: 'Industrial quality inspection', text: 'Check assembly order, component presence, and fit before the next station.' },
+  { icon: icon('visual-defect-inspection'), title: 'Surface defect detection', text: 'Locate chips, scratches, or dents and show the affected area to an inspector.' },
+  { icon: icon('object-detection-tracking'), title: 'Object detection & counting', text: 'Count units crossing a zone and reconcile totals with a production record.' },
+  { icon: icon('image-segmentation'), title: 'Image recognition & classification', text: 'Sort incoming product photos by category and flag unfamiliar items.' },
+  { icon: icon('visual-understanding'), title: 'Visual search', text: 'Find similar catalog items from a photo when the part number is missing.' },
+  { icon: icon('optical-character-recognition'), title: 'OCR & label verification', text: 'Compare printed lot codes and expiry dates with the expected batch.' },
+  { icon: icon('retail-ecommerce'), title: 'Retail shelf analytics', text: 'Identify shelf gaps and misplaced products for a store associate to check.' },
+  { icon: icon('logistics-supply-chain'), title: 'Warehouse & parcel analytics', text: 'Match packages to sort lanes and flag unexpected routes for review.' },
+  { icon: icon('real-time-video-analytics'), title: 'Traffic & vehicle analytics', text: 'Aggregate vehicle counts by lane to help planners study congestion.' },
+  { icon: icon('human-review'), title: 'Workplace safety assistance', text: 'Flag possible missing protective gear for human review. Keep safety controls in place.' },
+  { icon: icon('construction-infrastructure'), title: 'Asset & infrastructure inspection', text: 'Group photos by asset and highlight visible changes between inspections.' },
+  { icon: icon('healthcare-life-sciences'), title: 'Medical imaging AI', text: 'Help qualified teams organize image studies. Clinical use requires appropriate validation and regulatory review.' },
+  { icon: icon('inspection-rules'), title: 'Visual measurement & dimensioning', text: 'Measure dimensions against tolerances using calibrated optics and a known scale.' },
+  { icon: icon('image-video-data-engineering'), title: 'Multimodal image understanding', text: 'Pair photos with work orders to draft descriptions for a technician to verify.' },
+].map((item, i) => ({ ...item, n: String(i + 1).padStart(2, '0') }));
+
+const industries = [
+  { icon: icon('manufacturing-inspection'), title: 'Manufacturing', text: 'Check for a missing fastener before the housing closes. Link the inspection image to the unit’s serial number.' },
+  { icon: icon('retail-ecommerce'), title: 'Retail & e-commerce', text: 'Match a returned item to its catalog photo and send uncertain matches to a returns specialist.' },
+  { icon: icon('healthcare-life-sciences'), title: 'Healthcare & life sciences', text: 'Flag missing pages or unreadable fields in scanned intake packets for authorized staff to correct.' },
+  { icon: icon('automotive-inspection'), title: 'Automotive', text: 'Compare a fitted trim piece with the vehicle’s build sheet before final inspection.' },
+  { icon: icon('logistics-supply-chain'), title: 'Logistics & supply chain', text: 'Reconcile pallet counts at receiving with the advance shipping notice and document discrepancies.' },
+  { icon: icon('construction-infrastructure'), title: 'Construction & infrastructure', text: 'Organize progress photos by location so project managers can review changes against the work schedule.' },
+];
+
+const logos: Record<string, string> = {
+  Python: 'python-logo',
+  'C++': 'cpp-logo',
+  OpenCV: 'opencv-logo',
+  MediaPipe: 'mediapipe-logo',
+  PyTorch: 'pytorch-logo',
+  TensorFlow: 'tensorflow-logo',
+  Keras: 'keras-logo',
+  YOLO: 'yolo-logo',
+  Roboflow: 'roboflow-logo',
+  'NVIDIA Jetson': 'nvidia-logo',
+  FFmpeg: 'ffmpeg-logo',
+  GStreamer: 'gstreamer-logo',
+  AWS: 'aws-logo',
+  Azure: 'azure-logo',
+  'Google Cloud': 'google-cloud-logo',
+  FastAPI: 'fastapi-logo',
+  Docker: 'docker-logo',
+  Kubernetes: 'kubernetes-logo',
+  MLflow: 'mlflow-logo',
+};
+const logo = (tool: string) => (logos[tool] ? `${base}/technology-logos/${logos[tool]}.svg` : null);
+
+const stackGroups = [
+  { title: 'Languages', tools: ['Python', 'C++'] },
+  { title: 'Vision libraries', tools: ['OpenCV', 'MediaPipe', 'Detectron2'] },
+  { title: 'Deep learning', tools: ['PyTorch', 'TensorFlow', 'Keras'] },
+  { title: 'Object detection', tools: ['YOLO', 'RT-DETR', 'Faster R-CNN'] },
+  { title: 'Segmentation', tools: ['Mask R-CNN', 'U-Net', 'SAM'] },
+  { title: 'Text recognition', tools: ['Tesseract', 'PaddleOCR'] },
+  { title: 'Data labeling', tools: ['CVAT', 'Label Studio', 'Roboflow'] },
+  { title: 'Edge hardware', tools: ['NVIDIA Jetson', 'industrial PCs'] },
+  { title: 'Inference', tools: ['ONNX Runtime', 'TensorRT', 'OpenVINO'] },
+  { title: 'Video processing', tools: ['FFmpeg', 'GStreamer', 'DeepStream'] },
+  { title: 'Cloud platforms', tools: ['AWS', 'Azure', 'Google Cloud'] },
+  { title: 'APIs & operations', tools: ['FastAPI', 'Docker', 'Kubernetes', 'MLflow'] },
+];
+
+const outputs = [
+  'Feasibility brief',
+  'Reviewed dataset',
+  'Working prototype',
+  'Field evaluation',
+  'Release and recovery plan',
+  'Monitoring plan',
+];
+const steps = copy.process.map((step, i) => ({ n: String(i + 1).padStart(2, '0'), title: step.title, text: step.desc, out: outputs[i] }));
+
+const evalIcons = [icon('visual-defect-inspection'), icon('optical-character-recognition'), icon('real-time-video-analytics'), icon('human-review')];
+const evaluation = copy.edge.map((item, i) => ({ icon: evalIcons[i], title: item.title, text: item.desc }));
+
+const deployment = [
+  { factor: 'Processing location', edge: 'On a device near the camera.', cloud: 'On a remote server or managed service.', hybrid: 'Locally first, with selected data sent to the cloud.' },
+  { factor: 'Best fit', edge: 'A line that needs a fast response despite network interruptions.', cloud: 'Large photo batches or workloads with variable demand.', hybrid: 'Multiple sites with local decisions and shared reporting.' },
+  { factor: 'Planning needs', edge: 'Device capacity, heat, and updates at each location.', cloud: 'Upload time, data permissions, and ongoing compute costs.', hybrid: 'Synchronization, offline queues, and version control across sites.' },
+  { factor: 'Example', edge: 'Check a seal before a carton leaves the station.', cloud: 'Classify a new catalog of product photos overnight.', hybrid: 'Count units locally and send daily totals to a central dashboard.' },
+];
+
+const engagements = [
+  { icon: icon('computer-vision-consulting'), title: 'Consulting', text: 'Get a camera and data assessment, an estimate, and a recommendation on whether to proceed.' },
+  { icon: icon('custom-vision-models'), title: 'Proof of concept', text: 'Test one task on representative footage. See which cases the prototype handles and where people still need to step in.' },
+  { icon: icon('computer-vision-integration'), title: 'Full development', text: 'Work with a team through integration, rollout, operator training, and ongoing model monitoring.' },
+];
+
+const relatedDescriptions = [
+  'Combine images with business data.',
+  'Manage releases and monitor model quality.',
+  'Route verified results into workflows.',
+  'Use inspection history to forecast trends.',
+  'Scope a healthcare workflow with specialists.',
+  'Explore the full AI service portfolio.',
+];
+const related = copy.relatedServices.map((item, i) => ({ title: item.label, text: relatedDescriptions[i], href: item.href }));
+
+const field = 'w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-dusk placeholder-dusk/40 outline-none transition-all duration-300 focus:border-coral/60 focus:bg-white/[0.07] focus:shadow-[0_0_0_3px_rgba(26,130,255,0.15)]';
+
+const faqs = copy.faqs;
+---
+
+<div class="gai pax noise relative min-h-screen overflow-x-clip" id="cv-page">
+  <Header />
+  <main id="main">
+    <section class="cv-hero">
+      <div class="cv-hero__glow" aria-hidden="true"></div>
+      <div class="cv-wrap cv-hero__grid">
+        <div>
+          <nav class="cv-crumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            <a href="/services/ai-ml-development">Artificial Intelligence &amp; ML</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Computer Vision Development</span>
+          </nav>
+          <p class="cv-kicker">Custom vision engineering</p>
+          <h1 class="cv-hero__h1">{copy.h1Lead} <span>{copy.h1Gradient}</span> Services</h1>
+          <p class="cv-hero__lead">{copy.hero}</p>
+          <div class="cv-hero__ctas">
+            <a class="cv-btn" href="#inquiry">Discuss your vision project <span aria-hidden="true">→</span></a>
+            <a class="cv-btn cv-btn--ghost" href="#solutions">Explore solutions</a>
+          </div>
+          <ul class="cv-hero__checks">
+            {heroChecks.map((item) => <li><span aria-hidden="true">✓</span>{item}</li>)}
+          </ul>
+        </div>
+        <figure class="cv-hero__media">
+          <div class="cv-hero__frame">
+            <img src={img('computer-vision-inspection-dashboard')} width="1920" height="1080" fetchpriority="high" alt="Visual inspection dashboard on a simulated feed showing three machined flanges: two marked pass and one marked for review because of a surface mark, with counts of 3 inspected, 2 passed and 1 for review" />
+          </div>
+          <figcaption>Illustrative image and simulated results.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="business-value">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Business value</p>
+        <h2 class="cv-h2">Turn visual data into business intelligence</h2>
+        <div class="cv-grid cv-g4">
+          {businessValue.map((item) => (
+            <article class="cv-start">
+              <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="what-is-computer-vision-development">
+      <div class="mx-auto max-w-4xl px-1 sm:px-2">
+        <div class="gai-qa">
+          <span class="gai-qa__badge" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--tl" aria-hidden="true"></span>
+          <span class="gai-qa__corner gai-qa__corner--br" aria-hidden="true"></span>
+          <p class="gai-qa__label">The essentials</p>
+          <h2 class="gai-qa__title">What are <span>computer vision development services</span>?</h2>
+          <p class="gai-qa__lead">Computer vision development services turn images and video into software that can identify objects, read text, measure features, and flag unusual events.</p>
+          <p class="gai-qa__kicker">The work includes</p>
+          <ul class="cv-qa-chips">
+            {workItems.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="gai-qa__note">For a packing team, that might mean checking a printed code against an order and showing a mismatch to the operator before the box is sealed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="services">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Our capabilities</p>
+        <h2 class="cv-h2">{copy.offeringsTitleLead} <span>{copy.offeringsTitleGradient}</span></h2>
+        <p class="cv-lead">{copy.offeringsSub}</p>
+        <div class="cv-svc">
+          {services.map((item) => (
+            <article class="cv-svc__card">
+              <div class="cv-svc__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+        <div class="cv-actions"><p class="cv-actions__q">Unsure what your existing cameras can capture?</p><a class="cv-btn" href="#inquiry">Request a feasibility review <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="solutions">
+      <div class="cv-wrap relative">
+        <p class="cv-kicker">Use cases</p>
+        <h2 class="cv-h2">Computer vision solutions we build</h2>
+        <p class="cv-lead">Choose the task that takes the most time to check by eye. Then decide what a useful result should look like.</p>
+        <article class="cv-feature">
+          <figure class="cv-feature__media">
+            <img src={img('warehouse-parcel-label-inspection')} width="1920" height="1080" loading="lazy" alt="Industrial camera mounted above a conveyor belt carrying cardboard parcels with shipping labels" />
+          </figure>
+          <div class="cv-feature__body">
+            <p class="cv-kicker">Logistics example</p>
+            <h3>Is this parcel in the right lane?</h3>
+            <p>Read the shipping label, look up the assigned route, and show the operator a photo if the two disagree. If the code is unreadable, request a rescan.</p>
+            <a class="cv-btn" href="#simulated-inspection">See how it works <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="cv-grid cv-g3 cv-ucs">
+          {solutions.map((item, i) => (
+            <article class:list={['cv-dcard', i === solutions.length - 1 && 'cv-dcard--last']}>
+              <div class="cv-dcard__top">
+                <div class="cv-dcard__icon"><img src={item.icon} alt="" width="26" height="26" /></div>
+                <span class="cv-dcard__n" aria-hidden="true">{item.n}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="simulated-inspection">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Simulated inspection</p>
+        <h2 class="cv-h2">See computer vision in action</h2>
+        <p class="cv-lead">Three flanges pass under one camera. A mark on the middle flange triggers a closer look.</p>
+        <div class="cv-sim">
+          <figure class="cv-sim__panel">
+            <div class="cv-sim__head"><span>Original camera frame</span><span class="cv-sim__tag">Input</span></div>
+            <img src={img('machined-flanges-camera-input')} width="1920" height="1080" loading="lazy" alt="Original camera frame of three machined steel flanges on a blue mat; the middle flange has a visible scratch near its rim" />
+          </figure>
+          <figure class="cv-sim__panel">
+            <div class="cv-sim__head"><span>Inspection overlay</span><span class="cv-sim__tag">Output</span></div>
+            <img src={img('surface-defect-detection-overlay')} width="1920" height="1080" loading="lazy" alt="Inspection overlay on the same frame: the outer flanges are marked pass and the middle flange is marked review with the surface mark circled" />
+          </figure>
+        </div>
+        <div class="cv-sim__result">
+          <ul class="cv-sim__counts" aria-label="Simulated counts for this frame">
+            <li><strong>3</strong> inspected</li>
+            <li class="is-pass"><strong>2</strong> passed</li>
+            <li class="is-flag"><strong>1</strong> flagged</li>
+          </ul>
+          <p class="cv-sim__next"><strong>Next step</strong> An inspector checks the mark against the surface standard and records whether the part passes or needs rework.</p>
+        </div>
+        <p class="cv-note">Illustrative image and simulated results. The counts describe this frame only.</p>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="industries">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Industry applications</p>
+        <h2 class="cv-h2">Computer vision across industries</h2>
+        <div class="cv-ind">
+          {industries.map((item) => (
+            <article class="cv-ind__card">
+              <div class="cv-ind__icon"><img src={item.icon} alt="" width="22" height="22" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="architecture">
+      <div class="cv-wrap">
+        <p class="cv-kicker">System architecture</p>
+        <h2 class="cv-h2">How computer vision systems work</h2>
+        <p class="cv-lead">The software checks image quality before running the model. If a frame is too blurry to use, it can request a new image or send the item for review.</p>
+        <figure class="cv-arch__media">
+          <img src={img('computer-vision-system-architecture')} width="1920" height="1080" loading="lazy" alt="Computer vision system architecture: capture, check the frame, run the model and apply rules, leading either to an approved result sent to the business application or to a reviewer who confirms, corrects or rejects it" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light dw-gray" id="technology">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Technology stack</p>
+        <h2 class="cv-h2">Tools for computer vision software development</h2>
+        <p class="cv-lead">We select tools around your hardware, data policies, and support team. We review licensing and benchmark candidates on your workload before recommending a stack.</p>
+        <div class="gai-stack-rows" id="cv-stack">
+          {stackGroups.map((group) => (
+            <div class="gai-stack-row">
+              <span class="gai-stack-row__label">{group.title}</span>
+              <ul class="gai-stack-row__tools">
+                {group.tools.map((tool) => (
+                  <li class:list={[logo(tool) && 'has-logo']}>
+                    {logo(tool) && <img src={logo(tool)} alt="" width="16" height="16" />}
+                    {tool}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="process">
+      <div class="cv-wrap relative">
+        <p class="cv-kicker">Delivery process</p>
+        <h2 class="cv-proc-title">{copy.processTitle}</h2>
+        <ol class="cv-proc" aria-label="Computer vision development process steps">
+          {steps.map((step) => (
+            <li class="cv-proc__step">
+              <span class="cv-proc__num" aria-hidden="true">{step.n}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+              <p class="cv-proc__out"><span class="cv-proc__check" aria-hidden="true"></span><span>{step.out}</span></p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative cv-divider" id="validation">
+      <div class="cv-wrap relative">
+        <div class="cv-why">
+          <div class="cv-why__intro">
+            <p class="cv-kicker">Validation</p>
+            <h2 class="cv-h2">{copy.edgeTitle}</h2>
+            <p class="cv-lead">A missed defect and a false alarm have different costs. We test both on footage that represents your working conditions.</p>
+            <div class="cv-why__media">
+              <p class="cv-kicker">Why the threshold matters</p>
+              <p class="cv-why__text">Lowering an alert threshold may catch a faint scratch. It may also send harmless reflections to the review queue. We test both effects against your team’s capacity.</p>
+            </div>
+          </div>
+          <div class="cv-why__cards">
+            {evaluation.map((item) => (
+              <article class="cv-dcard">
+                <div class="cv-dcard__icon"><img src={item.icon} alt="" width="26" height="26" /></div>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="deployment">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Deployment options</p>
+        <h2 class="cv-h2">Edge, cloud, or hybrid computer vision?</h2>
+        <p class="cv-lead">Start with the time available to act and the data you can move. Then compare operating costs at the expected volume.</p>
+        <div class="cv-table-wrap">
+          <table class="cv-table">
+            <thead>
+              <tr><th scope="col">Decision factor</th><th scope="col">Edge</th><th scope="col">Cloud</th><th scope="col">Hybrid</th></tr>
+            </thead>
+            <tbody>
+              {deployment.map((row) => (
+                <tr>
+                  <th scope="row">{row.factor}</th>
+                  <td data-label="Edge">{row.edge}</td>
+                  <td data-label="Cloud">{row.cloud}</td>
+                  <td data-label="Hybrid">{row.hybrid}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="case-studies">
+      <div class="cv-wrap">
+        <div class="cv-practice">
+          <figure class="cv-practice__media">
+            <img src={img('quality-engineer-machine-vision-camera')} width="1920" height="1080" loading="lazy" alt="Quality engineer reviewing machined flanges under a machine vision camera on a production line" />
+            <figcaption>Illustrative pilot / Manufacturing quality control</figcaption>
+          </figure>
+          <div class="cv-practice__copy">
+            <p class="cv-kicker">Visual intelligence in practice</p>
+            <h2 class="cv-h2">Can a camera tell a scratch from glare?</h2>
+            <p class="cv-lead">In this example, a parts manufacturer wants to catch scratches on machined flanges. Under overhead lights, a clean rim can produce a streak that looks like damage.</p>
+            <h3>Proposed pilot</h3>
+            <p>Test two lighting angles at one station. Have inspectors label clean parts, cosmetic marks, and defects that require rework. Compare a rule-based check with a trained model on a separate production batch.</p>
+            <h3>Rollout decision</h3>
+            <p>Run the pilot alongside inspectors. Compare missed defects, false alerts per shift, review time, and response time at line speed. Expand only if the system meets the agreed limits across shifts.</p>
+            <a class="cv-btn" href="#inquiry">Plan a pilot <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <article class="cv-case">
+          <div class="cv-case__body">
+            <p class="cv-kicker">External case study · BMW Group</p>
+            <p>BMW describes how its Dingolfing team checked a vehicle’s model badge against the customer’s order using a live camera image. The order record gave the system a clear standard for each car.</p>
+          </div>
+          <a href="https://www.press.bmwgroup.com/global/article/detail/T0318411EN/seven-principles-for-ai%3A-bmw-group-sets-out-code-of-ethics-for-the-use-of-artificial-intelligence?language=en" target="_blank" rel="noopener noreferrer">Read BMW’s report <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light" id="engagements">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Why DigiWorks AI</p>
+        <h2 class="cv-h2">Choose where our team joins yours</h2>
+        <p class="cv-lead">Our computer vision consulting services start with the people doing the work. They help define acceptable errors, review difficult examples, and decide when a system is ready to use.</p>
+        <div class="cv-grid cv-g3">
+          {engagements.map((item) => (
+            <article class="gai-svc-card">
+              <div class="gai-svc-card__icon"><img src={item.icon} alt="" width="28" height="28" /></div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad dw-light dw-gray" id="related">
+      <div class="cv-wrap">
+        <p class="cv-kicker">Related services</p>
+        <h2 class="cv-h2">Extend your computer vision project</h2>
+        <div class="cv-grid cv-g3">
+          {related.map((item) => (
+            <a class="cv-rel" href={item.href}>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span>Explore service <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad aurora relative" id="faq">
+      <div class="relative mx-auto max-w-3xl">
+        <div class="text-center"><span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>FAQs</span><h2 class="mt-5 font-display text-2xl font-bold sm:text-3xl md:text-4xl"><span class="text-gradient">{copy.faqTitle}</span></h2><p class="mt-4 text-dusk/75">Planning a project? Bring a description of the task and one example of a difficult decision.</p><p class="mt-5"><a class="cv-btn cv-btn--ghost" href="#inquiry">Talk to our team</a></p></div>
+        <div class="mt-12 space-y-4">
+          {faqs.map((item, index) => (<details class="glass group relative overflow-hidden"><summary class="flex cursor-pointer items-center justify-between gap-4 px-6 py-5"><span class="flex items-baseline gap-4"><span class="font-display text-xs font-bold text-coral/70">{String(index + 1).padStart(2, '0')}</span><span class="font-display text-base font-bold text-dusk md:text-lg">{item.q}</span></span><span class="gai-plus flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-coral to-violet text-white">+</span></summary><p class="px-6 pb-6 pl-[4.2rem] text-sm leading-relaxed text-dusk/70 md:text-base">{item.a}</p></details>))}
+        </div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-28 sm:px-8">
+      <div class="pointer-events-none absolute inset-x-0 bottom-0 h-80" aria-hidden="true"><div class="grid-floor absolute inset-x-[-30%] bottom-[-60%] h-[180%] rotate-180"></div></div>
+      <div class="pointer-events-none absolute left-1/2 top-1/2 h-80 w-[800px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/20 blur-[140px]"></div>
+      <div class="relative mx-auto max-w-4xl text-center">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-cyan">Start a conversation</p>
+        <h2 class="mt-4 font-display text-3xl font-extrabold leading-snug text-dusk sm:text-4xl lg:text-5xl"><span class="text-gradient-hot">Build a system that<br />understands what it sees</span></h2>
+        <p class="mx-auto mt-6 max-w-xl text-dusk/75 md:text-lg">Tell us what your team checks by eye, what happens when something gets missed, and how quickly you need an answer. We’ll help you decide whether to start with a camera assessment, a focused pilot, or a production build.</p>
+        <div class="mt-10"><a class="btn-primary !px-9 !py-4 !text-base" href="#inquiry">Discuss your computer vision project <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="relative overflow-hidden px-5 py-16 sm:px-8" id="inquiry">
+      <div class="relative mx-auto max-w-7xl">
+        <div class="glass-strong hud relative overflow-hidden rounded-[2.5rem] p-8 md:p-14">
+          <div class="relative grid gap-12 lg:grid-cols-2">
+            <div>
+              <span class="chip"><span class="h-1.5 w-1.5 rounded-full bg-coral"></span>Let’s build</span>
+              <h2 class="mt-5 font-display text-3xl font-extrabold leading-[1.1] text-dusk sm:text-4xl">Discuss your <span class="text-gradient">computer vision project.</span></h2>
+              <p class="mt-4 max-w-md text-[15px] leading-relaxed text-dusk/70">Tell us what your team checks by eye, what happens when something gets missed, and how quickly you need an answer.</p>
+              <a href="tel:+17373945488" class="mt-8 flex items-center gap-3 text-sm text-dusk/80"><span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk/15 bg-dusk/[0.05] text-coral">☎</span>Contact DigiWorks AI: +1 737 394 5488</a>
+              <p class="mt-4 text-xs text-dusk/45">Please leave out confidential information and personal images.</p>
+            </div>
+            <form class="space-y-3 lg:border-l lg:border-white/10 lg:pl-12" action="/contact" method="get">
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="name" required placeholder="Your name" aria-label="Full name" autocomplete="name" /><input class={field} name="email" type="email" required placeholder="you@company.com" aria-label="Work email" autocomplete="email" /></div>
+              <div class="grid gap-3 sm:grid-cols-2"><input class={field} name="company" placeholder="Organization name" aria-label="Company" autocomplete="organization" /><input class={field} name="phone" type="tel" placeholder="Phone number (optional)" aria-label="Phone number (optional)" autocomplete="tel" /></div>
+              <textarea class={`${field} resize-none`} name="message" required rows="4" placeholder="What should the camera detect, read, or measure?" aria-label="Project requirements"></textarea>
+              <button class="btn-primary w-full !py-4 !text-base" type="submit">Start the conversation <span aria-hidden="true">→</span></button>
+              <p class="text-center text-[11px] text-dusk/45">By submitting, you agree to the <a class="underline underline-offset-2 hover:text-dusk/70" href="/privacy-policy">Privacy Policy</a>.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative mt-24 overflow-hidden">
+    <div class="h-px bg-gradient-to-r from-transparent via-coral/60 to-transparent" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
+      <div class="grid gap-12 lg:grid-cols-5">
+        <div class="lg:col-span-2">
+          <img src="/logo-white.png" alt="DigiWorks AI" class="h-10 w-auto" width="280" height="46" />
+          <p class="mt-5 max-w-sm text-sm leading-relaxed text-dusk/70">DigiWorks AI helps businesses design, develop, and deploy AI solutions that address real operational challenges. Through AI engineering, intelligent automation, and custom software development, we turn complex business requirements into practical technology solutions.</p>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Company</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/about"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>About Us</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/team"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Meet the Team</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/case-studies"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Case Studies</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/blog"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Blog</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/ai-readiness"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Readiness Score</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/contact"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Contact Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Services</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/artificial-intelligence"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Artificial Intelligence</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/machine-learning"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Machine Learning</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/automation-and-integration"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Automation &amp; Integration</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/data-and-cloud"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Data and Cloud</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/security-and-compliance"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Security &amp; Compliance</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/ai-training-and-support"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Training &amp; Support</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-4 font-display text-xs font-bold uppercase tracking-[0.22em] text-cyan">Solutions</h3>
+          <ul class="space-y-2.5">
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-automation"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI Automation</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/predictive-analytics"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Predictive Analytics</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/conversational-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Conversational AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/generative-ai"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Generative AI</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/solutions/ai-for-cybersecurity"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>AI in Cybersecurity</a></li>
+            <li><a class="group inline-flex items-center gap-2 text-sm text-dusk/70 hover:text-dusk" href="/services/computer-vision-development"><span class="h-px w-0 bg-gradient-to-r from-coral to-violet transition-all duration-300 group-hover:w-3"></span>Image Intelligence</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-14 border-t border-dusk/10 pt-10">
+        <div class="mb-6 flex items-center justify-between"><div><p class="text-[10px] font-semibold uppercase tracking-[0.2em] text-dusk/35">Presence</p><h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3></div><a class="text-xs font-semibold text-cyan/70 hover:text-cyan" href="/contact">View all →</a></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1531218150217-54595bc2b934?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><span class="absolute left-3 top-3 rounded-full bg-coral/80 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-widest text-white">HQ</span><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">Austin</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United States</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">716 Congress Ave #200, Austin, TX 78701, USA</p></div></div>
+          <div class="relative overflow-hidden rounded-2xl border border-white/[0.09]"><div class="h-36 w-full bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=70&auto=format&fit=crop')"></div><div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-black/30 to-black/70"></div><div class="p-4"><h4 class="font-display text-base font-bold text-dusk">London</h4><p class="mt-0.5 text-[11px] font-medium text-dusk/45">United Kingdom</p><p class="mt-2 text-[11px] leading-relaxed text-dusk/55">London, United Kingdom</p></div></div>
+        </div>
+      </div>
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-dusk/10 pt-7 sm:flex-row"><p class="text-xs text-dusk/55">© DigiWorks AI 2026. All rights reserved. · Since 2019</p><div class="flex gap-5 text-xs"><a class="text-dusk/55 hover:text-cyan" href="/terms-of-use">Terms of Use</a><a class="text-dusk/55 hover:text-cyan" href="/privacy-policy">Privacy Policy</a></div></div>
+    </div>
+  </footer>
+</div>
+
+<style is:inline>
+  #cv-page { background: #0a121e; color: #fff; }
+  #cv-page img { max-width: 100%; }
+  #cv-page .cv-wrap { width: 100%; max-width: 80rem; margin: 0 auto; }
+  #cv-page .dw-light { background: #fff; color: #122033; }
+  #cv-page .dw-light.dw-gray { background: #f4f7fb; }
+  #cv-page .cv-kicker { margin: 0; color: #1d4ed8; font-family: Sora, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+  #cv-page .aurora .cv-kicker, #cv-page .cv-hero .cv-kicker, #cv-page .cv-cta .cv-kicker, #cv-page .cv-kicker--dark { color: #69b4ff; }
+  #cv-page .cv-h2 { margin: 0.9rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.6rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  #cv-page .aurora .cv-h2 { color: #fff; }
+  #cv-page .cv-lead { margin: 1rem 0 0; max-width: 48rem; color: #526277; font-size: 0.97rem; line-height: 1.65; }
+  #cv-page .aurora .cv-lead { color: rgba(255, 255, 255, 0.72); }
+  #cv-page .cv-center { text-align: center; }
+  #cv-page .cv-center .cv-lead { margin-left: auto; margin-right: auto; }
+  #cv-page .cv-note { margin: 1.25rem 0 0; color: #7a8799; font-size: 0.82rem; line-height: 1.5; }
+  #cv-page .cv-note a { color: #1d4ed8; font-weight: 700; }
+  #cv-page .cv-actions { margin-top: 2rem; }
+  #cv-page .cv-divider { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+  #cv-page .cv-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 3rem; padding: 0.8rem 1.4rem; border: 1px solid #1a82ff; border-radius: 0.6rem; background: #1a82ff; color: #fff; font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: 0 10px 24px rgba(26, 130, 255, 0.25); transition: background 0.2s ease, border-color 0.2s ease; }
+  #cv-page .cv-btn:hover { background: #3b8fff; border-color: #3b8fff; }
+  #cv-page .cv-btn--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.28); box-shadow: none; }
+  #cv-page .cv-btn--ghost:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.5); }
+
+  #cv-page .cv-hero { position: relative; overflow: hidden; padding: 8.5rem 1.25rem 4.5rem; background: radial-gradient(ellipse 80% 70% at 75% 20%, rgba(26, 130, 255, 0.16), transparent 60%), linear-gradient(180deg, #0b1626 0%, #0a121e 100%); }
+  #cv-page .cv-hero__glow { position: absolute; left: -6rem; top: 6rem; width: 20rem; height: 20rem; border-radius: 999px; background: rgba(26, 130, 255, 0.14); filter: blur(120px); pointer-events: none; }
+  #cv-page .cv-hero__grid { position: relative; display: grid; gap: 2.5rem; align-items: center; }
+  #cv-page .cv-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; color: rgba(255, 255, 255, 0.6); font-size: 0.75rem; }
+  #cv-page .cv-crumbs a { color: inherit; text-decoration: none; }
+  #cv-page .cv-crumbs a:hover { color: #69b4ff; }
+  #cv-page .cv-hero__h1 { margin: 1rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(2.3rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; }
+  #cv-page .cv-hero__h1 span { color: #4f9dff; }
+  #cv-page .cv-hero__lead { margin: 1.4rem 0 0; max-width: 36rem; color: rgba(255, 255, 255, 0.74); font-size: 1.02rem; line-height: 1.65; }
+  #cv-page .cv-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+  #cv-page .cv-hero__checks { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; color: rgba(255, 255, 255, 0.75); font-size: 0.85rem; }
+  #cv-page .cv-hero__checks li { display: inline-flex; align-items: center; gap: 0.45rem; }
+  #cv-page .cv-hero__checks span { color: #5eead4; }
+  #cv-page .cv-hero__media { margin: 0; }
+  #cv-page .cv-hero__frame { overflow: hidden; border: 1px solid rgba(105, 180, 255, 0.28); border-radius: 1rem; background: #0b1626; box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45); }
+  #cv-page .cv-hero__frame img { display: block; width: 100%; height: auto; }
+  #cv-page .cv-hero__media figcaption { margin-top: 0.85rem; color: rgba(255, 255, 255, 0.5); font-size: 0.78rem; }
+
+  #cv-page .cv-grid { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin-top: 2.25rem; }
+
+  #cv-page .cv-start { display: flex; flex-direction: column; padding: 1.35rem 1.35rem 1.4rem; border: 1px solid #e3ebf4; border-top: 3px solid #1a82ff; border-radius: 0.9rem; background: #fff; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05); }
+  #cv-page .cv-start__top { display: flex; align-items: flex-start; justify-content: space-between; }
+  #cv-page .cv-start__n { color: #d6e5ff; font-family: Unbounded, Sora, sans-serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+  #cv-page .cv-start h3 { margin: 1rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.1rem; font-weight: 700; }
+  #cv-page .cv-start p { flex: 1 1 auto; margin: 0.6rem 0 0; color: #526277; font-size: 0.92rem; line-height: 1.55; }
+  #cv-page .cv-start a { margin-top: 1.1rem; color: #1d4ed8; font-size: 0.88rem; font-weight: 700; text-decoration: none; }
+
+  .gai .gai-qa { position: relative; margin: 0 auto; padding: 1.75rem 1.4rem 1.85rem; border-radius: 1.35rem; border: 1px solid rgba(105, 180, 255, 0.18); background: linear-gradient(165deg, #0d1726 0%, #0a121d 55%, #09111c 100%); box-shadow: 0 24px 60px rgba(8, 16, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.04); overflow: hidden; }
+  .gai .gai-qa__badge { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 50% at 15% 0%, rgba(26, 130, 255, 0.12), transparent 55%); }
+  .gai .gai-qa__corner { position: absolute; width: 1.35rem; height: 1.35rem; pointer-events: none; z-index: 1; }
+  .gai .gai-qa__corner--tl { top: 0.85rem; left: 0.85rem; border-top: 2px solid #1a82ff; border-left: 2px solid #1a82ff; }
+  .gai .gai-qa__corner--br { right: 0.85rem; bottom: 0.85rem; border-right: 2px solid #1a82ff; border-bottom: 2px solid #1a82ff; }
+  .gai .gai-qa__label { position: relative; z-index: 1; display: inline-flex; align-items: center; margin: 0; padding: 0.38rem 0.72rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.88); font-family: Sora, sans-serif; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  .gai .gai-qa__title { position: relative; z-index: 1; margin: 1.15rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.45rem, 3.2vw, 2rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.02em; }
+  .gai .gai-qa__title span { color: #1a82ff; }
+  .gai .gai-qa__lead { position: relative; z-index: 1; margin: 1rem 0 0; max-width: 42rem; color: rgba(226, 234, 244, 0.72); font-size: 0.98rem; line-height: 1.65; }
+  .gai .gai-qa__kicker { position: relative; z-index: 1; margin: 1.55rem 0 0; color: #1a82ff; font-family: Sora, sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+  .gai .gai-qa__list { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.95rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  .gai .gai-qa__list li { display: flex; align-items: flex-start; gap: 0.8rem; }
+  .gai .gai-qa__n { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; margin-top: 0.1rem; border-radius: 999px; background: #1a82ff; color: #fff; font-size: 0.75rem; font-weight: 800; line-height: 1; }
+  .gai .gai-qa__list p { margin: 0; color: rgba(226, 234, 244, 0.78); font-size: 0.95rem; line-height: 1.55; }
+  .gai .gai-qa__list strong { color: #fff; font-weight: 700; }
+  .gai .gai-qa__note { position: relative; z-index: 1; margin: 1.35rem 0 0; padding-top: 1.15rem; border-top: 1px solid rgba(255, 255, 255, 0.08); color: rgba(226, 234, 244, 0.62); font-size: 0.9rem; line-height: 1.6; }
+  .gai .gai-qa__note a { color: #69b4ff; font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+  .gai .gai-qa__note a:hover { color: #9dceff; }
+  @media (min-width: 640px) {
+    .gai .gai-qa { padding: 2.15rem 2.25rem 2.2rem; }
+    .gai .gai-qa__corner--tl { top: 1.05rem; left: 1.05rem; }
+    .gai .gai-qa__corner--br { right: 1.05rem; bottom: 1.05rem; }
+  }
+
+  #cv-page .cv-band { margin-top: 2rem; background: linear-gradient(135deg, #0f2342 0%, #0b1626 70%); }
+  #cv-page .cv-band h3 { margin: 0.6rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.2rem, 2.2vw, 1.5rem); font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-band .gai-cta-band__copy > p:not(.cv-kicker) { margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.72); font-size: 0.95rem; line-height: 1.6; }
+  #cv-page .cv-band__qs { display: grid; grid-template-columns: 1fr; gap: 0.65rem 1.5rem; margin: 1.1rem 0 0; padding: 0.9rem 1rem; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0.7rem; list-style: none; }
+  #cv-page .cv-band__qs li { display: flex; gap: 0.6rem; color: rgba(255, 255, 255, 0.82); font-size: 0.86rem; line-height: 1.4; }
+  #cv-page .cv-band__qs span { color: #69b4ff; font-weight: 700; }
+
+  #cv-page .gai-cta-band { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 1.75rem 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1.1rem; }
+  #cv-page .gai-cta-band__copy { flex: 1 1 auto; min-width: 0; max-width: 46rem; }
+  #cv-page .gai-cta-band__btn { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.4rem; min-height: 3rem; padding: 0.85rem 1.35rem; border-radius: 0.6rem; background: #1a82ff; color: #fff; font-size: 0.95rem; font-weight: 700; white-space: nowrap; text-decoration: none; box-shadow: 0 10px 24px rgba(22, 120, 237, 0.28); }
+  #cv-page .gai-cta-band__btn:hover { background: #3b8fff; }
+
+  #cv-page #development .cv-eboxes { grid-auto-rows: 1fr; }
+  #cv-page .cv-ebox { display: flex; flex-direction: column; height: 100%; padding: 1.25rem 1.3rem; border: 1px solid #e3ebf4; border-radius: 0.75rem; background: #fff; scroll-margin-top: 7rem; }
+  #cv-page .cv-ebox h3 { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; min-height: 2.6em; }
+  #cv-page .cv-ebox > p { flex: 1 1 auto; margin: 0.55rem 0 0; color: #526277; font-size: 0.9rem; line-height: 1.55; }
+  #cv-page .cv-ebox__out { margin-top: auto !important; padding-top: 0.85rem; color: #1d4ed8; font-size: 0.84rem; font-weight: 700; line-height: 1.4; }
+
+  #cv-page .gai-svc-card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.3rem 1.3rem 1.45rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05); scroll-margin-top: 7rem; }
+  #cv-page .gai-svc-card::before { content: ""; position: absolute; top: 1.15rem; bottom: 1.15rem; left: 0; width: 3px; border-radius: 0 999px 999px 0; background: #1a82ff; }
+  #cv-page .gai-svc-card__icon { display: flex; width: 2.75rem; height: 2.75rem; align-items: center; justify-content: center; border-radius: 0.7rem; background: #eef4ff; }
+  #cv-page .gai-svc-card__icon img { width: 1.55rem; height: 1.55rem; object-fit: contain; }
+  #cv-page .gai-svc-card h3 { margin: 1rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #cv-page .gai-svc-card > p { flex: 1 1 auto; margin: 0.65rem 0 0; color: #526277; font-size: 0.9rem; line-height: 1.55; }
+  #cv-page .gai-svc-card__out { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid #e6edf5; color: #1d4ed8; font-size: 0.84rem; font-weight: 700; line-height: 1.4; }
+
+  #cv-page #services { background: #fff; }
+  #cv-page #services .cv-h2 span { color: #1a82ff; }
+  #cv-page .cv-svc { display: grid; grid-template-columns: 1fr; gap: 1.15rem; margin-top: 2.25rem; }
+  #cv-page .cv-svc__card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.45rem 1.4rem 1.35rem; border: 1px solid #e3ebf4; border-radius: 0.95rem; background: #fff; box-shadow: 10px 14px 0 rgba(22, 60, 98, 0.08), 0 12px 28px rgba(16, 32, 51, 0.04); scroll-margin-top: 7rem; }
+  #cv-page .cv-svc__icon { display: flex; width: 2.15rem; height: 2.15rem; align-items: center; justify-content: center; border-radius: 0.55rem; background: #e6f0ff; }
+  #cv-page .cv-svc__icon img { width: 1.35rem; height: 1.35rem; object-fit: contain; }
+  #cv-page .cv-svc__card h3 { margin: 0.95rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-svc__card > p { flex: 1 1 auto; margin: 0.7rem 0 0; color: #526277; font-size: 0.94rem; line-height: 1.6; }
+  #cv-page .cv-svc__out { margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid #e2eaf3; color: #1a82ff; font-size: 0.9rem; font-weight: 700; line-height: 1.4; }
+  @media (min-width: 768px) {
+    #cv-page .cv-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1.35rem; }
+  }
+
+  #cv-page .cv-dcard { display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.35rem 1.3rem; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 0.9rem; background: rgba(19, 35, 59, 0.85); }
+  #cv-page .cv-dcard__icon { display: flex; width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; border-radius: 0.65rem; background: rgba(26, 130, 255, 0.16); }
+  #cv-page .cv-dcard__icon img { width: 1.45rem; height: 1.45rem; filter: brightness(1.45) saturate(0.9); }
+  #cv-page .cv-dcard h3 { margin: 1rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-dcard p { flex: 1 1 auto; margin: 0.6rem 0 0; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; line-height: 1.55; }
+  #cv-page .cv-dcard__foot { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.82rem; font-weight: 700; }
+  #cv-page .cv-dcard__foot span { color: #9cc8ff; }
+  #cv-page .cv-dcard__foot a { color: #69b4ff; text-decoration: none; }
+  #cv-page .cv-dcard__foot a:hover { color: #9dceff; }
+
+  #cv-page .cv-arch__media { margin: 2.25rem 0 0; overflow: hidden; border: 1px solid #e3ebf4; border-radius: 1rem; background: #f1f5fb; box-shadow: 0 16px 40px rgba(16, 32, 51, 0.08); }
+  #cv-page .cv-arch__media img { display: block; width: 100%; height: auto; }
+
+  #cv-page .cv-ind { display: grid; grid-template-columns: 1fr; gap: 1.75rem 1.5rem; margin-top: 2.35rem; align-items: stretch; }
+  #cv-page .cv-ind__card { display: flex; flex-direction: column; height: 100%; padding: 1.15rem 0 0; border: 0; border-top: 1px solid #d2e0ef; border-radius: 0; background: transparent; box-shadow: none; }
+  #cv-page .cv-ind__icon { display: flex; width: 1.35rem; height: 1.35rem; align-items: center; justify-content: center; margin: 0.85rem 0 0; border-radius: 0; background: transparent; }
+  #cv-page .cv-ind__icon img { width: 1.35rem; height: 1.35rem; object-fit: contain; }
+  #cv-page .cv-ind__card h3 { margin: 0.7rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-ind__card p { margin: 0.55rem 0 0; color: #526277; font-size: 0.92rem; line-height: 1.55; }
+  @media (min-width: 640px) {
+    #cv-page .cv-ind { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.9rem 1.75rem; }
+  }
+  @media (min-width: 960px) {
+    #cv-page .cv-ind { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 2.1rem; }
+  }
+
+  #cv-stack.gai-stack-rows { display: flex; flex-direction: column; gap: 0.7rem; margin-top: 2.25rem; }
+  #cv-stack .gai-stack-row { display: flex; flex-direction: column; align-items: flex-start; gap: 0.8rem; padding: 0.75rem 0.85rem; border: 1px solid #e3ebf4; border-radius: 0.75rem; background: #fff; }
+  #cv-stack .gai-stack-row__label { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0.4rem 0.85rem; border-radius: 0.45rem; background: #e8f1ff; color: #1d4ed8; font-family: Sora, sans-serif; font-size: 0.8rem; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+  #cv-stack .gai-stack-row__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+  #cv-stack .gai-stack-row__tools li { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.6rem; border: 1px solid #e3ebf4; border-radius: 0.4rem; background: #fff; color: #102033; font-size: 0.82rem; font-weight: 600; line-height: 1.2; }
+  #cv-stack .gai-stack-row__tools li img { width: 1rem; height: 1rem; object-fit: contain; }
+  @media (min-width: 768px) {
+    #cv-stack .gai-stack-row { flex-direction: row; align-items: center; gap: 1rem; padding: 0.55rem 0.6rem; }
+    #cv-stack .gai-stack-row__label { flex: 0 0 11.5rem; }
+  }
+
+  #cv-page #process .cv-kicker { color: #69b4ff; }
+  #cv-page #process .cv-proc-title { margin: 0.9rem 0 0; max-width: 36rem; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.6rem, 2.8vw, 2.35rem); font-weight: 700; line-height: 1.2; }
+  #cv-page #process .cv-proc { display: grid; grid-template-columns: 1fr; gap: 1.75rem; margin: 2.35rem 0 0; padding: 0; list-style: none; }
+  #cv-page #process .cv-proc__step { display: flex; flex-direction: column; min-width: 0; height: 100%; padding-top: 1rem; border-top: 1px solid rgba(83, 107, 140, 0.85); }
+  #cv-page #process .cv-proc__num { color: #69b4ff; font-family: Unbounded, Sora, sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1; }
+  #cv-page #process .cv-proc__step h3 { margin: 0.85rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
+  #cv-page #process .cv-proc__step > p:not(.cv-proc__out) { margin: 0.55rem 0 0; color: rgba(226, 234, 244, 0.72); font-size: 0.92rem; line-height: 1.55; }
+  #cv-page #process .cv-proc__out { display: inline-flex; align-items: center; gap: 0.45rem; margin: auto 0 0; padding-top: 1rem; color: #83e7d5; font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
+  #cv-page #process .cv-proc__check { display: inline-block; width: 0.7rem; height: 0.45rem; flex: none; margin-bottom: 0.15rem; border-left: 2px solid #83e7d5; border-bottom: 2px solid #83e7d5; transform: rotate(-45deg); }
+  @media (min-width: 640px) {
+    #cv-page #process .cv-proc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.75rem; }
+  }
+  @media (min-width: 960px) {
+    #cv-page #process .cv-proc { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.35rem 2.1rem; margin-top: 2.75rem; }
+  }
+
+  #cv-page .cv-why { display: grid; gap: 2rem; align-items: start; }
+  #cv-page .cv-why__intro .cv-h2 { max-width: 18rem; }
+  #cv-page .cv-why__intro .cv-lead { max-width: 24rem; }
+  #cv-page .cv-why__media { margin: 1.75rem 0 0; padding: 1.4rem 1.5rem 1.5rem; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; background: rgba(19, 35, 59, 0.6); }
+  #cv-page .cv-why__media .cv-why__text { margin-top: 0.8rem; }
+  #cv-page .cv-why__media .cv-kicker { color: #69b4ff; }
+  #cv-page .cv-why__cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+
+  #cv-page .cv-cmp { padding: 1.4rem 1.4rem 1.5rem; border: 1px solid #e3ebf4; border-top: 3px solid #9aa8b8; border-radius: 0.9rem; background: #fff; }
+  #cv-page .cv-cmp--primary { border-top-color: #1a82ff; }
+  #cv-page .cv-cmp h3 { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.1rem; font-weight: 700; }
+  #cv-page .cv-cmp p { margin: 0.7rem 0 0; color: #526277; font-size: 0.93rem; line-height: 1.6; }
+  #cv-page .cv-cmp strong { color: #102033; }
+
+
+  #cv-page .cv-rel { display: flex; flex-direction: column; padding: 1.3rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+  #cv-page .cv-rel:hover { border-color: rgba(26, 130, 255, 0.5); box-shadow: 0 12px 32px rgba(16, 32, 51, 0.08); }
+  #cv-page .cv-rel h3 { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-rel p { flex: 1 1 auto; margin: 0.55rem 0 0; color: #526277; font-size: 0.9rem; line-height: 1.55; }
+  #cv-page .cv-rel > span { margin-top: 0.9rem; color: #1d4ed8; font-size: 0.86rem; font-weight: 700; }
+
+  .gai details[open] .gai-plus { transform: rotate(45deg); }
+  .gai .gai-plus { transition: transform 0.3s; }
+
+  @media (min-width: 640px) {
+    #cv-page .cv-hero { padding-left: 2rem; padding-right: 2rem; }
+    #cv-page .cv-band__qs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 768px) {
+    #cv-page .cv-g2, #cv-page .cv-g3, #cv-page .cv-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #cv-page .cv-hero { padding-top: 10rem; padding-bottom: 5.5rem; }
+    #cv-page .gai-cta-band { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.9rem 2rem; }
+  }
+  @media (min-width: 1024px) {
+    #cv-page .cv-g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #cv-page .cv-g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    #cv-page .cv-hero__grid { grid-template-columns: 1.05fr 1fr; gap: 3rem; }
+    #cv-page .cv-why { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 2.5rem; }
+  }
+
+  #cv-page .cv-hero__tag { margin: 1.1rem 0 0; color: #9dceff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.05rem, 2vw, 1.3rem); font-weight: 600; line-height: 1.35; }
+  #cv-page .cv-hero__tag + .cv-hero__lead { margin-top: 0.9rem; }
+
+  #cv-page .cv-note--dark { color: rgba(255, 255, 255, 0.6); }
+  #cv-page .cv-note a { color: #1d4ed8; font-weight: 700; }
+
+  #cv-page .cv-start p { flex: 0 1 auto; }
+  #cv-page .cv-start h3 { margin-top: 1rem; }
+  #cv-page .cv-start { border-top-width: 3px; }
+
+  #cv-page .cv-dcard--wide { grid-column: 1 / -1; }
+  @media (max-width: 767px) { #cv-page .cv-g3 .cv-dcard--wide { grid-column: auto; } }
+
+  #cv-page .cv-action { display: grid; gap: 1.5rem; align-items: start; margin-top: 2rem; }
+  #cv-page .cv-action__media { margin: 0; overflow: hidden; border: 1px solid #e3ebf4; border-radius: 1rem; background: #f4f7fb; box-shadow: 0 16px 40px rgba(16, 32, 51, 0.08); }
+  #cv-page .cv-action__media img { display: block; width: 100%; height: auto; }
+  #cv-page .cv-action__media figcaption { padding: 0.75rem 1.1rem 0.95rem; color: #7a8799; font-size: 0.8rem; }
+  #cv-page .cv-example { padding: 1.25rem 1.35rem 1.4rem; border: 1px solid #e3ebf4; border-left: 3px solid #1a82ff; border-radius: 0.8rem; background: #f7faff; }
+  #cv-page .cv-example h3 { margin: 0.55rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+  #cv-page .cv-example h4 { margin: 1.1rem 0 0; color: #102033; font-family: Sora, sans-serif; font-size: 0.9rem; font-weight: 700; }
+  #cv-page .cv-example p:not(.cv-kicker) { margin: 0.55rem 0 0; color: #526277; font-size: 0.92rem; line-height: 1.6; }
+  #cv-page .cv-example__note { margin-top: 1rem !important; color: #7a8799 !important; font-size: 0.8rem !important; }
+
+  #cv-page .cv-why__text { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: 0.95rem; line-height: 1.65; }
+
+  #cv-page .cv-cmp { padding: 1.4rem 1.4rem 1.5rem; }
+  #cv-page .cv-cmp .cv-cmp__q { margin-top: 0.5rem; color: #1d4ed8; font-weight: 700; font-size: 1rem; }
+
+  #cv-page .cv-case { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: 2rem; padding: 1.25rem 1.4rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #f4f8fd; }
+  #cv-page .cv-case__body { padding: 0; }
+  #cv-page .cv-case__body .cv-kicker { margin: 0; }
+  #cv-page .cv-case__body p:not(.cv-kicker) { margin: 0.55rem 0 0; color: #526277; font-size: 0.94rem; line-height: 1.6; }
+  #cv-page .cv-case > a { color: #1d4ed8; font-size: 0.9rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  #cv-page .cv-case > a:hover { text-decoration: underline; }
+  @media (min-width: 768px) {
+    #cv-page .cv-case { flex-direction: row; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.35rem 1.75rem; }
+    #cv-page .cv-case__body { flex: 1 1 auto; }
+  }
+
+  #cv-page .cv-cta-checks { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; }
+  #cv-page .cv-cta-checks span { margin-right: 0.4rem; color: #5eead4; }
+
+  @media (min-width: 1024px) {
+    #cv-page .cv-action { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  }
+
+  /* Computer vision additions */
+  #cv-page .cv-qa-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.9rem 0 0; padding: 0; list-style: none; }
+  #cv-page .cv-qa-chips li { padding: 0.4rem 0.8rem; border: 1px solid rgba(105, 180, 255, 0.3); border-radius: 999px; background: rgba(26, 130, 255, 0.1); color: #cfe4ff; font-size: 0.85rem; font-weight: 600; line-height: 1.2; }
+
+  #cv-page .cv-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; margin-top: 2rem; }
+  #cv-page .cv-actions__q { margin: 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  @media (min-width: 640px) {
+    #cv-page .cv-actions { flex-direction: row; align-items: center; gap: 1.5rem; }
+  }
+
+  #cv-page .cv-feature { display: grid; gap: 0; margin-top: 2.25rem; overflow: hidden; border: 1px solid rgba(105, 180, 255, 0.22); border-radius: 1rem; background: linear-gradient(135deg, #10244a 0%, #0f1d34 70%); }
+  #cv-page .cv-feature__media { margin: 0; }
+  #cv-page .cv-feature__media img { display: block; width: 100%; height: 100%; min-height: 14rem; object-fit: cover; }
+  #cv-page .cv-feature__body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 1.6rem 1.5rem 1.8rem; }
+  #cv-page .cv-feature__body h3 { margin: 0.6rem 0 0; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: clamp(1.2rem, 2.2vw, 1.6rem); font-weight: 700; line-height: 1.3; }
+  #cv-page .cv-feature__body p:not(.cv-kicker) { margin: 0.8rem 0 1.4rem; color: rgba(255, 255, 255, 0.76); font-size: 0.96rem; line-height: 1.65; }
+  @media (min-width: 900px) {
+    #cv-page .cv-feature { grid-template-columns: 1fr 1fr; }
+  }
+
+  #cv-page .cv-ucs { margin-top: 1.25rem; }
+  #cv-page .cv-dcard__top { display: flex; align-items: flex-start; justify-content: space-between; }
+  #cv-page .cv-dcard__n { color: rgba(105, 180, 255, 0.5); font-family: Unbounded, Sora, sans-serif; font-size: 1.1rem; font-weight: 700; line-height: 1; }
+  @media (min-width: 1024px) {
+    #cv-page .cv-ucs .cv-dcard--last { grid-column: span 2; }
+  }
+
+  #cv-page .cv-sim { display: grid; gap: 1.25rem; margin-top: 2.25rem; }
+  #cv-page .cv-sim__panel { margin: 0; overflow: hidden; border: 1px solid rgba(105, 180, 255, 0.25); border-radius: 1rem; background: #0b1626; box-shadow: 0 16px 40px rgba(16, 32, 51, 0.14); }
+  #cv-page .cv-sim__head { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1.1rem; color: #fff; font-size: 0.9rem; font-weight: 600; }
+  #cv-page .cv-sim__tag { color: #69b4ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+  #cv-page .cv-sim__panel img { display: block; width: 100%; height: auto; }
+  #cv-page .cv-sim__result { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 1.5rem; padding: 1.2rem 1.35rem; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #f7faff; }
+  #cv-page .cv-sim__counts { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin: 0; padding: 0; list-style: none; color: #526277; font-size: 0.95rem; }
+  #cv-page .cv-sim__counts strong { margin-right: 0.3rem; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.7rem; font-weight: 700; }
+  #cv-page .cv-sim__counts .is-pass strong { color: #0f9f7e; }
+  #cv-page .cv-sim__counts .is-flag strong { color: #d98a00; }
+  #cv-page .cv-sim__next { margin: 0; color: #526277; font-size: 0.95rem; line-height: 1.6; }
+  #cv-page .cv-sim__next strong { display: block; margin-bottom: 0.2rem; color: #102033; }
+  @media (min-width: 768px) {
+    #cv-page .cv-sim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #cv-page .cv-sim__result { flex-direction: row; align-items: center; gap: 2.5rem; }
+    #cv-page .cv-sim__counts { flex: 0 0 auto; }
+    #cv-page .cv-sim__next { flex: 1 1 auto; padding-left: 2.5rem; border-left: 1px solid #d8e3f0; }
+  }
+
+  #cv-page .cv-table-wrap { margin-top: 2.25rem; }
+  #cv-page .cv-table { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #e3ebf4; border-radius: 0.9rem; background: #fff; box-shadow: 0 12px 32px rgba(16, 32, 51, 0.05); }
+  #cv-page .cv-table thead th { padding: 0.95rem 1.1rem; background: #0f2342; color: #fff; font-family: Unbounded, Sora, sans-serif; font-size: 0.85rem; font-weight: 700; text-align: left; }
+  #cv-page .cv-table tbody th, #cv-page .cv-table tbody td { padding: 1rem 1.1rem; border-top: 1px solid #e6edf5; color: #526277; font-size: 0.92rem; line-height: 1.55; text-align: left; vertical-align: top; }
+  #cv-page .cv-table tbody th { width: 14rem; background: #f4f7fb; color: #102033; font-family: Sora, sans-serif; font-weight: 700; }
+  #cv-page .cv-table tbody tr:first-child th, #cv-page .cv-table tbody tr:first-child td { border-top: 0; }
+  @media (max-width: 767px) {
+    #cv-page .cv-table, #cv-page .cv-table tbody, #cv-page .cv-table tr, #cv-page .cv-table th, #cv-page .cv-table td { display: block; width: 100%; }
+    #cv-page .cv-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #cv-page .cv-table tbody tr { border-top: 1px solid #e6edf5; }
+    #cv-page .cv-table tbody tr:first-child { border-top: 0; }
+    #cv-page .cv-table tbody th { width: 100%; border-top: 0; }
+    #cv-page .cv-table tbody td { border-top: 0; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+    #cv-page .cv-table tbody td::before { content: attr(data-label); display: block; margin-bottom: 0.2rem; color: #1d4ed8; font-family: Sora, sans-serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+  }
+
+  #cv-page .cv-practice { display: grid; gap: 2rem; align-items: start; }
+  #cv-page .cv-practice__media { position: relative; margin: 0; overflow: hidden; border-radius: 1rem; background: #0b1626; box-shadow: 0 16px 40px rgba(16, 32, 51, 0.1); }
+  #cv-page .cv-practice__media img { display: block; width: 100%; height: auto; }
+  #cv-page .cv-practice__media figcaption { position: absolute; left: 1rem; bottom: 1rem; margin: 0; color: rgba(255, 255, 255, 0.88); font-size: 0.78rem; font-weight: 500; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+  #cv-page .cv-practice__copy .cv-h2 { max-width: 18rem; }
+  #cv-page .cv-practice__copy .cv-lead { max-width: none; }
+  #cv-page .cv-practice__copy h3 { margin: 1.35rem 0 0; color: #102033; font-family: Unbounded, Sora, sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.35; }
+  #cv-page .cv-practice__copy > p:not(.cv-kicker):not(.cv-lead) { margin: 0.55rem 0 0; color: #526277; font-size: 0.94rem; line-height: 1.65; }
+  #cv-page .cv-practice__copy .cv-btn { margin-top: 1.5rem; }
+  @media (min-width: 960px) {
+    #cv-page .cv-practice { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 2.75rem; align-items: center; }
+  }
+</style>

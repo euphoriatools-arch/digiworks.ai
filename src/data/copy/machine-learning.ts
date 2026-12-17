@@ -90,7 +90,7 @@ export const machineLearningCopy: ServicePageCopy = {
     { href: '/services/ai-ml-development', label: 'AI & ML Development Services' },
   ],
   relatedSolutions: [
-    { href: '/solutions/computer-vision-image-recognition', label: 'Computer Vision Development' },
+    { href: '/services/computer-vision-development', label: 'Computer Vision Development' },
     { href: '/services/predictive-analytics', label: 'Predictive Analytics Services' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
   ],

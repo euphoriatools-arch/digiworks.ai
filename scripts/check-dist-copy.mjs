@@ -29,7 +29,7 @@ import { mobileAppDevelopmentCopy } from '../src/data/copy/mobile-app-developmen
 import { aiAutomationCopy } from '../src/data/copy/ai-automation.ts';
 import { predictiveAnalyticsCopy } from '../src/data/copy/predictive-analytics.ts';
 import { conversationalAiCopy } from '../src/data/copy/conversational-ai.ts';
-import { computerVisionCopy } from '../src/data/copy/computer-vision-image-recognition.ts';
+import { computerVisionDevelopmentCopy } from '../src/data/copy/computer-vision-development.ts';
 import { generativeAiCopy } from '../src/data/copy/generative-ai.ts';
 import { aiForCybersecurityCopy } from '../src/data/copy/ai-for-cybersecurity.ts';
 import { aiForHealthcareCopy } from '../src/data/copy/ai-for-healthcare.ts';
@@ -174,7 +174,7 @@ const serviceCopies = [
   ['solutions/ai-automation.html', aiAutomationCopy, 'ai-automation'],
   ['services/predictive-analytics.html', predictiveAnalyticsCopy, 'predictive-analytics'],
   ['solutions/conversational-ai.html', conversationalAiCopy, 'conversational-ai'],
-  ['solutions/computer-vision-image-recognition.html', computerVisionCopy, 'computer-vision'],
+  ['services/computer-vision-development.html', computerVisionDevelopmentCopy, 'computer-vision-development'],
   ['solutions/generative-ai.html', generativeAiCopy, 'generative-ai-solutions'],
   ['solutions/ai-for-cybersecurity.html', aiForCybersecurityCopy, 'ai-for-cybersecurity'],
   ['industries/ai-for-healthcare.html', aiForHealthcareCopy, 'ai-for-healthcare'],
@@ -192,7 +192,7 @@ const serviceCopies = [
   ['hire/hire-computer-vision-developers.html', hireComputerVisionCopy, 'hire-computer-vision'],
 ];
 
-const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting', 'machine-learning', 'healthcare-ai-consulting', 'predictive-analytics']);
+const customAstroLandings = new Set(['ai-automation-services', 'mlops-consulting', 'machine-learning', 'healthcare-ai-consulting', 'predictive-analytics', 'computer-vision-development']);
 for (const [file, copy, label] of serviceCopies) {
   mustContain(file, [copy.title, copy.description, copy.hero, ...copy.faqs.flatMap((f) => [f.q, f.a]), copy.h1Gradient], label);
   allFaqsInFile(file, copy.faqs, label);
@@ -203,7 +203,7 @@ for (const [file, copy, label] of serviceCopies) {
     label,
     copy.slug === 'generative-ai-development'
       ? 49
-      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services' || copy.slug === 'healthcare-ai-consulting' || copy.slug === 'predictive-analytics'
+      : copy.slug === 'mlops-consulting' || copy.slug === 'ai-automation-services' || copy.slug === 'healthcare-ai-consulting' || copy.slug === 'predictive-analytics' || copy.slug === 'computer-vision-development'
         ? 37
         : 50,
     60,

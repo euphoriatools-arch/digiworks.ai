@@ -1449,12 +1449,27 @@
     },
     {
       "source": "/solutions/computer-vision-image-recognition",
-      "destination": "/solutions/computer-vision-image-recognition.html",
+      "destination": "/services/computer-vision-development.html",
       "permanent": true
     },
     {
       "source": "/solutions/computer-vision-image-recognition/",
-      "destination": "/solutions/computer-vision-image-recognition.html",
+      "destination": "/services/computer-vision-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/computer-vision-image-recognition.html",
+      "destination": "/services/computer-vision-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/computer-vision-development",
+      "destination": "/services/computer-vision-development.html",
+      "permanent": true
+    },
+    {
+      "source": "/services/computer-vision-development/",
+      "destination": "/services/computer-vision-development.html",
       "permanent": true
     },
     {

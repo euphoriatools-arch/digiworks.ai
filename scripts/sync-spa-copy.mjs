@@ -364,11 +364,12 @@ function patchServicesMegaMenu(app) {
     'J.map((n,r)=>n.label===`Services`?dwSvcMenu(e,t,r):(0,D.jsxs)(`div`,{className:`relative`,onMouseEnter:()=>t(r),children:[',
     'services mega menu',
   );
+  app = app.split('{to:`/solutions/computer-vision-image-recognition`,label:`Image Intelligence`}').join('{to:`/services/computer-vision-development`,label:`Image Intelligence`}');
   return mustReplace(
     app,
     '{label:`Solutions`,cols:2,items:H.map(e=>({to:`/solutions/${e.slug}`,label:e.name}))}',
-    '{label:`Solutions`,cols:2,items:H.map(e=>({to:e.slug===`generative-ai`?`/services/generative-ai-development`:e.slug===`predictive-analytics`?`/services/predictive-analytics`:`/solutions/${e.slug}`,label:e.name}))}',
-    'solutions generative ai and predictive analytics links',
+    '{label:`Solutions`,cols:2,items:H.map(e=>({to:e.slug===`generative-ai`?`/services/generative-ai-development`:e.slug===`predictive-analytics`?`/services/predictive-analytics`:e.slug===`computer-vision-image-recognition`?`/services/computer-vision-development`:`/solutions/${e.slug}`,label:e.name}))}',
+    'solutions generative ai, predictive analytics and computer vision links',
   );
 }
 

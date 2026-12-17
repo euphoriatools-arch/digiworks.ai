@@ -76,7 +76,7 @@ export const hireComputerVisionCopy: ServicePageCopy = {
     { href: '/services/ai-automation-services', label: 'AI Automation Services' },
   ],
   relatedSolutions: [
-    { href: '/solutions/computer-vision-image-recognition', label: 'Image Intelligence' },
+    { href: '/services/computer-vision-development', label: 'Image Intelligence' },
     { href: '/solutions/ai-automation', label: 'AI Automation' },
     { href: '/services/predictive-analytics', label: 'Predictive Analytics' },
   ],
@@ -86,7 +86,7 @@ export const hireComputerVisionCopy: ServicePageCopy = {
     { href: '/industries/ai-for-logistics-and-supply-chain', label: 'AI for Logistics & Supply Chain' },
   ],
   bodyLinks: [
-    { phrase: 'Outcomes stay on Computer Vision Image Recognition', href: '/solutions/computer-vision-image-recognition' },
+    { phrase: 'Outcomes stay on Computer Vision Image Recognition', href: '/services/computer-vision-development' },
     { phrase: 'Practice work stays on Machine Learning', href: '/services/machine-learning' },
     { phrase: 'Process builds stay on Intelligent Automation', href: '/services/ai-automation-services' },
   ],
