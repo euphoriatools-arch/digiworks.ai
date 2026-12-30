@@ -3,7 +3,7 @@
  * Fails the process if any source string is missing.
  * Do not hand-edit public/assets/{Home,app-digi,Seo,sections,DetailRoutes}*.js
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cloudAndDevopsCopy } from '../src/data/copy/cloud-and-devops.ts';
@@ -620,6 +620,24 @@ function sync() {
     'footer hide team and readiness',
   );
   app = mustReplace(app, '[...dt,', `[...dt${hideRemoved},`, 'search hide team and readiness');
+  app = mustReplace(
+    app,
+    '{to:`/about`,label:`About Us`},{to:`/team`,label:`Meet the Team`},{to:`/blog`,label:`Blog`},{to:`/ai-readiness`,label:`AI Readiness Score`},{to:`/contact`,label:`Contact Us`}',
+    '{to:`/about`,label:`About Us`},{to:`/blog`,label:`Blog`},{to:`/contact`,label:`Contact Us`}',
+    'header drop team and readiness',
+  );
+  app = mustReplace(
+    app,
+    '{to:`/about`,label:`About Us`},{to:`/team`,label:`Meet the Team`},{to:`/case-studies`,label:`Case Studies`},{to:`/blog`,label:`Blog`},{to:`/ai-readiness`,label:`AI Readiness Score`},{to:`/contact`,label:`Contact Us`}',
+    '{to:`/about`,label:`About Us`},{to:`/case-studies`,label:`Case Studies`},{to:`/blog`,label:`Blog`},{to:`/contact`,label:`Contact Us`}',
+    'footer drop team and readiness',
+  );
+  app = mustReplace(
+    app,
+    '{to:`/about`,label:`About Us`,group:`Pages`},{to:`/team`,label:`Meet the Team`,group:`Pages`},{to:`/contact`,label:`Contact Us`,group:`Pages`},{to:`/ai-readiness`,label:`AI Readiness Score`,group:`Pages`}',
+    '{to:`/about`,label:`About Us`,group:`Pages`},{to:`/contact`,label:`Contact Us`,group:`Pages`}',
+    'search drop team and readiness',
+  );
   const homeFaqStart = app.indexOf('_e=[{q:`What types of AI solutions do you develop?`');
   const homeFaqEnd = app.indexOf('],ve=[{title:`Integrity`', homeFaqStart) + 1;
   const homeFaqFrom = app.slice(homeFaqStart, homeFaqEnd);
@@ -1338,10 +1356,11 @@ function sync() {
   ];
   // These bundle filenames stay stable, and Vercel marks them immutable for a year.
   // Bump the query whenever homepage copy changes so returning browsers fetch the new file.
-  const assetVersion = 'digi4';
+  const assetVersion = 'digi5';
   for (const name of Object.keys(out)) {
     out[name] = out[name]
       .replaceAll('?v=digi2', `?v=${assetVersion}`)
+      .replaceAll('?v=digi4', `?v=${assetVersion}`)
       .replaceAll(
         'import(`./ScrollStory3D-C7dPzY7F.js`)',
         `import(\`./ScrollStory3D-C7dPzY7F.js?v=${assetVersion}\`)`,
@@ -1748,6 +1767,17 @@ function sync() {
     } else if (hadNewsletter) {
       writeFileSync(staleApp, stale);
     }
+  }
+
+  for (const name of readdirSync(destDir)) {
+    if (!name.endsWith('.js')) continue;
+    const file = join(destDir, name);
+    const before = readFileSync(file, 'utf8');
+    const after = before
+      .replaceAll('from"./app-digi.js"', `from"./app-digi.js?v=${assetVersion}"`)
+      .replaceAll('from"./app-digi.js?v=digi4"', `from"./app-digi.js?v=${assetVersion}"`)
+      .replaceAll('?v=digi4', `?v=${assetVersion}`);
+    if (after !== before) writeFileSync(file, after);
   }
 
   console.log('SPA copy sync: ok');

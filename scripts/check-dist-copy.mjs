@@ -247,6 +247,12 @@ if (existsSync(join(dist, 'team.html')) || existsSync(join(dist, 'ai-readiness.h
 }
 mustNotContain('index.html', ['href="/team', 'href="/ai-readiness', 'Meet the Team', 'AI Readiness Score'], 'home removed pages');
 mustNotContain('about.html', ['href="/team', 'href="/ai-readiness', 'Meet the Team', 'AI Readiness Score'], 'about removed pages');
+{
+  const app = readFileSync(join(dist, 'assets/app-digi.js'), 'utf8');
+  if (app.includes('Meet the Team') || app.includes('AI Readiness Score') || app.includes('to:`/team`') || app.includes('to:`/ai-readiness`')) {
+    throw new Error('app-digi.js still contains Team or AI Readiness nav items');
+  }
+}
 mustContain('case-studies.html', [caseStudiesCopy.title, caseStudiesCopy.description, caseStudiesCopy.hero], 'case-studies');
 bodyLinksInFile('case-studies.html', caseStudiesCopy, 'case-studies');
 mustContain('contact.html', [contactCopy.title, contactCopy.description, contactCopy.hero, contactCopy.formCta], 'contact');
