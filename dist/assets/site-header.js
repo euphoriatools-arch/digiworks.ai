@@ -82,7 +82,7 @@
     { label: 'Solutions', cols: 2, items: [['AI Automation', '/solutions/ai-automation'], ['Predictive Analytics', '/services/predictive-analytics'], ['Conversational AI', '/solutions/conversational-ai'], ['Generative AI', '/services/generative-ai-development'], ['AI in Cybersecurity', '/solutions/ai-for-cybersecurity'], ['Image Intelligence', '/services/computer-vision-development']] },
     { label: 'Industries', cols: 2, items: [['AI for Healthcare', '/industries/ai-for-healthcare'], ['AI for Fintech', '/industries/ai-for-fintech'], ['AI for Retail & E-commerce', '/industries/ai-for-retail-and-ecommerce'], ['AI for Manufacturing', '/industries/ai-for-manufacturing'], ['AI for Logistics & Supply Chain', '/industries/ai-for-logistics-and-supply-chain'], ['AI for Real Estate', '/industries/ai-for-real-estate'], ['AI for Education', '/industries/ai-for-education']] },
     { label: 'Hire Developers', cols: 2, items: [['Hire AI Engineers', '/hire/hire-ai-engineers'], ['Hire ML Engineers', '/hire/hire-ml-engineers'], ['Hire Data Scientists', '/hire/hire-data-scientists'], ['Hire NLP Engineers', '/hire/hire-nlp-engineers'], ['Hire Computer Vision Engineers', '/hire/hire-computer-vision-developers'], ['Dedicated AI Pods', '/hire/dedicated-ai-pods']] },
-    { label: 'Company', cols: 1, items: [['About Us', '/about'], ['Meet the Team', '/team'], ['Blog', '/blog'], ['AI Readiness Score', '/ai-readiness'], ['Contact Us', '/contact']] },
+    { label: 'Company', cols: 1, items: [['About Us', '/about'], ['Blog', '/blog'], ['Contact Us', '/contact']] },
   ];
 
   var drops = [];
@@ -213,11 +213,15 @@
   drawer.appendChild(link('/contact', 'Book a Call', 'btn-primary mt-4 w-full'));
   header.insertAdjacentElement('afterend', drawer);
   if (menuBtn) {
+    var bars = menuBtn.querySelectorAll('span');
     menuBtn.addEventListener('click', function () {
       var on = drawer.hidden;
       drawer.hidden = !on;
       menuBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
       document.body.style.overflow = on ? 'hidden' : '';
+      if (bars[0]) bars[0].className = 'block h-0.5 w-5 bg-white transition-transform' + (on ? ' translate-y-2 rotate-45' : ' ');
+      if (bars[1]) bars[1].className = 'block h-0.5 w-5 bg-white transition-opacity' + (on ? ' opacity-0' : ' ');
+      if (bars[2]) bars[2].className = 'block h-0.5 w-5 bg-white transition-transform' + (on ? ' -translate-y-2 -rotate-45' : ' ');
     });
   }
 })();

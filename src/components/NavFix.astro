@@ -73,6 +73,10 @@
           path = path.slice(0, qi);
         }
         if (!path || path === '/') return;
+        if (path === '/team' || path === '/team.html' || path === '/ai-readiness' || path === '/ai-readiness.html') {
+          a.setAttribute('href', '/contact.html' + search + hash);
+          return;
+        }
         if (/\.[a-zA-Z0-9]+$/.test(path)) return;
         if (/^\/(assets|photos|team|mark|favicon)/.test(path)) return;
         a.setAttribute('href', path + '.html' + search + hash);

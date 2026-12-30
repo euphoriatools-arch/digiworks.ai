@@ -46,9 +46,7 @@ import { hireDataScientistsCopy } from '../src/data/copy/hire-data-scientists.ts
 import { hireNlpEngineersCopy } from '../src/data/copy/hire-nlp-engineers.ts';
 import { hireComputerVisionCopy } from '../src/data/copy/hire-computer-vision-developers.ts';
 import { aboutCopy } from '../src/data/copy/about.ts';
-import { teamCopy } from '../src/data/copy/team.ts';
 import { caseStudiesCopy } from '../src/data/copy/case-studies.ts';
-import { aiReadinessCopy } from '../src/data/copy/ai-readiness.ts';
 import { contactCopy } from '../src/data/copy/contact.ts';
 import { blogCopy } from '../src/data/copy/blog.ts';
 import { privacyPolicyCopy } from '../src/data/copy/privacy-policy.ts';
@@ -69,6 +67,21 @@ function mustContain(file, needles, label) {
   for (const n of needles) {
     if (!html.includes(n) && !decoded.includes(n) && !stripped.includes(n)) {
       throw new Error(`dist ${label}: missing ${n.slice(0, 100)}`);
+    }
+  }
+}
+
+function mustNotContain(file, needles, label) {
+  const html = readFileSync(join(dist, file), 'utf8');
+  const decoded = html
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"');
+  const stripped = decoded.replace(/<[^>]+>/g, '');
+  for (const n of needles) {
+    if (html.includes(n) || decoded.includes(n) || stripped.includes(n)) {
+      throw new Error(`dist ${label}: should not contain ${n.slice(0, 100)}`);
     }
   }
 }
@@ -120,7 +133,6 @@ mustContain(
     homeCopy.hero,
     homeCopy.kicker,
     homeCopy.casesSub,
-    homeCopy.blogSub,
     'All Services',
     homeCopy.sectorsSub,
     ...homeCopy.faqs.flatMap((f) => [f.q, f.a]),
@@ -216,27 +228,60 @@ titleLen(artificialIntelligenceCopy.title, 'ai-hub');
 titleLen(autonomousAiAgentsCopy.title, 'autonomous');
 titleLen(generativeAiDevelopmentCopy.title, 'generative', 49, 60);
 titleLen(aboutCopy.title, 'about');
-titleLen(teamCopy.title, 'team');
 titleLen(caseStudiesCopy.title, 'case-studies');
-titleLen(aiReadinessCopy.title, 'ai-readiness');
 titleLen(contactCopy.title, 'contact');
 titleLen(blogCopy.title, 'blog');
 titleLen(privacyPolicyCopy.title, 'privacy');
 titleLen(termsOfUseCopy.title, 'terms');
 
 mustContain('about.html', [aboutCopy.title, aboutCopy.description, aboutCopy.hero, ...aboutCopy.faqs.flatMap((f) => [f.q, f.a])], 'about');
+mustNotContain('about.html', ['Why we exist', 'Most technology projects fail'], 'about founder quote');
+mustContain('about.html', ['/logos/trusted/ttec.webp', '/logos/trusted/pepsico.webp', 'TTEC logo'], 'about logos');
+mustContain('index.html', ['/logos/trusted/ttec.webp', '/logos/trusted/united-nations.webp', 'Dexio logo'], 'home logos');
+mustNotContain('about.html', ['/case/driveguard/driveguard-logo.webp'], 'about old logos');
+mustNotContain('index.html', ['/case/driveguard/driveguard-logo.webp'], 'home old logos');
 allFaqsInFile('about.html', aboutCopy.faqs, 'about');
 bodyLinksInFile('about.html', aboutCopy, 'about');
-mustContain('team.html', [teamCopy.title, teamCopy.description, teamCopy.hero], 'team');
-bodyLinksInFile('team.html', teamCopy, 'team');
+if (existsSync(join(dist, 'team.html')) || existsSync(join(dist, 'ai-readiness.html'))) {
+  throw new Error('dist still contains removed team or ai-readiness pages');
+}
+mustNotContain('index.html', ['href="/team', 'href="/ai-readiness', 'Meet the Team', 'AI Readiness Score'], 'home removed pages');
+mustNotContain('about.html', ['href="/team', 'href="/ai-readiness', 'Meet the Team', 'AI Readiness Score'], 'about removed pages');
 mustContain('case-studies.html', [caseStudiesCopy.title, caseStudiesCopy.description, caseStudiesCopy.hero], 'case-studies');
 bodyLinksInFile('case-studies.html', caseStudiesCopy, 'case-studies');
-mustContain('ai-readiness.html', [aiReadinessCopy.title, aiReadinessCopy.description, aiReadinessCopy.hero], 'ai-readiness');
-bodyLinksInFile('ai-readiness.html', aiReadinessCopy, 'ai-readiness');
 mustContain('contact.html', [contactCopy.title, contactCopy.description, contactCopy.hero, contactCopy.formCta], 'contact');
 bodyLinksInFile('contact.html', contactCopy, 'contact');
 mustContain('blog.html', [blogCopy.title, blogCopy.description, blogCopy.hero], 'blog');
 bodyLinksInFile('blog.html', blogCopy, 'blog');
+mustNotContain('blog.html', ['/blog/', 'Read article', 'Reducing LLM Hallucinations'], 'blog posts removed');
+mustNotContain('index.html', ['/blog/', 'Insights From Production', 'Fueling growth through innovation'], 'home blog posts removed');
+if (existsSync(join(dist, 'blog'))) {
+  throw new Error('dist still contains blog post pages');
+}
+for (const slug of [
+  'addiction-world',
+  'arc-viva',
+  'bay-world',
+  'coachd',
+  'curb-cream',
+  'do-costa',
+  'draft-day',
+  'drive-guard',
+  'gas-on-the-go',
+  'live-muse',
+  'memor',
+  'milestone-truck',
+  'mvpedits',
+  'niro',
+  'siteiq',
+  'thrive-city',
+  'yum-runner',
+]) {
+  if (existsSync(join(dist, 'case-studies', `${slug}.html`))) {
+    throw new Error(`dist still contains unpublished case study ${slug}`);
+  }
+  mustNotContain('case-studies.html', [`/case-studies/${slug}`], `case studies listing ${slug}`);
+}
 mustContain('privacy-policy.html', [privacyPolicyCopy.title, privacyPolicyCopy.description, privacyPolicyCopy.intro], 'privacy');
 bodyLinksInFile('privacy-policy.html', privacyPolicyCopy, 'privacy');
 mustContain('terms-of-use.html', [termsOfUseCopy.title, termsOfUseCopy.description, termsOfUseCopy.intro], 'terms');

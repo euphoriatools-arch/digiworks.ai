@@ -41,5 +41,34 @@ export function applyCtas(html: string): string {
     out = out.replace(homeHeroClose, homeHeroWithMicro);
   }
 
+  return unifySiteFooter(out);
+}
+
+function unifySiteFooter(html: string): string {
+  let out = html;
+  const pairs: [string, string][] = [
+    [
+      'Ready to engineer<!-- --> </span><span class="text-gradient">what comes next?</span>',
+      'Ready to Build<!-- --> </span><span class="text-gradient">What Comes Next?</span>',
+    ],
+    [
+      "Tell us about your business, the challenge you're facing, and what you're looking to build. We'll help you explore the right approach to move from your initial idea to a practical AI solution.",
+      "Tell us what you want to improve, automate, or build. We'll help shape the right AI approach and turn your idea into a practical solution ready for real business use.",
+    ],
+    ['Start the conversation', 'Start the Conversation'],
+    [
+      'We reply within 1 business day. By submitting you agree to our',
+      'We reply within 1 business day. By submitting, you agree to our',
+    ],
+  ];
+  for (const [from, to] of pairs) {
+    if (out.includes(from)) out = out.split(from).join(to);
+  }
+  const offices = '<h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>';
+  const officesCopy =
+    '<h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3><p class="mt-2 max-w-xl text-sm leading-relaxed text-dusk/60">With teams in the US and UK, DigiWorks AI stays close to clients across key markets while supporting projects globally.</p>';
+  if (out.includes(offices) && !out.includes('With teams in the US and UK, DigiWorks AI stays close')) {
+    out = out.split(offices).join(officesCopy);
+  }
   return out;
 }

@@ -2,7 +2,7 @@
 
 Austin HQ and London. Production AI for US businesses: agents, generative AI, predictive modeling, and automation. Typical first production 8–20 weeks. Building software since 2019. 150+ production AI deployments, 15+ industries, 2 offices: USA and UK.
 
-Skipped pages (team, case studies, individual blog posts) are omitted here until the owner updates them.
+Skipped pages (case studies, individual blog posts) are omitted here until the owner updates them.
 
 ## Enterprise AI & ML Development Company | DigiWorks AI
 https://digiworksai.com/
@@ -11,10 +11,6 @@ DigiWorks AI builds production AI in 8–20 weeks: agents, generative AI, predic
 ## DigiWorks AI Company in Austin, Texas | DigiWorks AI
 https://digiworksai.com/about.html
 DigiWorks AI is an Austin company that ships production AI for US teams: 150+ deployments, 2 offices. Not a demo shop. Book a free discovery call.
-
-## AI Readiness Assessment | Graded Scores, Next Plan
-https://digiworksai.com/ai-readiness.html
-Take a free AI readiness assessment: five questions, a graded score, and the next step that fits. Book a discovery call when you can name the owner.
 
 ## Enterprise AI Blog | Production Guides | DigiWorks
 https://digiworksai.com/blog.html

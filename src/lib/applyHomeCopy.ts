@@ -60,11 +60,6 @@ export function applyHomeCopy(html: string): string {
       'Drag the sliders to estimate what intelligent automation could return in your organization. Most DigiWorks clients see production AI inside 8 to 20 weeks.',
       homeCopy.roiCopy,
     ],
-    ['Fueling growth through innovation<!-- --> </span><span class="text-gradient">and creativity</span>', 'Insights From Production<!-- --> </span><span class="text-gradient">AI Work</span>'],
-    [
-      'Stay in touch with the latest industry trends, market insights, and news shaping the world of tomorrow.',
-      homeCopy.blogSub,
-    ],
     ['Questions, answered', 'AI Development Questions, Answered'],
     ['Intelligence for <span class="text-gradient">every sector</span>', 'AI Built for <span class="text-gradient">Every Industry</span>'],
     [
@@ -148,6 +143,7 @@ export function applyHomeCopy(html: string): string {
   }
   out = out.slice(0, expertiseStart) + homeExpertiseSectionHtml() + out.slice(expertiseEnd);
 
+  out = removeHomeSection(out, 'Fueling growth through innovation', 'blog');
   out = removeHomeSection(out, '>Featured Capabilities</span>', 'featured capabilities');
   out = removeHomeSection(out, 'Solutions we ship around production', 'solutions');
   out = removeHomeSection(out, 'aria-label="ROI calculator"', 'roi calculator');
@@ -213,22 +209,6 @@ function patchHomeSectorPills(html: string): string {
   );
   out = mustReplace(
     out,
-    'Ready to engineer<!-- --> </span><span class="text-gradient">what comes next?</span>',
-    'Ready to Build<!-- --> </span><span class="text-gradient">What Comes Next?</span>',
-  );
-  out = mustReplace(
-    out,
-    "Tell us about your business, the challenge you're facing, and what you're looking to build. We'll help you explore the right approach to move from your initial idea to a practical AI solution.",
-    "Tell us what you want to improve, automate, or build. We'll help shape the right AI approach and turn your idea into a practical solution ready for real business use.",
-  );
-  out = mustReplace(out, 'Start the conversation', 'Start the Conversation');
-  out = mustReplace(
-    out,
-    'We reply within 1 business day. By submitting you agree to our',
-    'We reply within 1 business day. By submitting, you agree to our',
-  );
-  out = mustReplace(
-    out,
     'From the start, DigiWorks AI has been professional and responsive. Aly has been nothing short of incredible to work with.',
     'From the start, DigiWorks AI has been professional and responsive. My team has had an incredible experience working with them.',
   );
@@ -250,11 +230,6 @@ function patchHomeSectorPills(html: string): string {
     'Simply amazing. I worked with several members of their team, and each one made sure I felt confident throughout the development of my mobile app.',
   );
   out = mustReplace(out, 'Travers Maheu', 'Travers Matheu');
-  out = mustReplace(
-    out,
-    '<h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3>',
-    '<h3 class="mt-1 font-display text-lg font-bold text-dusk">Our Offices</h3><p class="mt-2 max-w-xl text-sm leading-relaxed text-dusk/60">With teams in the US and UK, DigiWorks AI stays close to clients across key markets while supporting projects globally.</p>',
-  );
   out = mustReplace(out, 'Fixed scope', 'Project Delivery');
   out = mustReplace(out, 'Most popular', 'Dedicated AI Team');
   out = mustReplace(out, 'Staff augmentation', 'Embedded Experts');

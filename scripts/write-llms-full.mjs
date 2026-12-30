@@ -17,7 +17,7 @@ function walk(dir, acc = []) {
 }
 
 function isSkipped(url) {
-  if (url === '/team.html') return true;
+  if (url === '/team.html' || url === '/ai-readiness.html') return true;
   if (url === '/case-studies.html') return true;
   if (
     url.startsWith('/case-studies/') &&

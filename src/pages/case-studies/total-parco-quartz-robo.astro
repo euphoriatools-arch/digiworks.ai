@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
 import { totalParcoQuartzRoboCopy } from '../../data/copy/total-parco-quartz-robo';
 import { applyCtas } from '../../lib/applyCtas';
 import { totalParcoSectionsHtml } from '../../lib/renderTotalParco';
@@ -17,7 +18,8 @@ const shell = hub.slice(start + startTok.length, end);
 const main = shell.indexOf('<main id="main"');
 const firstSection = shell.indexOf('<section', main);
 const footer = shell.indexOf('<footer', main);
-if (firstSection < 0 || footer < 0) throw new Error('total-parco: shell markers missing');
+const footerEnd = shell.indexOf('</footer>', footer);
+if (firstSection < 0 || footer < 0 || footerEnd < 0) throw new Error('total-parco: shell markers missing');
 
 const title = totalParcoQuartzRoboCopy.title;
 const description = totalParcoQuartzRoboCopy.description;
@@ -25,10 +27,10 @@ const robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-vide
 const bodyHtml = applyCtas(
   fileHrefs(
     shell.slice(0, firstSection).replace(/<header[\s\S]*?<\/header>/, '') +
-      totalParcoSectionsHtml() +
-      shell.slice(footer),
+      totalParcoSectionsHtml(),
   ),
 );
+const afterFooter = fileHrefs(shell.slice(footerEnd + 9));
 ---
 <BaseLayout
   title={title}
@@ -43,4 +45,6 @@ const bodyHtml = applyCtas(
 >
   <Header />
   <Fragment set:html={bodyHtml} />
+  <Footer />
+  <Fragment set:html={afterFooter} />
 </BaseLayout>

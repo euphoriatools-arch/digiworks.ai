@@ -500,18 +500,7 @@ function sync() {
     homeCopy.roiCopy,
     'home roi',
   );
-  home = mustReplace(
-    home,
-    'Fueling growth through innovation and creativity',
-    'Insights From Production AI Work',
-    'home blog title',
-  );
-  home = mustReplace(
-    home,
-    'Stay in touch with the latest industry trends, market insights, and news shaping the world of tomorrow.',
-    homeCopy.blogSub,
-    'home blog sub',
-  );
+  home = mustReplace(home, ',(0,L.jsx)(ae,{})', '', 'home remove blog section');
   home = mustReplace(
     home,
     'children:[`Intelligence for `,(0,L.jsx)(`span`,{className:`text-gradient`,children:`every sector`})',
@@ -580,6 +569,12 @@ function sync() {
   );
   app = mustReplace(
     app,
+    'We reply within 1 business day. By submitting you agree to our',
+    'We reply within 1 business day. By submitting, you agree to our',
+    'footer form note comma',
+  );
+  app = mustReplace(
+    app,
     'From the start, DigiWorks AI has been professional and responsive. Aly has been nothing short of incredible to work with.',
     'From the start, DigiWorks AI has been professional and responsive. My team has had an incredible experience working with them.',
     'review jason',
@@ -605,27 +600,26 @@ function sync() {
     'review travers',
   );
   app = mustReplace(app, 'name:`Travers Maheu`', 'name:`Travers Matheu`', 'review travers name');
-  const hideOnHome =
-    '.filter(t=>!(window.location.pathname===`/`&&(t.to===`/team`||t.to===`/ai-readiness`)))';
+  const hideRemoved = '.filter(t=>t.to!==`/team`&&t.to!==`/ai-readiness`)';
   app = mustReplace(
     app,
     'n.items.map(e=>(0,D.jsx)(d,{to:e.to',
-    `n.items${hideOnHome}.map(e=>(0,D.jsx)(d,{to:e.to`,
-    'home header hide team and readiness',
+    `n.items${hideRemoved}.map(e=>(0,D.jsx)(d,{to:e.to`,
+    'header hide team and readiness',
   );
   app = mustReplace(
     app,
     'e.items.map(e=>(0,D.jsx)(m,{to:e.to,className:`block rounded-lg px-3 py-2',
-    `e.items${hideOnHome}.map(e=>(0,D.jsx)(m,{to:e.to,className:\`block rounded-lg px-3 py-2`,
-    'home mobile nav hide team and readiness',
+    `e.items${hideRemoved}.map(e=>(0,D.jsx)(m,{to:e.to,className:\`block rounded-lg px-3 py-2`,
+    'mobile nav hide team and readiness',
   );
   app = mustReplace(
     app,
     'e.links.map(e=>(0,D.jsx)(`li`',
-    `e.links${hideOnHome}.map(e=>(0,D.jsx)(\`li\``,
-    'home footer hide team and readiness',
+    `e.links${hideRemoved}.map(e=>(0,D.jsx)(\`li\``,
+    'footer hide team and readiness',
   );
-  app = mustReplace(app, '[...dt,', `[...dt${hideOnHome},`, 'home search hide team and readiness');
+  app = mustReplace(app, '[...dt,', `[...dt${hideRemoved},`, 'search hide team and readiness');
   const homeFaqStart = app.indexOf('_e=[{q:`What types of AI solutions do you develop?`');
   const homeFaqEnd = app.indexOf('],ve=[{title:`Integrity`', homeFaqStart) + 1;
   const homeFaqFrom = app.slice(homeFaqStart, homeFaqEnd);
@@ -703,6 +697,18 @@ function sync() {
   app = mustReplace(app, bEnd, bEndTo, 'thin catalog objects');
   app = mustReplace(app, 'className:`btn-primary whitespace-nowrap !px-5`,children:`Get in Touch`', 'className:`btn-primary whitespace-nowrap !px-5`,children:`Book a Call`', 'header cta');
   app = mustReplace(app, 'className:`btn-primary mt-4 w-full`,children:`Get in Touch`', 'className:`btn-primary mt-4 w-full`,children:`Book a Call`', 'mobile header cta');
+  app = mustReplace(
+    app,
+    '(0,D.jsx)(`button`,{onClick:()=>z(),className:`btn-primary whitespace-nowrap !px-5`,children:`Book a Call`})',
+    '(0,D.jsx)(m,{to:`/contact`,className:`btn-primary whitespace-nowrap !px-5`,children:`Book a Call`})',
+    'header cta link',
+  );
+  app = mustReplace(
+    app,
+    '(0,D.jsx)(`button`,{onClick:()=>{r(!1),z()},className:`btn-primary mt-4 w-full`,children:`Book a Call`})',
+    '(0,D.jsx)(m,{to:`/contact`,className:`btn-primary mt-4 w-full`,onClick:()=>r(!1),children:`Book a Call`})',
+    'mobile header cta link',
+  );
   app = mustReplace(
     app,
     'Empower people and businesses to go beyond boundaries through AI-powered digital solutions. We combine innovation, collaboration, and technology to drive smarter growth, inspire creativity, and build a future where every idea turns into meaningful impact.',
@@ -1057,7 +1063,7 @@ function sync() {
   about = mustReplace(
     about,
     '(0,A.jsx)(N,{}),(0,A.jsx)(R,{}),(0,A.jsx)(B,{}),(0,A.jsx)(w,{image:C(`about`),kicker:`Inside DigiWorks`,caption:`One global team, engineering intelligence`}),(0,A.jsx)(E,{}),(0,A.jsx)(z,{}),(0,A.jsx)(H,{}),(0,A.jsx)(P,{}),(0,A.jsx)(F,{}),(0,A.jsx)(L,{})',
-    '(0,A.jsx)(N,{}),(0,A.jsx)(E,{}),(0,A.jsx)(Q,{}),(0,A.jsx)(R,{}),(0,A.jsx)(X,{}),(0,A.jsx)(w,{image:C(`about`),kicker:`Inside DigiWorks`,caption:`One global team, engineering intelligence`}),(0,A.jsx)(g,{items:[`Health Insurance Portability and Accountability Act (HIPAA) Compliant`,`General Data Protection Regulation (GDPR) Compliant`,`ISO/IEC 42001:2023 Certified`,`ISO/IEC 27001:2022 Certified`,`SOC 2 Type II Certified`]}),(0,A.jsx)(L,{})',
+    '(0,A.jsx)(N,{}),(0,A.jsx)(E,{}),(0,A.jsx)(Q,{}),(0,A.jsx)(w,{image:C(`about`),kicker:`Inside DigiWorks`,caption:`One global team, engineering intelligence`}),(0,A.jsx)(g,{items:[`Health Insurance Portability and Accountability Act (HIPAA) Compliant`,`General Data Protection Regulation (GDPR) Compliant`,`ISO/IEC 42001:2023 Certified`,`ISO/IEC 27001:2022 Certified`,`SOC 2 Type II Certified`]}),(0,A.jsx)(L,{})',
     'about removed sections',
   );
   about = mustReplace(about, 'export{U as default};', 'export{U as default,L as aboutOffices};', 'about offices export');
@@ -1193,6 +1199,12 @@ function sync() {
     blogCopy.hero,
     'blog hero',
   );
+  blog = mustReplace(
+    blog,
+    '(0,m.jsx)(a,{className:`mb-12 flex flex-wrap justify-center gap-3`,children:h.map(n=>(0,m.jsx)(`button`,{onClick:()=>t(n),className:`rounded-full border px-5 py-2 text-sm transition-all duration-300 ${e===n?`border-transparent bg-gradient-to-r from-electric to-violet text-white shadow-[0_0_24px_rgba(26,130,255,0.4)]`:`border-dusk/15 bg-dusk/[0.03] text-dusk/70 hover:border-cyan/50 hover:text-dusk`}`,children:n},n))})',
+    'o.length?(0,m.jsx)(a,{className:`mb-12 flex flex-wrap justify-center gap-3`,children:h.map(n=>(0,m.jsx)(`button`,{onClick:()=>t(n),className:`rounded-full border px-5 py-2 text-sm transition-all duration-300 ${e===n?`border-transparent bg-gradient-to-r from-electric to-violet text-white shadow-[0_0_24px_rgba(26,130,255,0.4)]`:`border-dusk/15 bg-dusk/[0.03] text-dusk/70 hover:border-cyan/50 hover:text-dusk`}`,children:n},n))}):null',
+    'blog hide empty filters',
+  );
 
   app = mustReplace(
     app,
@@ -1277,7 +1289,6 @@ function sync() {
     homeCopy.featuredSub,
     homeCopy.casesSub,
     homeCopy.roiCopy,
-    homeCopy.blogSub,
     homeCopy.sectorsSub,
     homeCopy.hero,
     ...homeCopy.h1Lines.flatMap((l) => l.words),
@@ -1645,6 +1656,17 @@ function sync() {
     if (fnStart < 0 || fnEnd < 0) throw new Error('SPA copy sync: standards footer missing');
     appJs = appJs.slice(0, fnStart) + 'function $e(){return null}' + appJs.slice(fnEnd);
   }
+  const logosFrom = 'A=b.filter(e=>e.logo).map(e=>({src:e.logo,alt:`${e.name} logo`}))';
+  const logosTo =
+    'A=[{src:`/logos/trusted/ttec.webp`,alt:`TTEC logo`},{src:`/logos/trusted/office-of-innovation.webp`,alt:`Office of Innovation logo`},{src:`/logos/trusted/silicon-labs.webp`,alt:`Silicon Labs logo`},{src:`/logos/trusted/nfl.webp`,alt:`NFL logo`},{src:`/logos/trusted/sxsw.webp`,alt:`SXSW logo`},{src:`/logos/trusted/sanofi.webp`,alt:`Sanofi logo`},{src:`/logos/trusted/united-nations.webp`,alt:`United Nations logo`},{src:`/logos/trusted/ducati.webp`,alt:`Ducati logo`},{src:`/logos/trusted/hasbro-gaming.webp`,alt:`Hasbro Gaming logo`},{src:`/logos/trusted/ces.webp`,alt:`CES logo`},{src:`/logos/trusted/pepsico.webp`,alt:`PepsiCo logo`},{src:`/logos/trusted/qatar-airways.webp`,alt:`Qatar Airways logo`},{src:`/logos/trusted/dexio.webp`,alt:`Dexio logo`}]';
+  if (!appJs.includes(logosTo)) {
+    if (!appJs.includes(logosFrom)) throw new Error('SPA copy sync: client brand logo list missing');
+    appJs = appJs.replace(logosFrom, logosTo);
+  }
+  appJs = appJs.replaceAll(
+    'h-10 w-auto max-w-[160px] shrink-0 object-contain opacity-75 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0',
+    'h-10 w-auto max-w-[140px] shrink-0 object-contain opacity-75 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0',
+  );
   writeFileSync(appPath, appJs);
 
   const cardPath = join(destDir, 'CaseCard-Dxe-8ojB.js');
@@ -1700,6 +1722,12 @@ function sync() {
     extra = extra.replaceAll('{iso:`CA`,dial:`+1`,country:`Canada`,label:`🇨🇦 +1`},', '');
     writeFileSync(extraPath, extra);
   }
+
+  const blogPostsPath = join(destDir, 'blog-BlNidD_P.js');
+  writeFileSync(
+    blogPostsPath,
+    'const blogPosts=[];function getBlogPost(){return undefined}export{blogPosts,getBlogPost};\n',
+  );
 
   const staleApp = join(destDir, 'app-D-hvFJBY.js');
   if (existsSync(staleApp)) {

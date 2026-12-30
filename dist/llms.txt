@@ -15,7 +15,6 @@
 - [About](https://digiworksai.com/about.html)
 - [Contact](https://digiworksai.com/contact.html)
 - [Blog](https://digiworksai.com/blog.html)
-- [AI readiness](https://digiworksai.com/ai-readiness.html)
 - [AI services](https://digiworksai.com/services/artificial-intelligence.html)
 - [AI automation solutions](https://digiworksai.com/solutions/ai-automation.html)
 - [AI for healthcare](https://digiworksai.com/industries/ai-for-healthcare.html)
@@ -26,7 +25,6 @@
 - [Lead Scout case study](https://digiworksai.com/case-studies/lead-scout.html): AI lead generation platform that cut B2B prospect research about 35–40%
 - [Orange Ruler case study](https://digiworksai.com/case-studies/orange-ruler.html): School fundraising software that cut campaign setup from about 2 days to 3–4 hours
 - [Person Care case study](https://digiworksai.com/case-studies/person-care.html): Digital health platform that cut admin work about 25–35%
-- [Team](https://digiworksai.com/team.html)
 - [Privacy policy](https://digiworksai.com/privacy-policy.html)
 - [Terms of use](https://digiworksai.com/terms-of-use.html)
 

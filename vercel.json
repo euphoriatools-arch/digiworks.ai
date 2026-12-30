@@ -118,16 +118,6 @@
       "permanent": true
     },
     {
-      "source": "/ai-readiness",
-      "destination": "/ai-readiness.html",
-      "permanent": true
-    },
-    {
-      "source": "/ai-readiness/",
-      "destination": "/ai-readiness.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/10-claude-prompts-that-replace-your-entire-seo-audit-toolkit",
       "destination": "/blog/10-claude-prompts-that-replace-your-entire-seo-audit-toolkit.html",
       "permanent": true
@@ -1515,16 +1505,6 @@
     {
       "source": "/services/predictive-analytics/",
       "destination": "/services/predictive-analytics.html",
-      "permanent": true
-    },
-    {
-      "source": "/team",
-      "destination": "/team.html",
-      "permanent": true
-    },
-    {
-      "source": "/team/",
-      "destination": "/team.html",
       "permanent": true
     },
     {

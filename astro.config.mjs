@@ -25,7 +25,7 @@ export default defineConfig({
           /* keep raw */
         }
         const p = pathname.replace(/\/$/, '').replace(/\.html$/, '');
-        if (p === '/team') return false;
+        if (p === '/team' || p === '/ai-readiness') return false;
         if (p.startsWith('/blog/')) return false;
         if (
           p.startsWith('/case-studies/') &&

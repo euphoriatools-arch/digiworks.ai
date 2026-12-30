@@ -6,6 +6,7 @@ import { leadScoutCopy } from '../../data/copy/lead-scout';
 import { applyCtas } from '../../lib/applyCtas';
 import { leadScoutSectionsHtml } from '../../lib/renderLeadScout';
 import { fileHrefs } from '../../lib/ssrCopy';
+import { caseStudyPreloads } from '../../lib/caseStudyPreloads';
 
 const hub = readFileSync(join(process.cwd(), 'src/pages/case-studies.astro'), 'utf8');
 const startTok = 'const bodyHtml = applyCaseStudiesCopy(`';
@@ -18,10 +19,7 @@ const firstSection = shell.indexOf('<section', main);
 const footer = shell.indexOf('<footer', main);
 if (firstSection < 0 || footer < 0) throw new Error('lead-scout: shell markers missing');
 
-const dg = readFileSync(join(process.cwd(), 'src/pages/case-studies/drive-guard.astro'), 'utf8');
-const preloadMatch = dg.match(/const modulePreloads = (\[[\s\S]*?\]) as string\[\]/);
-if (!preloadMatch) throw new Error('lead-scout: drive-guard preloads missing');
-const modulePreloads = JSON.parse(preloadMatch[1]) as string[];
+const modulePreloads = caseStudyPreloads;
 
 const title = leadScoutCopy.title;
 const description = leadScoutCopy.description;

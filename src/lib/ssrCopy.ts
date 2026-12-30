@@ -127,8 +127,22 @@ export function injectBodyLinks(html: string, links: { phrase: string; href: str
   return out;
 }
 
+export function stripRemovedPages(html: string): string {
+  return html.replace(
+    /<li><a class="group inline-flex items-center gap-2 text-sm text-dusk\/70 transition-colors hover:text-dusk" href="\/(?:team|ai-readiness)(?:\.html)?">[\s\S]*?<\/a><\/li>/g,
+    '',
+  );
+}
+
 export function fileHrefs(html: string): string {
-  return html.replace(/href="\/([^"]+)"/g, (full, p: string) => {
+  const cleaned = stripRemovedPages(html)
+    .replace(/href="\/(?:team|ai-readiness)(?:\.html)?"/g, 'href="/contact.html"')
+    .replace(/href="\/blog\/[^"]+"/g, 'href="/blog.html"')
+    .replace(
+      /href="\/case-studies\/(?!checkmate|lead-scout|orange-ruler|person-care|heyeve|kallidus|txdot-look-twice|total-parco-quartz-robo)[^"]+"/g,
+      'href="/case-studies.html"',
+    );
+  return cleaned.replace(/href="\/([^"]+)"/g, (full, p: string) => {
     if (!p || p.includes('.')) return full;
     if (/^(assets|photos|team\/|mark|favicon)/.test(p)) return full;
     return `href="/${p}.html"`;

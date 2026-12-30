@@ -11,11 +11,9 @@ export const SAMPLE_PAGES = [
   { path: '/hire/hire-ai-engineers.html', name: 'hire-engineers' },
   { path: '/hire/dedicated-ai-pods.html', name: 'hire-pods' },
   { path: '/about.html', name: 'about' },
-  { path: '/team.html', name: 'team' },
   { path: '/case-studies.html', name: 'case-studies' },
-  { path: '/case-studies/drive-guard.html', name: 'case-drive-guard' },
+  { path: '/case-studies/checkmate.html', name: 'case-checkmate' },
   { path: '/blog.html', name: 'blog' },
-  { path: '/blog/how-to-build-ai-agent-2026.html', name: 'blog-post' },
   { path: '/contact.html', name: 'contact' },
 ];
 
