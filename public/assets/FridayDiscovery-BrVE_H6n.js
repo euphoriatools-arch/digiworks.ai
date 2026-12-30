@@ -1,4 +1,4 @@
-import{a as e}from"./rolldown-runtime-CNC7AqOf.js?v=digi5";import{d as t,u as n}from"./motion-Cw6iLlDO.js?v=digi5";import{t as r}from"./Seo-B4SgXAPu.js?v=digi5";var i=e(t(),1),a=n(),o=`
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js?v=digi6";import{d as t,u as n}from"./motion-Cw6iLlDO.js?v=digi6";import{t as r}from"./Seo-B4SgXAPu.js?v=digi6";var i=e(t(),1),a=n(),o=`
 .friday-lp{
   --bg:#0B0A09; --ink:#0E0D0C; --white:#FFFFFF; --near:#F7F5F2; --strong:#E4DED7;
   --mid:#CFC8C1; --body:#A5A099; --dim:#9A948C; --ghost:#8A847D;

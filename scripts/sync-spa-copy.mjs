@@ -1356,11 +1356,12 @@ function sync() {
   ];
   // These bundle filenames stay stable, and Vercel marks them immutable for a year.
   // Bump the query whenever homepage copy changes so returning browsers fetch the new file.
-  const assetVersion = 'digi5';
+  const assetVersion = 'digi6';
   for (const name of Object.keys(out)) {
     out[name] = out[name]
       .replaceAll('?v=digi2', `?v=${assetVersion}`)
       .replaceAll('?v=digi4', `?v=${assetVersion}`)
+      .replaceAll('?v=digi5', `?v=${assetVersion}`)
       .replaceAll(
         'import(`./ScrollStory3D-C7dPzY7F.js`)',
         `import(\`./ScrollStory3D-C7dPzY7F.js?v=${assetVersion}\`)`,
@@ -1775,7 +1776,8 @@ function sync() {
     const before = readFileSync(file, 'utf8');
     const after = before
       .replaceAll('?v=digi4', `?v=${assetVersion}`)
-      .replace(/(from|import\()(["'`])(\.\/[^"'`]+\.js)\2/g, (full, kind, quote, spec) =>
+      .replaceAll('?v=digi5', `?v=${assetVersion}`)
+      .replace(/(from|import\(|import)(["'`])(\.\/[^"'`]+\.js)\2/g, (full, kind, quote, spec) =>
         spec.includes('?') ? full : `${kind}${quote}${spec}?v=${assetVersion}${quote}`,
       )
       .replace(/"assets\/([^"?]+\.js)"/g, (full, spec) => `"assets/${spec}?v=${assetVersion}"`);

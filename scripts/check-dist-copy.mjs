@@ -256,8 +256,14 @@ mustNotContain('about.html', ['href="/team', 'href="/ai-readiness', 'Meet the Te
     throw new Error('app-digi.js still imports unversioned page chunks');
   }
 }
-mustContain('case-studies.html', ['/assets/CaseStudies-C1c2yYTp.js?v=digi5', '/assets/app-digi.js?v=digi5'], 'case studies cache bust');
-mustContain('blog.html', ['/assets/Blog-PwrxOL7i.js?v=digi5', '/assets/app-digi.js?v=digi5'], 'blog cache bust');
+mustContain('case-studies.html', ['/assets/CaseStudies-C1c2yYTp.js?v=digi6', '/assets/app-digi.js?v=digi6'], 'case studies cache bust');
+mustContain('blog.html', ['/assets/Blog-PwrxOL7i.js?v=digi6', '/assets/app-digi.js?v=digi6'], 'blog cache bust');
+{
+  const cinematic = readFileSync(join(dist, 'assets/YumRunnerCinematic-DBCpdXIa.js'), 'utf8');
+  if (cinematic.includes('import"./app-digi.js"')) {
+    throw new Error('cinematic chunks still import unversioned app-digi.js');
+  }
+}
 mustContain('case-studies.html', [caseStudiesCopy.title, caseStudiesCopy.description, caseStudiesCopy.hero], 'case-studies');
 bodyLinksInFile('case-studies.html', caseStudiesCopy, 'case-studies');
 mustContain('contact.html', [contactCopy.title, contactCopy.description, contactCopy.hero, contactCopy.formCta], 'contact');

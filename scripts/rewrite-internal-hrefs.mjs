@@ -29,7 +29,7 @@ function rewrite(html) {
     return `href="${path}.html${rest}"`;
   });
   out = out.replace(/href="[^"]*cdn-cgi\/l\/email-protection[^"]*"/g, 'href="/contact.html"');
-  out = out.replace(/\b(href|src)="(\/assets\/[^"?]+\.js)"/g, '$1="$2?v=digi5"');
+  out = out.replace(/\b(href|src)="(\/assets\/[^"?]+\.js)"/g, '$1="$2?v=digi6"');
   // Footer Cloudflare email widget only (shared @ icon + obfuscated span).
   out = out.replace(
     /(<span class="flex h-9 w-9 items-center justify-center rounded-xl border border-dusk\/15 bg-dusk\/\[0\.05\] text-coral">@<\/span>)<span class="__cf_email__"[^>]*>[\s\S]*?<\/span>/g,
