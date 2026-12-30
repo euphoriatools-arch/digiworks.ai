@@ -252,7 +252,12 @@ mustNotContain('about.html', ['href="/team', 'href="/ai-readiness', 'Meet the Te
   if (app.includes('Meet the Team') || app.includes('AI Readiness Score') || app.includes('to:`/team`') || app.includes('to:`/ai-readiness`')) {
     throw new Error('app-digi.js still contains Team or AI Readiness nav items');
   }
+  if (app.includes('import(`./CaseStudies-C1c2yYTp.js`)') || app.includes('from"./app-digi.js"')) {
+    throw new Error('app-digi.js still imports unversioned page chunks');
+  }
 }
+mustContain('case-studies.html', ['/assets/CaseStudies-C1c2yYTp.js?v=digi5', '/assets/app-digi.js?v=digi5'], 'case studies cache bust');
+mustContain('blog.html', ['/assets/Blog-PwrxOL7i.js?v=digi5', '/assets/app-digi.js?v=digi5'], 'blog cache bust');
 mustContain('case-studies.html', [caseStudiesCopy.title, caseStudiesCopy.description, caseStudiesCopy.hero], 'case-studies');
 bodyLinksInFile('case-studies.html', caseStudiesCopy, 'case-studies');
 mustContain('contact.html', [contactCopy.title, contactCopy.description, contactCopy.hero, contactCopy.formCta], 'contact');

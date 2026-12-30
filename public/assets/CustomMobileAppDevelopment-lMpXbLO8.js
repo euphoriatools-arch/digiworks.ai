@@ -1,4 +1,4 @@
-import{a as e}from"./rolldown-runtime-CNC7AqOf.js";import{d as t,u as n}from"./motion-Cw6iLlDO.js";import{n as r}from"./vendor-DLzSi8Bf.js";import{S as i}from"./app-digi.js?v=digi5";import{t as a}from"./Seo-B4SgXAPu.js";import{t as o}from"./FoldFX-BQ1mS7Ah.js";var s=e(t(),1),c=`/* DigiWorks.ai High-Tech Black & Neon Red AI Theme System - Animated Edition with Logo & Testimonial Sliders */
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js?v=digi5";import{d as t,u as n}from"./motion-Cw6iLlDO.js?v=digi5";import{n as r}from"./vendor-DLzSi8Bf.js?v=digi5";import{S as i}from"./app-digi.js?v=digi5";import{t as a}from"./Seo-B4SgXAPu.js?v=digi5";import{t as o}from"./FoldFX-BQ1mS7Ah.js?v=digi5";var s=e(t(),1),c=`/* DigiWorks.ai High-Tech Black & Neon Red AI Theme System - Animated Edition with Logo & Testimonial Sliders */
 
 .cad-lp {
   --bg-main: #040407;

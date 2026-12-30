@@ -1774,9 +1774,11 @@ function sync() {
     const file = join(destDir, name);
     const before = readFileSync(file, 'utf8');
     const after = before
-      .replaceAll('from"./app-digi.js"', `from"./app-digi.js?v=${assetVersion}"`)
-      .replaceAll('from"./app-digi.js?v=digi4"', `from"./app-digi.js?v=${assetVersion}"`)
-      .replaceAll('?v=digi4', `?v=${assetVersion}`);
+      .replaceAll('?v=digi4', `?v=${assetVersion}`)
+      .replace(/(from|import\()(["'`])(\.\/[^"'`]+\.js)\2/g, (full, kind, quote, spec) =>
+        spec.includes('?') ? full : `${kind}${quote}${spec}?v=${assetVersion}${quote}`,
+      )
+      .replace(/"assets\/([^"?]+\.js)"/g, (full, spec) => `"assets/${spec}?v=${assetVersion}"`);
     if (after !== before) writeFileSync(file, after);
   }
 

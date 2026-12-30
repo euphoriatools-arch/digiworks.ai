@@ -1,4 +1,4 @@
-import{a as e}from"./rolldown-runtime-CNC7AqOf.js";import{d as t,u as n}from"./motion-Cw6iLlDO.js";import{t as r}from"./Seo-B4SgXAPu.js";var i=e(t(),1),a=n(),o=`
+import{a as e}from"./rolldown-runtime-CNC7AqOf.js?v=digi5";import{d as t,u as n}from"./motion-Cw6iLlDO.js?v=digi5";import{t as r}from"./Seo-B4SgXAPu.js?v=digi5";var i=e(t(),1),a=n(),o=`
 .mad-lp{
   --bg:#0A0A0A; --white:#FFFFFF; --near:#F7F5F2; --strong:#E4DED7;
   --body:#A5A099; --dim:#9A948C; --ghost:#8A847D;
